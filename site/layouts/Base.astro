@@ -142,22 +142,22 @@ const navIndex = [
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={img} />
-    <link id="site-favicon" rel="icon" type="image/png" sizes="32x32" href={monograms.halftone.night} />
-    <link id="site-apple" rel="apple-touch-icon" href={monograms.halftone.appleNight} />
-    <script type="application/json" id="mono-map" set:html={jsonForScript(monograms)} />
+    <link
+      id="site-favicon"
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="/images/brand/favicon-light-32.png"
+    />
+    <link id="site-apple" rel="apple-touch-icon" href="/images/brand/favicon-light-180.png" />
     <script is:inline>
       (function () {
-        var node = document.getElementById("mono-map");
-        var map = node ? JSON.parse(node.textContent || "{}") : {};
         var root = document.documentElement;
-        var id = root.getAttribute("data-logo") || "halftone";
-        var hit = map[id] || map.white;
-        if (!hit) return;
         var dark = root.getAttribute("data-theme") !== "light";
         var icon = document.getElementById("site-favicon");
         var apple = document.getElementById("site-apple");
-        if (icon) icon.href = dark ? hit.night : hit.day;
-        if (apple) apple.href = dark ? hit.appleNight : hit.appleDay;
+        if (icon) icon.href = dark ? "/images/brand/favicon-dark-32.png" : "/images/brand/favicon-light-32.png";
+        if (apple) apple.href = dark ? "/images/brand/favicon-dark-180.png" : "/images/brand/favicon-light-180.png";
       })();
     </script>
     <link rel="manifest" href="/manifest.webmanifest" />

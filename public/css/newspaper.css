@@ -2,7 +2,7 @@
 
 @font-face {
   font-family: "Chomsky";
-  src: url("/fonts/Chomsky.otf") format("opentype");
+  src: url("/fonts/Chomsky.woff2") format("woff2"), url("/fonts/Chomsky.otf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -108,18 +108,41 @@ html:not([data-theme="dark"]):has(.ksm-page--newspaper) body {
   box-shadow: 0 3px 0 0 #111;
 }
 
+.ksm-nfp-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.8vw, 12px);
+  max-width: 100%;
+  margin: 0 auto;
+  text-decoration: none;
+  color: var(--newspaper-ink, #111) !important;
+}
+
+.ksm-nfp-mark {
+  flex: 0 0 auto;
+  font-family: "Chomsky", Georgia, serif !important;
+  font-size: clamp(1.85rem, 8.4vw, 3rem) !important;
+  font-weight: 400 !important;
+  line-height: 0.82 !important;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
 .ksm-nfp-wordmark {
   display: block;
+  flex: 1 1 auto;
+  min-width: 0;
   font-family: "Chomsky", Georgia, serif !important;
-  font-size: clamp(1.65rem, 7.6vw, 3.25rem) !important;
+  font-size: clamp(1.45rem, 6.4vw, 2.85rem) !important;
   font-weight: 400 !important;
   line-height: 0.92 !important;
-  letter-spacing: 0.01em !important;
+  letter-spacing: 0.005em !important;
   text-transform: none !important;
-  color: var(--newspaper-ink, #111) !important;
-  -webkit-text-fill-color: var(--newspaper-ink, #111) !important;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
   text-decoration: none;
-  margin: 0 auto;
+  margin: 0;
   max-width: 100%;
   white-space: nowrap;
   overflow: visible;
@@ -442,16 +465,18 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
   padding: 0 2px;
 }
 
-.ksm-nfp-brand .ksm-nfp-wordmark {
-  width: fit-content;
-  max-width: 100%;
+.ksm-nfp-brand .ksm-nfp-lockup {
   padding: 0 2px;
   box-sizing: border-box;
 }
 
 @media (min-width: 720px) {
+  .ksm-nfp-mark {
+    font-size: clamp(2.35rem, 4.2vw, 3rem) !important;
+  }
+
   .ksm-nfp-brand .ksm-nfp-wordmark {
-    font-size: clamp(2.25rem, 4.8vw, 3.25rem) !important;
+    font-size: clamp(2rem, 3.6vw, 2.85rem) !important;
   }
 }
 
@@ -910,7 +935,7 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
 }
 
 .ksm-page.ksm-page--newspaper .ksm-nfp :is(
-  .ksm-nfp-wordmark, .ksm-nfp-monogram-s, .ksm-nfp-datebar, .ksm-nfp-date-row, .ksm-nfp-date-row *,
+  .ksm-nfp-lockup, .ksm-nfp-mark, .ksm-nfp-wordmark, .ksm-nfp-monogram-s, .ksm-nfp-datebar, .ksm-nfp-date-row, .ksm-nfp-date-row *,
   .ksm-nfp-headline, .ksm-nfp-dek, .ksm-nfp-byline, .ksm-nfp-byline *,
   .ksm-nfp-prose, .ksm-nfp-prose p, .ksm-nfp-prose li, .ksm-nfp-prose h2, .ksm-nfp-prose h3,
   .ksm-nfp-prose strong, .ksm-nfp-prose em, .ksm-nfp-prose blockquote, .ksm-nfp-dropcap,
@@ -1003,12 +1028,31 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   width: 100%;
 }
 
-.ksm-nfp-prose figure.ksm-essay-figure img {
+.ksm-nfp-prose figure.ksm-essay-figure img,
+body.newspaper-site .report-page--newspaper .ksm-nfp-post-hero img {
   display: block;
   width: 100%;
   height: auto;
   border: 1px solid var(--newspaper-ink, #111);
+  box-shadow: 4px 4px 0 var(--sys-pink, #ff3d8a);
   filter: none !important;
+}
+
+html[data-theme="dark"] body.newspaper-site .report-page--newspaper .ksm-nfp-prose figure.ksm-essay-figure img,
+html[data-theme="dark"] body.newspaper-site .ksm-nfp-post-hero img {
+  border-color: color-mix(in srgb, var(--newspaper-ink, #f5f5f5) 88%, transparent);
+  box-shadow: 4px 4px 0 var(--sys-pink, #ff3d8a);
+}
+
+body.newspaper-site .report-page--newspaper .ksm-nfp-prose h2 {
+  font-family: var(--nfp-display) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin: 2em 0 0.75em;
+  padding-top: 1.25em;
+  border-top: 1px solid color-mix(in srgb, var(--newspaper-ink) 22%, transparent);
+  color: var(--newspaper-ink) !important;
 }
 
 .ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose figure.ksm-essay-figure figcaption,

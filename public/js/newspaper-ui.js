@@ -20,6 +20,16 @@
       try {
         localStorage.setItem("artometrics-theme", next);
       } catch (_) {}
+      const icon = document.getElementById("site-favicon");
+      const apple = document.getElementById("site-apple");
+      if (icon) {
+        icon.href =
+          next === "dark" ? "/images/brand/favicon-dark-32.png" : "/images/brand/favicon-light-32.png";
+      }
+      if (apple) {
+        apple.href =
+          next === "dark" ? "/images/brand/favicon-dark-180.png" : "/images/brand/favicon-light-180.png";
+      }
     });
   }
 

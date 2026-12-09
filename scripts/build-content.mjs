@@ -25,6 +25,20 @@ function listFiles(dir, exts = [".md", ".mdx"]) {
     .map((f) => join(dir, f));
 }
 
+/** Legacy Quarto HTML exports vs mixed Markdown + figure HTML (listed news posts). */
+function blogBodyToHtml(content) {
+  const trimmed = content.trim();
+  if (!trimmed) return "";
+  const hasMarkdownSyntax =
+    /^#{1,6}\s/m.test(trimmed) ||
+    /^\*\*[^*\n]+\*\*/m.test(trimmed) ||
+    /^[-*+]\s/m.test(trimmed);
+  if (hasMarkdownSyntax) {
+    return marked.parse(trimmed, { async: false, gfm: true });
+  }
+  return trimmed;
+}
+
 function rewriteAssetUrl(url) {
   if (typeof url !== "string") return url;
   return url
@@ -275,7 +289,7 @@ const blog = listFiles(join(CONTENT, "blog")).map((file) => {
     keyPoints,
     faq,
     audioSrc: data.audioSrc ? rewriteAssetUrl(String(data.audioSrc)) : null,
-    body: content.trim(),
+    body: blogBodyToHtml(content),
     bodyFormat: "html",
   };
 });

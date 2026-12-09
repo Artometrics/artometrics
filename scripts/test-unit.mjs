@@ -618,8 +618,8 @@ assert(siteCss.includes('html[data-logo-form="single"] .wordmark img') && siteCs
 assert(!/html\[data-theme="light"\] \.wordmark__plate\s*\{[^}]*background/.test(siteCss), "day mode does not put a black plate behind the wordmark");
 assert(!siteCss.includes(".appearance__logos button {\n  height: 44px;\n  padding: 4px 6px;\n  border: 1px solid transparent;\n  background: #000;"), "wordmark choices are not painted on black squares");
 const baseLayout = readFileSync(join(ROOT, "site/layouts/Base.astro"), "utf8");
-assert(baseLayout.includes("monograms.halftone.night"), "default tab icon is the pink-purple single A");
-assert(baseLayout.includes('id="mono-map"'), "tab icon follows the stored wordmark");
+assert(baseLayout.includes("favicon-light-32.png"), "default tab icon is the Chomsky A (light)");
+assert(baseLayout.includes("favicon-dark-32.png"), "dark tab icon is the Chomsky A on black");
 assert(!baseLayout.includes('href="/favicon.svg"'), "tab icon is not the black-backed svg");
 assert(header.includes("appearance__mono"), "each wordmark shows its matching A");
 assert(header.includes("paintIcon"), "choosing a wordmark updates the tab icon");

@@ -42,13 +42,15 @@ def render_a(size: int, fill, bg=None, pad_ratio: float = 0.12) -> Image.Image:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    black = (28, 28, 30, 255)
-    white = (250, 250, 248, 255)
-    cream = (250, 250, 248, 255)
-    ink = (10, 10, 10, 255)
+    black = (17, 17, 17, 255)
+    white = (250, 249, 246, 255)
+    cream = (250, 249, 246, 255)
+    ink = (0, 0, 0, 255)
 
-    render_a(256, black).save(OUT / "chomsky-a-black.png")
-    render_a(256, white).save(OUT / "chomsky-a-white.png")
+    render_a(256, black, bg=cream).save(OUT / "chomsky-a-black.png")
+    render_a(256, white, bg=ink).save(OUT / "chomsky-a-white.png")
+    render_a(256, black, bg=cream).save(ROOT / "public/images/brand/chomsky-mark-light.png")
+    render_a(256, white, bg=ink).save(ROOT / "public/images/brand/chomsky-mark-dark.png")
 
     for size in (16, 32, 48, 64, 128, 180, 192, 512):
         render_a(size, black).save(OUT / f"favicon-light-{size}.png")
