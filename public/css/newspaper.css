@@ -3,15 +3,7 @@
 @font-face {
   font-family: "Chomsky";
   src: url("/fonts/Chomsky.otf") format("opentype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "UnifrakturCook";
-  src: url("/fonts/UnifrakturCook-Bold.ttf") format("truetype");
-  font-weight: 700;
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -54,7 +46,7 @@
   --newspaper-paper: #ffffff;
   --nfp-serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, "Times New Roman", serif;
   --nfp-display: "Fraunces", "Source Serif 4", Georgia, "Times New Roman", serif;
-  --nfp-blackletter: "Chomsky", "UnifrakturCook", "Times New Roman", serif;
+  --nfp-blackletter: "Chomsky", Georgia, serif;
   background: var(--newspaper-paper) !important;
   color: var(--newspaper-ink) !important;
 }
@@ -117,17 +109,20 @@ html:not([data-theme="dark"]):has(.ksm-page--newspaper) body {
 }
 
 .ksm-nfp-wordmark {
-  display: inline-block;
-  font-family: var(--nfp-blackletter) !important;
-  font-size: clamp(3rem, 11vw, 4.75rem) !important;
-  font-weight: 700 !important;
-  line-height: 1 !important;
-  letter-spacing: 0.04em !important;
+  display: block;
+  font-family: "Chomsky", Georgia, serif !important;
+  font-size: clamp(1.65rem, 7.6vw, 3.25rem) !important;
+  font-weight: 400 !important;
+  line-height: 0.92 !important;
+  letter-spacing: 0.01em !important;
   text-transform: none !important;
-  color: #111 !important;
-  -webkit-text-fill-color: #111 !important;
+  color: var(--newspaper-ink, #111) !important;
+  -webkit-text-fill-color: var(--newspaper-ink, #111) !important;
   text-decoration: none;
-  margin: 0;
+  margin: 0 auto;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: visible;
 }
 
 .ksm-nfp-wordmark:hover {
@@ -135,7 +130,7 @@ html:not([data-theme="dark"]):has(.ksm-page--newspaper) body {
 }
 
 .ksm-nfp-monogram-s {
-  font-family: "UnifrakturCook", "Chomsky", serif !important;
+  font-family: "Chomsky", Georgia, serif !important;
   font-size: 1.12em;
   display: inline-block;
   transform: translateY(0.04em);
@@ -447,49 +442,16 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
   padding: 0 2px;
 }
 
-.ksm-nfp-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
+.ksm-nfp-brand .ksm-nfp-wordmark {
+  width: fit-content;
   max-width: 100%;
-  margin: 0 auto;
-  line-height: 0;
-  text-decoration: none;
-}
-
-.ksm-nfp-logo-plate {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: min(100%, 300px);
-  padding: 2px 6px;
+  padding: 0 2px;
   box-sizing: border-box;
 }
 
-.ksm-nfp-logo-plate img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: clamp(32px, 9.2vw, 52px);
-  object-fit: contain;
-  object-position: center;
-}
-
-.ksm-nfp-logo-plate img.ksm-nfp-logo--single {
-  max-width: clamp(40px, 11vw, 52px);
-  max-height: clamp(40px, 11vw, 52px);
-}
-
 @media (min-width: 720px) {
-  .ksm-nfp-logo-plate {
-    max-width: min(100%, 380px);
-  }
-
-  .ksm-nfp-logo-plate img {
-    max-height: 52px;
+  .ksm-nfp-brand .ksm-nfp-wordmark {
+    font-size: clamp(2.25rem, 4.8vw, 3.25rem) !important;
   }
 }
 
