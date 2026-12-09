@@ -852,10 +852,10 @@ html[data-theme="dark"] body.newspaper-site .ksm-page--newspaper {
   color: #000000 !important;
 }
 
-html:has(.ksm-page--newspaper),
-html:has(.ksm-page--newspaper) body,
-html:has(.ksm-page--mono),
-html:has(.ksm-page--mono) body {
+html:not([data-theme="dark"]):has(.ksm-page--newspaper),
+html:not([data-theme="dark"]):has(.ksm-page--newspaper) body,
+html:not([data-theme="dark"]):has(.ksm-page--mono),
+html:not([data-theme="dark"]):has(.ksm-page--mono) body {
   background: #ffffff !important;
   color: #000000 !important;
 }
@@ -906,7 +906,8 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   .ksm-nfp-prose, .ksm-nfp-prose p, .ksm-nfp-prose li, .ksm-nfp-prose h2, .ksm-nfp-prose h3,
   .ksm-nfp-prose strong, .ksm-nfp-prose em, .ksm-nfp-prose blockquote, .ksm-nfp-dropcap,
   .ksm-nfp-tagline, .ksm-nfp-menu a, .ksm-nfp-icon-btn, .ksm-nfp-row-headline, .ksm-nfp-row-byline,
-  .ksm-nfp-grid-kicker, .ksm-nfp-foot, .ksm-nfp-foot a, .ksm-nfp-soon-kicker, .ksm-nfp-soon-title, .ksm-nfp-soon-meta
+  .ksm-nfp-grid-kicker, .ksm-nfp-foot, .ksm-nfp-foot a, .ksm-nfp-soon-kicker, .ksm-nfp-soon-title, .ksm-nfp-soon-meta,
+  .ksm-nfp-section-kicker
 ) {
   color: var(--newspaper-ink) !important;
   -webkit-text-fill-color: var(--newspaper-ink) !important;
@@ -1001,7 +1002,8 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   filter: none !important;
 }
 
-.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose figure.ksm-essay-figure figcaption {
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose figure.ksm-essay-figure figcaption,
+body.newspaper-site .report-page--newspaper .ksm-nfp-prose figure.ksm-essay-figure figcaption {
   margin-top: 8px;
   font-family: var(--nfp-serif) !important;
   font-style: italic !important;
@@ -1010,6 +1012,86 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   text-align: left !important;
   color: var(--newspaper-ink) !important;
   -webkit-text-fill-color: var(--newspaper-ink) !important;
+}
+
+/* Article body lives in .report-page--newspaper (sibling of chrome), not inside .ksm-nfp — ink must follow paper. */
+body.newspaper-site.newspaper-article,
+body.newspaper-site .report-page--newspaper {
+  --newspaper-ink: #000000;
+  --newspaper-paper: #ffffff;
+  --v3-ink: #000000;
+  --v3-muted: #1a1a1a;
+  --sys-ink: #000000;
+  --sys-muted: #333333;
+}
+
+html[data-theme="dark"] body.newspaper-site.newspaper-article,
+html[data-theme="dark"] body.newspaper-site .report-page--newspaper {
+  --newspaper-ink: #f5f5f5;
+  --newspaper-paper: #000000;
+  --v3-ink: #f5f5f5;
+  --v3-muted: #e6e6e6;
+  --sys-ink: #f5f5f5;
+  --sys-muted: #cccccc;
+  background: #000000 !important;
+  color: #f5f5f5 !important;
+}
+
+body.newspaper-site .report-page--newspaper .ksm-nfp-prose :is(
+  p,
+  li,
+  h2,
+  h3,
+  h4,
+  strong,
+  em,
+  blockquote,
+  ol,
+  ul,
+  td,
+  th,
+  .art-p,
+  .art-chart-caption,
+  .art-chart-caption--visible,
+  .chart-frame__desc,
+  .chart-frame__meta,
+  .chart-frame__label,
+  .stat-card__name,
+  .stat-card__meta
+),
+body.newspaper-site .report-page--newspaper .artometrics-article-body :is(
+  p,
+  li,
+  h2,
+  h3,
+  h4,
+  strong,
+  em,
+  blockquote,
+  .art-p,
+  .art-chart-caption,
+  figcaption
+) {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+  text-shadow: none !important;
+}
+
+body.newspaper-site .report-page--newspaper .ksm-nfp-prose a,
+body.newspaper-site .report-page--newspaper .artometrics-article-body a {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+  text-decoration: underline;
+}
+
+body.newspaper-site .report-page--newspaper .ksm-nfp-prose .stat-card__value,
+body.newspaper-site .report-page--newspaper .ksm-nfp-prose .keyfig__value {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+}
+
+html[data-theme="dark"] body.newspaper-site .report-page--newspaper .ksm-nfp-section-kicker {
+  color: #e6e6e6 !important;
 }
 
 .ksm-nfp-share {
