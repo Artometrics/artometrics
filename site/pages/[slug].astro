@@ -33,8 +33,10 @@ import KeyFigures from "../components/KeyFigures.astro";
 import ArticleCover from "../components/ArticleCover.astro";
 import ShareRow from "../components/ShareRow.astro";
 import CategoryGrid from "../components/CategoryGrid.astro";
+import NewspaperArticleChrome from "../components/NewspaperArticleChrome.astro";
 import { articleLinks } from "../lib/article-links";
 import { articleBanner, chartSlides, shortLabel } from "../lib/article-page";
+import { newspaperBodyHtml } from "@/lib/newspaperBody";
 import { artworkDownloads } from "@/lib/article-assets.mjs";
 import { previewFiles } from "../lib/preview-reports";
 
@@ -43,6 +45,9 @@ export function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const isFranchiseEg = post.slug === "franchise";
+const isListedPost = Boolean((post as { listed?: boolean }).listed);
+const useNewspaperArticle = isListedPost && !isFranchiseEg;
 const label = sectionLabel(post.tags, post.subject);
 const kicker = reportKicker(post.title, post.subject);
 const headlineRest = reportHeadlineRest(post.title);
@@ -105,6 +110,7 @@ const facts = points
 const prepared = prepareHeadings(anchoredBody);
 const framed = frameCharts(prepared.html, meta, post.slug);
 const bodyLinked = linkCitations(withStaticCharts(framed), meta);
+const renderBodyHtml = useNewspaperArticle ? newspaperBodyHtml(bodyLinked.html) : bodyLinked.html;
 const factsLinked = facts.map((fact) => {
   const linked = linkCitations(escapeHtml(fact.label), meta);
   return { value: fact.value, label: linked.html, used: linked.used };
@@ -141,7 +147,6 @@ const bannerFile = bakedBanner
     : articleBanner(post.slug)?.src || image;
 const updatedLabel = meta?.updated ? formatLongDate(meta.updated) : "";
 const publishedLabel = post.pubDate ? formatDate(post.pubDate) : "";
-const isFranchiseEg = post.slug === "franchise";
 const egUpdatedLabel = meta?.updated
   ? new Date(`${String(meta.updated).slice(0, 10)}T12:00:00Z`).toLocaleDateString("en-GB", {
       day: "numeric",
@@ -199,10 +204,11 @@ const jsonLd = [
   image={image}
   type="article"
   jsonLd={jsonLd}
-  footer="site"
-  bodyClass="dash"
+  footer={useNewspaperArticle ? "none" : "site"}
+  bodyClass={useNewspaperArticle ? "newspaper-site newspaper-article" : "dash"}
   robots={(bakedBanner || isFranchiseEg) ? "noindex, nofollow" : "index, follow"}
 >
+  {useNewspaperArticle ? <link slot="head" rel="stylesheet" href="/css/newspaper.css" /> : null}
   <link slot="head" rel="stylesheet" href="/css/artometrics-article.css" />
   <link slot="head" rel="stylesheet" href="/css/astro-contrast.css" />
   <link slot="head" rel="stylesheet" href="/css/system.css" />
@@ -210,7 +216,18 @@ const jsonLd = [
   <link slot="head" rel="stylesheet" href="/css/report-cover.css" />
   {isFranchiseEg ? <link slot="head" rel="stylesheet" href="/css/franchise-eg.css" /> : null}
 
-  <article class:list={["preview-frame", "preview-report", "report-page", bakedBanner && "report-page--franchise", isFranchiseEg && "report-page--eg"]}>
+  {useNewspaperArticle ? (
+    <NewspaperArticleChrome
+      title={post.title}
+      subject={post.subject}
+      description={dek}
+      author={post.author}
+      pubDate={post.pubDate}
+      heroImage={post.heroImage}
+      minutes={minutes}
+    />
+  ) : null}
+  <article class:list={["preview-frame", "preview-report", "report-page", bakedBanner && "report-page--franchise", isFranchiseEg && "report-page--eg", useNewspaperArticle && "report-page--newspaper"]}>
     {isFranchiseEg ? <div class="eg-topline" aria-hidden="true"></div> : null}
     {printCover ? (
       <figure class="print-cover" aria-hidden="true">
@@ -345,7 +362,7 @@ const jsonLd = [
       ) : null}
 
       <div class="report-column">
-        <div class="artometrics-article-body report-body" set:html={bodyLinked.html} />
+        <div class:list={["artometrics-article-body", "report-body", useNewspaperArticle && "ksm-nfp-prose"]} set:html={renderBodyHtml} />
 
         {methodLinked ? (
           <section class="report-section report-method" id="sources-and-method" aria-labelledby="sources-and-method-title">

@@ -1,0 +1,48 @@
+---
+import { formatDate, formatDateBar, formatAuthorName, reportHeadlineRest, reportKicker } from "@/lib/content";
+
+interface Props {
+  title: string;
+  subject?: string | null;
+  description: string;
+  author?: string | null;
+  pubDate?: string | null;
+  heroImage: string;
+  minutes: number;
+}
+
+const { title, subject, description, author, pubDate, heroImage, minutes } = Astro.props;
+const kicker = reportKicker(title, subject);
+const headline = reportHeadlineRest(title);
+const byline = author ? formatAuthorName(String(author)) : "Kyle McAuliffe";
+const dateBar = formatDateBar();
+const pub = pubDate ? formatDate(pubDate) : "";
+---
+
+<div class="ksm-page ksm-page--newspaper">
+  <div class="ksm-nfp ksm-nfp--post">
+    <div class="ksm-nfp-datebar">
+      <time datetime={new Date().toISOString().slice(0, 10)}>{dateBar}</time>
+    </div>
+    <header class="ksm-nfp-masthead">
+      <div class="ksm-nfp-nameplate">
+        <a href="/" class="ksm-wordmark ksm-nfp-wordmark" aria-label="Artometrics home">ARTOMETRICS</a>
+      </div>
+      <div class="ksm-nfp-date-row">
+        <time datetime={pubDate ?? undefined}>{pub}</time>
+        <span class="ksm-nfp-section">Report</span>
+        <span class="ksm-nfp-meta">{minutes} min read</span>
+      </div>
+    </header>
+    <h1 class="ksm-nfp-headline">
+      {kicker}{headline ? `: ${headline}` : ""}
+    </h1>
+    <p class="ksm-nfp-dek">{description}</p>
+    <p class="ksm-nfp-byline">
+      By {byline}{pub ? ` · ${pub}` : ""}
+    </p>
+    <figure class="ksm-nfp-post-hero">
+      <img src={heroImage} alt="" width="1200" height="630" loading="eager" />
+    </figure>
+  </div>
+</div>

@@ -20,6 +20,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Raw incident counts rank airlines unfairly. The TidyTuesday airlines dataset includes 336 records normalized by available seat kilometers per week—a capacity metric that separates exposure from outcome. United/Continental leads at 7.1 billion seat-km weekly, but event counts don't move in lockstep with scale, showing that size and safety record are distinct questions.",
     "keyPoints": [
       "336 — Records in the working dataset",
@@ -71,6 +72,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Rolling Stone's 2003 greatest-albums list contains 691 records with a median rank of 250. \"Touch\" leads the numeric rank field at 500, studio albums dominate the type distribution, and release years span 1955–2019. The list is an editorial artifact — a frozen moment of taste presented as permanent infrastructure.",
     "keyPoints": [
       "691 — Records in the working dataset — the full scope of this TidyTuesday extract",
@@ -122,6 +124,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Global alcohol data is often collapsed into a single “drinks per person” headline. The TidyTuesday global alcohol extract keeps the beverage split intact — beer, spirits, and wine servings — across 193 country-level records. Beer is the metric that leads these charts, with a median of 76.0 servings and a recorded high of 376 in Namibia. That spread is the story.",
     "keyPoints": [
       "193 — Records in the working dataset",
@@ -172,6 +175,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "MyAnimeList's free Jikan API ended 2026-10-01; we rebuilt on Tenrai + AniList (18,813 clean rows). On TV: LN÷Original median members 32.0× → 27.5×; manga ≥8.0 share 17.0% → 14.8%; isekai share 2015 0.9% → 2.2%, 2021 20.4% (unchanged), 2024 17.7% → 18.1%; manga+web manga 2024 holds 47.2%. Validation: 73% AniList score agreement within 0.5 (n=200).",
     "keyPoints": [
       "27.5× — LN vs original median members on TV (was 32.0×)",
@@ -206,6 +210,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Across 18,813 clean MyAnimeList titles (October 2026 snapshot, Tenrai + AniList), source material is still the strongest signal of a TV show's reach. At the median, light-novel adaptations draw 196,258 members and originals 7,133 — a 27.5× gap. Quality is harder to buy: 3.0% of original TV series and 1.6% of TV game adaptations score 8.0 or higher, against 14.8% of manga adaptations. Isekai tags trace a wave that peaks near 20.4% of 2021 TV premieres; single-year shares move only a few points once bootstrap ranges (about ±5 pts) are applied.",
     "keyPoints": [
       "27.5× — median members, light-novel TV vs original TV (196,258 vs 7,133)",
@@ -258,6 +263,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Export ledgers record what other countries will actually pay for, making them one of the few identity claims that must clear a market test. UN Comtrade and OEC systems track 200+ countries and 5,000+ products under Harmonized System codes. Six diagnostic questions turn trade tables into identity analysis: what a country sells, who buys it, what inputs it needs, what could replace it, what carries prestige, and what is vulnerable.",
     "keyPoints": [
       "200+ — Countries and zones covered in UN Comtrade systems, revealing what the world buys from each",
@@ -303,6 +309,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Economics asks how the house is managed. Psychonomics asks who is managing the soul of the house — and what that inner architecture costs. Julius Caesar was the founding case: the self as institution via patronage, felled by the men he trusted. Beyoncé is the contemporary entertainment case: the self as firm. She externalizes authorship into Parkwood, scores near-ceiling on task orientation and belief in control, and runs an affiliation-dense lyric machine while keeping governance tightly held.",
     "keyPoints": [
       "0.91 — Expert-coded Task Orientation (T) under Hermann (1999) LTA — the highest spike in this profile",
@@ -355,6 +362,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Portland’s Biketown system turns everyday movement into timestamped trips. The TidyTuesday extract used here holds 100,000 ride records spanning 2016–2018 , with a median duration of 14.5 minutes and a recorded high of 1,392 minutes — multi-hour outliers that sit far from the commute core. Recreation is the most common trip type in the file.",
     "keyPoints": [
       "100,000 — Records in the working dataset",
@@ -407,6 +415,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Billboard Hot 100 has published a number-one song every week since August 1958. In that time it has absorbed the British Invasion, the disco era, the rise of hip-hop, the collapse of the album format, and the complete restructuring of the music industry by streaming platforms.",
     "keyPoints": [
       "1,195 — Number-one songs in the dataset (1958–2026)",
@@ -459,6 +468,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Cities generate measurable economic signatures through exports, housing, transit, and cultural infrastructure. This framework establishes six diagnostic questions and eight system layers to analyze subnational economies using 1,667 regions in DOSE v2.14, 45 cities in World Cities Culture Forum summaries, and 1,100+ datasets in public portals.",
     "keyPoints": [
       "1,667 — Subnational regions in DOSE v2.14 provide global coverage for cross-city economic comparison",
@@ -510,6 +520,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Movies are perfect Artometrics objects because they are art, market, memory, and industrial strategy at the same time. A title page on IMDb is where those forces leave public footprints: genres, runtimes, ratings, and vote counts.",
     "keyPoints": [
       "7 — Core IMDb non-commercial TSV files publicly documented",
@@ -561,6 +572,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "José E. Feliciano and Kwanza Jones agreed to pay $3.9bn for the Padres in May 2026—a record for a baseball club and a 26% premium to Forbes' $3.1bn March valuation. The deal inherits the sport's second-best attendance and its worst farm system, $858m owed to five aging stars producing 4.5 wins in 2026, and local media revenue that fell from $60m+ to $20m-$30m after Diamond Sports stopped paying in 2023.",
     "keyPoints": [
       "$3.9bn — Record baseball sale price — 26% premium to Forbes' $3.1bn March valuation on $484m revenue",
@@ -613,6 +625,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "U.S. craft beer's strength distribution centers on 6% ABV across 2,410 records. Lee Hill Series Vol. 5 — Belgian Style Quadrupel Ale tops the range at 12.8%. High-ABV outliers above 10% represent a boutique tail; most beers cluster near session strength, and bitterness (IBU) rises with alcohol but not uniformly.",
     "keyPoints": [
       "2,410 — Records in the dataset after cleaning",
@@ -663,6 +676,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Broadway divides into two pricing tiers: long-running musicals cluster near a $60.2 median, while concert residencies push toward $509. Springsteen On Broadway leads the 47,524-record TidyTuesday dataset; Hamilton follows at $273.",
     "keyPoints": [
       "47,524 — Records in the TidyTuesday grosses dataset, establishing the full working sample",
@@ -714,6 +728,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "An author coding of Hermann's Leadership Trait Analysis gives Julius Caesar 0.95 on Need for Power and 0.31 on Distrust. Those figures are hand codes, not Profiler Plus scores. He resettled 80,000 veterans, reformed debt law, and stabilized grain supply in five years. Rome's GDP per capita rose 30% in the two centuries after his death. He was stabbed 23 times by 60 senators, led by two men he had pardoned and promoted. The house he built outlasted him by five centuries because Augustus rebuilt it to survive without a center.",
     "keyPoints": [
       "0.95 — Need for Power in the author's hand coding of Hermann's (1999) rubric. Not a Profiler Plus score, and not a rank against her published sample",
@@ -766,6 +781,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "515 calories menu items from major U.S. chains show a median of 490 calories. The heaviest item — a 20-piece buttermilk crispy chicken tray — reaches 2,430 calories. The top 12 items median 1,315 calories, 2.7× the dataset median. Sonic sits 80 calories above median; Chick-fil-A trails by 100.",
     "keyPoints": [
       "515 — Items in dataset span major U.S. chains from 2018 TidyTuesday snapshot",
@@ -817,6 +833,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Holiday songs return each December, accumulate weeks, then vanish. Analysis of 387 records (1958–2017) shows a median 8 weeks on chart, a 20-week maximum, and perennial standards like Jingle Bell Rock and All I Want for Christmas Is You dominating the top tier.",
     "keyPoints": [
       "387 — Records spanning 1958–2017, covering six decades of holiday chart data",
@@ -868,6 +885,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Netflix catalog data from 2008 to 2021 show median duration climbed from 41 to 98 minutes while movies outnumbered TV shows. Black Mirror: Bandersnatch led at 312 minutes, and the top five titles accounted for 38% of aggregate duration—a steep concentration curve beneath the homepage's long tail.",
     "keyPoints": [
       "7,787 — Catalog records spanning 2008–2021",
@@ -915,6 +933,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Boston Celtics hold 18 NBA championships, the league record entering 2025. Eleven arrived during the Bill Russell era, a concentration dense enough to turn winning into institutional identity. The 22-year gap between the 1986 and 2008 titles shows even privileged franchises can wander; the 2024 title proves the pressure cycle still closes when a roster matches the archive's demand.",
     "keyPoints": [
       "18 — NBA championships entering 2025 — the league record, with 11 won in the Russell era alone",
@@ -966,6 +985,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "In 9,423 CEO-departure records from TidyTuesday, median max tenure ceodb is 1.00 year and the highest observed value is 4.00. \"Interim\" is the dominant succession label, appearing in 218 rows; company-level leaders reach 2.0–2.5 years at most.",
     "keyPoints": [
       "9,423 — Departure records with median max tenure of 1.00 year",
@@ -1016,6 +1036,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Captive cetacean transfer records from 1946–2017 concentrate overwhelmingly in US institutions (2,172 of 2,194 entries) and bottlenose dolphins (1,668 records). Annual volume peaked in 1972 at roughly 170 entries, then declined through the 2010s.",
     "keyPoints": [
       "1,668 — Bottlenose dolphins — 76% of all records, dwarfing orcas (79) and belugas (68)",
@@ -1061,6 +1082,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Ethiopia's median CQI cup score of 85.3 is the highest of any country with 20+ samples, yet Starbucks operates zero stores in Ethiopia, Kenya, or Uganda — the top three scoring nations. Quality and retail power do not map to the same geography.",
     "keyPoints": [
       "85.3 — Ethiopia's median CQI cup score — highest of any country with 20+ samples, leading on every sensory sub-metric",
@@ -1113,6 +1135,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Spider-Man (Peter Parker) leads 23,272 comic characters (1935–2013) with 4,043 appearances. The median character appears four times. The top five names account for 45% of cumulative appearances in the ranked dataset.",
     "keyPoints": [
       "23,272 — Total character records spanning 1935–2013",
@@ -1164,6 +1187,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Dallas Cowboys hold the NFL's highest franchise value—above $10 billion—while posting zero NFC championship appearances since 1995. Five Super Bowl titles built the mythology; the last arrived 29 years ago. The modern paradox: brand attention scales while playoff conversion stalls.",
     "keyPoints": [
       "5 — Super Bowl championships — three from the 1990s Aikman-Smith-Irvin core, none since 1995",
@@ -1215,6 +1239,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A 100,000-record extract of United Nations roll-call votes shows 79,663 affirmative positions (80%), Brazil appearing 747 times as the most recurring member state, and a long-tail distribution in which most countries appear only once. The dataset is categorical — no numeric scores — making it a recurrence and frequency archive rather than a win-rate leaderboard.",
     "keyPoints": [
       "79,663 — Affirmative votes in the sample — 80% of all recorded positions concentrate in the yes category",
@@ -1260,6 +1285,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Dodgers made the playoffs twelve consecutive years from 2013 through 2024, won 111 games in 2022, and claimed championships in 2020 and 2024. The system is depth and payroll converting into October access. The risk is that short series erase everything the regular season proves.",
     "keyPoints": [
       "111 — Regular-season wins in 2022 — the ceiling inside a decade-long high floor",
@@ -1311,6 +1337,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Championship mass, Finals conversion rate, and market value split into separate dimensions when measured across MLB, NBA, NFL, and NHL. The Yankees' 27 titles anchor baseball's archive, but the Patriots' 55% Super Bowl conversion rate (6 of 11) defines modern finishing efficiency. Dallas has won zero titles since 1996 while maintaining top-5 franchise value.",
     "keyPoints": [
       "27 — Yankees World Series titles, MLB's largest championship archive, at 40% Finals conversion rate",
@@ -1361,6 +1388,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Sixty-four years of Emmy records reveal a concentrated awards landscape: Saturday Night Live appears 859 times, 2019 holds 2,613 records—the densest year on file—and 80% of all entries carry the \"nominee\" label, not \"winner.\" Long-running variety programs accumulate nominations the way careers accumulate credits, producing a recurrence map rather than a single-night sweep story.",
     "keyPoints": [
       "859 — Saturday Night Live appearances across the dataset—three times more than the next show",
@@ -1406,6 +1434,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "68 emperors yield a median reign of 6.50 years—half the tenure of the typical top-dozen ruler. Constantine the Great's 31.0-year reign sits at the ceiling. Dynasty membership mattered, but unevenly: Nerva–Antonine emperors averaged 12.5 years above median; Gordian, despite being the most common dynasty label, trailed by 4.0.",
     "keyPoints": [
       "68 — emperors in the dataset — median reign of 6.50 years marks the center of a violent turnover system",
@@ -1457,6 +1486,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Colorado leads U.S. exercise participation at 32.0, while the median across 52 jurisdictions stands at 23.0. Mountain and New England states occupy the top tier; the top five account for 36% of aggregate participation.",
     "keyPoints": [
       "32.0 — Colorado's adult exercise rate, the highest in the dataset",
@@ -1507,6 +1537,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The United States, China, and Germany export at industrial scale, but they do not perform the same function. The U.S. controls platforms and standards; China anchors global manufacturing supply chains; Germany produces precision machinery that takes years to certify and replace. Each system creates a different kind of leverage and a different kind of vulnerability.",
     "keyPoints": [
       "3 — Export systems compared — platform power (U.S.), factory scale (China), machinery trust (Germany)",
@@ -1550,6 +1581,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "259 countries in the CIA World Factbook extract show a median population of 5,220,371 while China reaches 1,355,692,576. The top five countries account for 72% of aggregate population. High birth rates cluster among smaller nations, not demographic giants.",
     "keyPoints": [
       "259 — Factbook entries with complete population data",
@@ -1600,6 +1632,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "MusicBrainz CC0 dumps reveal that catalog depth, format strategy, and genre mobility separate era-defining artists from viral moments. Artists with 15+ release groups and cross-genre tag diversity sustain attention 40% longer than single-cycle acts. The shift from album to track primacy reshapes how fame compounds, while reinvention—visible in aliases, style tags, and release eras—determines whether an artist becomes a moment or an institution.",
     "keyPoints": [
       "CC0 — MusicBrainz core database license enables public-domain metadata analysis",
@@ -1651,6 +1684,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Ten large U.S. markets split into six sports identity archetypes—archive cities, star cities, football rituals, hunger cities, glamour hubs, and balanced portfolios. Title density clusters in the Northeast and Great Lakes. Toronto's drought index hits 94 in this model. New York's combined franchise value reaches $43 billion.",
     "keyPoints": [
       "10 — Large markets compared — each carries a distinct portfolio of championship memory, league presence, and cultural expectation",
@@ -1702,6 +1736,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The 2019 TidyTuesday file sat below its own Wikipedia source (28 of 39 sampled franchises within 10%). Rebuilt on Wikipedia's October 2026 list (140 franchises), merchandise holds at 55.8%, box office rises from 8.9% to 18.3% mostly through better itemisation, the top five owners rise from 46.4% to 58.2%, and the US overtakes Japan ($816.5B vs $394.5B) while Japan's merchandise share rises to 71.4%.",
     "keyPoints": [
       "28 of 39 — sampled 2019 franchises within 10% of their own Wikipedia source [S001; S007]",
@@ -1736,6 +1771,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": true,
+    "releaseDate": null,
     "tldr": "Read on 10 November 2026. Wikipedia's list (revision 1384334611, 7 November) has 140 franchises and $1,460.1 billion in lifetime consumer-spend estimates. Merchandise, licensing and retail are 55.6% (range 43.2–65.8). Video games are 18.3% and box office 18.1%; those two ranges overlap. Pokémon is $130.7 billion, more than Star Wars and the MCU combined ($84.2 billion). Disney's first-listed parent share is 29.5%; five parents are 58.3%. US-origin rows total $825.5 billion and Japan-origin rows $394.5 billion, while Japan's merchandise share is 71.4% to the US 51.5%. On Box Office Mojo, nine of 2025's ten biggest films were franchise installments (94.3% of that top ten). These are not profits.",
     "keyPoints": [
       "$1,460.1B — lifetime estimates, 140 franchises (Wikipedia rev 1384334611, 7 Nov 2026, read 10 Nov; S017)",
@@ -1796,6 +1832,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "BoardGameGeek ratings are a public taste machine: tens of thousands of titles, each scored by the people willing to log plays. The TidyTuesday games extract used here holds 10,532 records with a median average rating of 6.39 and a high of 9.00 for Small World Designer Edition. Wargame, World War II is the most common category label in the file.",
     "keyPoints": [
       "10,532 — Records in the working dataset",
@@ -1848,6 +1885,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Film and music rank highest on exportability indices among eight cultural mediums. South Korea's cultural wave index rose from 22 in 1990 to 92 in 2025. Cities function as production and distribution launchpads for national soft power, with distinct acceleration patterns across Japan, South Korea, and India.",
     "keyPoints": [
       "91 — Film/TV exportability score — highest among eight cultural mediums tracked",
@@ -1899,6 +1937,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Giants won three World Series between 2010 and 2014 while ranking ninth in payroll in the first title year, building the rotation from the draft. Oracle Park doubled Candlestick's attendance floor in 2000, funding the roster without forcing top-tier spending. The window closed when homegrown pitchers required market contracts and the draft pipeline slowed.",
     "keyPoints": [
       "Rank 9 — Giants' 2010 payroll position when they won their first San Francisco dynasty title, with Lincecum, Cain, and Bumgarner all drafted in-house",
@@ -1951,6 +1990,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Project Gutenberg's public shelf is a copyright clock, not a neutral canon: English titles score 72 on Artometrics' indexed availability scale, nineteenth-century fiction peaks at 2.8× other eras, and adventure and gothic subjects convert into film and remix culture at roughly 3× the rate of war or religion themes — with Cornell's public-domain timeline and U.S. term law explaining much of the shape.",
     "keyPoints": [
       "72 — English-language index score vs. 8–22 for French, German, Finnish, Dutch, Portuguese, Italian, Spanish",
@@ -2002,6 +2042,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Six Scandinavian country-year records from 2004–2022 show Sweden leading with 15 UNESCO sites by 2022, while Denmark posted the largest growth at 150%. The median count rose from 5.00 to 10.0 across the period.",
     "keyPoints": [
       "15 — Sweden's UNESCO site count in 2022 — leads all Scandinavian countries in the file",
@@ -2053,6 +2094,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "32,540 horror-tagged films from TMDB (1950–2022) carry a median vote average of 4.00. The median rose from 5.65 in early decades to 6.00 by 2022 — a 0.35-point climb as catalog volume expanded. Perfect 10.0 scores cluster at the top, signaling sparse vote counts rather than universal consensus.",
     "keyPoints": [
       "32,540 — Total horror films analyzed, 1950–2022",
@@ -2104,6 +2146,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Three places absorbed 100% of measured hurricane impact in the 2017 TidyTuesday extract: Texas leads state totals at 983, Florida follows, and Puerto Rico recorded the season's 5,072 peak. The 153-record file shows median value 703, mean 1,020, and a right-skewed distribution where the top decile begins at 2,214.",
     "keyPoints": [
       "5,072 — Season ceiling recorded in Puerto Rico, 7.2× the 703 median",
@@ -2154,6 +2197,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Every empire in history has told the same story about itself: we brought order, we built roads, we made the trains run on time. What the chronicles leave out is the spreadsheet. Who actually got richer? How long did the prosperity last? And when it ended, how fast did it go? Those questions have answers now.",
     "keyPoints": [
       "1,200 yrs — Time for Western Europe to recover Rome&#39;s peak GDP per capita after the 476 CE collapse",
@@ -2206,6 +2250,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "This report synthesizes three already-published Artometrics dynasty analyses — the Yankees-anchored sports-dynasty index, the Patriots' system-shock report, and the Celtics' institutional-winning report — into a single typology. Star-gravity dynasties (Lakers, Warriors) run on roster talent; system dynasties (Patriots, Celtics) survive the departure of any single star through coaching and front-office continuity; spending-without- conversion franchises (Cowboys, Padres) show that financial commitment alone does not buy championships. No new data was collected; every number here already appeared in the three cited reports.",
     "keyPoints": [
       "27 — Yankees World Series titles at a 40% Finals conversion rate",
@@ -2258,6 +2303,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Julius Caesar scaled the self into a state. Beyoncé scaled the self into a firm. Michael Jackson scaled the self into a product — a catalog, a persona, and a household myth (Neverland) that the public was invited to consume directly. Thriller carries RIAA's highest certification of any album in history (34× Platinum). Sony paid the Jackson estate's heirs $750 million in 2016 for its 50% Sony/ATV stake, the same year Forbes recorded the estate's highest single-year earnings ever logged for any celebrity, living or dead: $825 million. None of that commercial record resolves the separate, disputed allegations that shadow the same biography — a 1993 civil claim settled for an undisclosed sum with no admission of liability, a 2005 criminal trial that ended in acquittal on all 14 counts, and allegations renewed by a 2019 documentary that Jackson's estate denies and has contested legally. This report holds both ledgers open at once, on purpose.",
     "keyPoints": [
       "34× — Thriller's RIAA certification, the most-certified album in RIAA history",
@@ -2310,6 +2356,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Los Angeles Lakers run winning and celebrity as the same operating system. Seventeen championships and 32 Finals appearances — the deepest final-round archive in the league — reveal a consistent pattern: star gravity lowers the cost of becoming relevant again. From Mikan in 1949 through the 2020 bubble championship, the franchise does not win smoothly; it wins in concentrated acts when the right face arrives.",
     "keyPoints": [
       "17 — NBA championships from 1949 to 2020, tied with Boston for most all-time",
@@ -2362,6 +2409,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A TidyTuesday Glottolog extract shows 8,612 language records clustered by region: 2,363 in Africa, with most language names appearing once while a short head repeats. The file maps documentation effort — where grammars, identifiers, and fieldwork concentrate — not the lived geography of speech communities.",
     "keyPoints": [
       "2,363 — Africa records in 8,612-row extract — 27% of total catalog visibility",
@@ -2403,6 +2451,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A 100,000-record TidyTuesday extract shows Library of Congress Subject Headings (lcsh) accounting for 69,027 entries — 69% of all subjects. A small set of codes — PS at 4,684 instances — recurs thousands of times while most labels appear once, revealing which public-domain works volunteers digitized and classified at scale.",
     "keyPoints": [
       "69,027 — lcsh records dominate the 100,000-row dataset, defining the catalog core",
@@ -2444,6 +2493,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "League rules — salary caps, game totals, roster depth — manufacture franchise identity before market size or player talent. The NFL's 17-game scarcity and hard cap compress variance and push average team value to $6.5 billion. The NBA's star leverage index of 92 reflects five-player rosters and possession concentration. Compare six leagues and team identity stops looking portable.",
     "keyPoints": [
       "$6.5B — NFL average franchise value driven by 17-game scarcity and national broadcast architecture",
@@ -2489,6 +2539,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Rebrickable dataset covering 1949–2022 shows a catalog split: median part counts fell from 142 to 59.5 while flagship builds like World Map reached 11,695 pieces. The typical set became smaller as LEGO introduced a new tier of adult display architecture.",
     "keyPoints": [
       "11,695 — World Map part count — highest in the dataset, seventeen times the top-twelve median of 5,792",
@@ -2534,6 +2585,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Global median life expectancy rose from 33.9 to 73 years between 1543 and 2015. Hong Kong leads at 75.6 years averaged across the dataset, while the distribution remains bimodal — one cluster at 35–45 years, another in the high-70s — revealing that the aggregate average describes almost nobody's lived reality.",
     "keyPoints": [
       "73.3 — Median life expectancy in 2015 — nearly triple the 1543 baseline",
@@ -2585,6 +2637,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Two catalogs define a generation of pop authorship. Line-level lyric tables make it possible to compare them the way a critic compares albums — by recurring titles, repeated lines, and how densely each artist’s words fill the extract. The working file holds 22,616 records.",
     "keyPoints": [
       "22,616 — Records in the working dataset",
@@ -2625,6 +2678,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A Big Mac is the same product everywhere on Earth — same bun, same patties, same sauce. That sameness is exactly what makes its price interesting. The Economist’s Big Mac Index, running since 1986, converts local burger prices into US dollars to reveal how far currencies stray from purchasing power parity.",
     "keyPoints": [
       "$3.04 — Median dollar price across all countries and years",
@@ -2676,6 +2730,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Across 173 college majors, psychology graduates account for 48,207 low-wage jobs—nearly twice the second-place count. The overall median is 1,231, but the top dozen average 26,912, concentrating underemployment in a handful of high-enrollment fields. Engineering's median of 372 demonstrates that major choice correlates with wage-floor risk independent of unemployment.",
     "keyPoints": [
       "48,207 — Psychology low-wage jobs — twenty times the category median",
@@ -2727,6 +2782,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A TidyTuesday dataset of 3,401 films spanning 1936–2019 shows median domestic gross of $25,533,818, but Star Wars Episode I leads at $474,544,677—a signal that genre tags in community-cleaned box-office tables are unreliable. Adventure titles sit $34.9M above the median; Drama sits $13M below. The domestic-to-worldwide scatter reveals which films traveled and which stayed home.",
     "keyPoints": [
       "3,401 — Films in the merged dataset, spanning 1936–2019",
@@ -2775,6 +2831,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A TidyTuesday extract of the Historical Marker Database lists 42,724 markers across 50 states, the District of Columbia and Puerto Rico. Texas holds 10,741 of them, 25.1%, more than three times second-place Georgia. Marker-building spikes in 1890 and 1936, peaks at 6,163 in the 2000s, and is led by one word, church, which appears in 3,519 titles. About 2.8% of markers are flagged missing.",
     "keyPoints": [
       "25.1% — Texas's share of all markers — 10,741 of 42,724, more than three times second-place Georgia",
@@ -2830,6 +2887,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Medium's metadata trail — reading time, claps, publication tags — lets the platform's length-versus-attention promise be tested. A TidyTuesday extract of 78,388 articles from 2017–2018 shows median reading time at 4.00 minutes, with one chess-mastery post reaching 100 minutes. Longer posts sometimes earn more claps, but the scatter is noisy enough that length alone is not a reliable applause machine.",
     "keyPoints": [
       "78,388 — Medium article records in the working dataset",
@@ -2882,6 +2940,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Median P50 fell from 7.00 to 4.80 between 2016 and 2022—a 31% improvement—across 238 HTTP Archive records. SpeedIndex led all metrics; desktop showed consistently faster P50 than mobile. P50 and P90 moved together, and the client–year heatmap revealed persistent device-based speed gaps.",
     "keyPoints": [
       "7.00 → 4.80 — Median P50 fell 31% between 2016 and 2022",
@@ -2934,6 +2993,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "New York and San Francisco export coordination, talent, symbols, and future-facing industries — not physical goods. New York legitimizes and commands; San Francisco invents and prototypes. The comparison fails when reduced to rent or office vacancy alone.",
     "keyPoints": [
       "2 cities — Both sell systems, not goods — New York commands while San Francisco invents",
@@ -2981,6 +3041,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "4,191 UK museums sit at a median area deprivation index of 5.00, with an observed maximum of 10.0. Blenheim Palace anchors the top-name fact box. Inside South West England, Wiltshire scores 2.00 points above the median while Cornwall trails 1.00 point below.",
     "keyPoints": [
       "4,191 — Museums in the working dataset, merged from TidyTuesday 2022-11-22 tables",
@@ -3032,6 +3093,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Everyone in culture and business says \"the narrative changed,\" but almost nobody treats a narrative as something you can actually brief with. Robert Shiller's narrative economics (2019) argues popular stories about money and markets spread like contagious disease — an infection phase, mutation into new slogans, and eventual burnout — and move real decisions independent of whether the underlying facts are true. Timur Kuran's preference falsification (1995) supplies the silence twin: private disbelief hiding behind public compliance until a cascade flips opinion overnight. This is a framework piece, not a measured dataset report — it applies those two published theories to four illustrative, well-known cases and ends with a four-step Monday brief template operators can use without becoming grifters.",
     "keyPoints": [
       "2019 — Publication year of Robert Shiller's \"Narrative Economics,\" the book that treats popular stories as contagious economic objects",
@@ -3082,6 +3144,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Squid Game Season 2 logged 730 million hours viewed, 292 times the 2.5 million-hour median across 27,803 Netflix titles from 2010–2025. The catalog median rose 18% from 5.7 million to 6.7 million hours between the earliest and latest report windows, signaling a higher middle even as mega-hits define the ceiling.",
     "keyPoints": [
       "730,000,000 — Hours viewed by Squid Game Season 2, the top title",
@@ -3133,6 +3196,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The TidyTuesday Christmas-novel extract holds 35 records with a median author birthdate of 1859 and a latest birthdate of 1891. Charles Dickens is the most common author label. The shelf is Victorian-centered: industrial-era childhood, Christian seasonal ritual, serialized storytelling.",
     "keyPoints": [
       "35 — Dataset size — a curated canon, not a market census",
@@ -3184,6 +3248,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Public nuclear test catalogs record 2,051 detonations with a median body-wave magnitude of 0.00—driven by missing measurements—and a maximum of 7.40. The USSR leads by aggregate magnitude, weapons-related tests (WR) dominate purpose codes, and the dataset's year-span artifact collapses to 1970 in summary fields.",
     "keyPoints": [
       "2,051 — Detonation records in TidyTuesday working file — most lack magnitude data",
@@ -3236,6 +3301,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Award shows convert attention into a second life for culture. Film, music, science, literature, theater, and television each run prize systems that manufacture legitimacy through different channels—some tied to box office and campaigns, others to citation networks and institutional memory.",
     "keyPoints": [
       "98th — Academy Awards database complete through 2025/2026 cycle — defines the scale of Oscar gatekeeping",
@@ -3287,6 +3353,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The July live page lost four sections and broke three charts; audio pointed at the wrong file. Rebuilt on Lahman (CC BY-SA) with 2026 from Baseball-Reference (91–71, swept the Cubs, lost the NLDS to Milwaukee). Ten postseasons in 58 seasons; series record 8–10. Tax payroll sum is $1,500.1M, not cash. Better-record teams won 53.2% of untied playoff series, 1995–2025 [47.2–59.3% bootstrap].",
     "keyPoints": [
       "10 — postseasons in 58 seasons after the completed 2026 campaign (was 9 in 57)",
@@ -3321,6 +3388,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Owners approved the Padres sale unanimously on August 17, 2026. The franchise has 10 postseasons in 58 seasons and no World Series. The 2026 club went 91-71, swept the Cubs, and lost the division series to the Brewers. The price is a bet on the market and the ballpark. October is still close to a coin flip.",
     "keyPoints": [
       "Aug 17, 2026 — owners approved the sale unanimously; José E. Feliciano is the control person",
@@ -3372,6 +3440,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "MIT's Pantheon dataset indexes 85,000+ biographies using Wikipedia presence across 15+ language editions. Power, art, and science dominate global memory; sports and business spike in contemporary attention but lack archival durability. Memory-capital cities like Paris, Rome, and London compound fame through centuries of institutional density.",
     "keyPoints": [
       "85,000+ — Biographies indexed across 15+ Wikipedia language editions — multilingual presence signals global memory durability",
@@ -3423,6 +3492,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "National Park Service visitation from 1904–2016 reveals a two-tier system: median annual visits rose from 2,200 to 198,478, while the top five parks captured 52% of all recorded traffic. Golden Gate leads at 14.6 million; Alaska trails the median by 142,104.",
     "keyPoints": [
       "21,560 — Park-year records spanning 1904–2016 in the TidyTuesday dataset",
@@ -3475,6 +3545,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The New England Patriots won six Super Bowls and reached nine Super Bowl appearances from 2001 through 2019. That concentration was not normal franchise building—it was a system shock that compressed what other clubs take generations to claim, then left the question of whether the infrastructure survives the system.",
     "keyPoints": [
       "6 — Super Bowl championships in 19 seasons — tie for most in NFL history",
@@ -3523,6 +3594,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Five U.S. doctorate fields produced 63% of all PhDs awarded between 2008 and 2017. Social sciences led at 4,944 degrees; the median field awarded 85. Psychology and social sciences ran 30.5 above the national median; engineering trailed by 21.5.",
     "keyPoints": [
       "63% — Five fields held this share of all U.S. PhDs awarded, showing extreme concentration",
@@ -3575,6 +3647,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Pixar maintained a 96% median Rotten Tomatoes score across 24 rated theatrical releases, but two films—Cars 2 (40%) and Lightyear—broke the streak. Runtimes climbed 17 minutes between early and recent eras, while CinemaScore grades stayed at A+. TidyTuesday 2025-03-11 data shows 27 features, audience affection remained stable even as critic scores split.",
     "keyPoints": [
       "96% — Median Rotten Tomatoes score — Pixar's critical baseline across rated theatrical releases",
@@ -3627,6 +3700,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A TidyTuesday pizza extract of 10,000 menu records reveals a median price-range minimum of 0.00 and a premium tier at 50.0. The mass of listings sits at zero or missing values, while a thin tail of destination pizzerias cluster at 40–50, requiring separate citation strategies for market claims.",
     "keyPoints": [
       "10,000 — Records in the dataset",
@@ -3677,6 +3751,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Median GDP per capita rose from 5,891 to 12,592 between 1700 and 2017, but mismanaged plastic waste remains geographically concentrated. High income correlates with collection capacity, not automatic cleanliness; lower-income coastal economies show elevated leakage even at modest per-capita generation rates.",
     "keyPoints": [
       "22,204 — Country-year records spanning 1700–2017 in the TidyTuesday dataset",
@@ -3724,6 +3799,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Playboy was founded in 1953 and built its value on the person of Hugh Hefner, who died in 2017. PLBY Group, the company's public parent, went public via SPAC merger in 2021 and now runs an asset-light model licensing the Playboy name and rabbit-head mark in roughly 180 countries. In 2024 the PLBY board rejected a cash-plus-equity offer reported at more than $100 million from Cooper Hefner, Hugh Hefner's son, to reacquire the family's legacy assets, saying it undervalued the company under its continuing licensing model. The rejection is a small, legible data point on a large question: when a founder was the product, what does the market decide is actually worth owning once he is gone.",
     "keyPoints": [
       "1953 — the year Hugh Hefner founded Playboy magazine",
@@ -3775,6 +3851,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "This is an editorial synthesis of two published Artometrics datasets plus one small case study. The franchise dataset shows Pokémon earning $91B lifetime across 103 franchise rows in the TidyTuesday 2019-07-02 file, with merchandise driving 56% of row-sum revenue — a cushion no single actor's box office can match. The margins dataset (median $25,533,818 domestic gross) shows that genre and cast metadata in community-cleaned box-office tables can mislead single-title conclusions. Layered against a small six-film case study of Jared Leto's 2020s slate — worldwide gross ÷ budget ranging 0.65x to 2.04x, with three of six titles below breakeven — the pattern illustrates what concentrated star risk looks like when there is no licensing revenue to absorb it. The personal-conduct angle on Leto belongs to a separate report, \"The Protection Threshold\"; this one stays on the economics.",
     "keyPoints": [
       "$90.9B — Pokémon lifetime revenue (largest single property row in the franchise file)",
@@ -3827,6 +3904,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Dragon-types post a median Attack of 100 with no stat below 80. Bug-types sit at 60 across the board. The type system isn't flavor — it's a stat schema Game Freak has enforced across 949 Pokémon and nine generations. Power creep exists, but it concentrates in the tail: each generation adds extreme outliers while the median holds. Cosmoem, Wailord, and Celesteela violate the size grammar deliberately — the scatter plot isolates them as design decisions, not statistical accidents.",
     "keyPoints": [
       "100 — Median Attack for Dragon-types, the stat-elite generalist with no weakness below 80",
@@ -3879,6 +3957,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Center for Public Integrity's polling-place collection covers 39 states, but only 23 have data for every general election from 2012 to 2020. In those 23, distinct polling-place addresses fell 14.6%, from 45,512 to 38,850. Ohio, Maryland, Indiana and Illinois account for 4,584 of the 6,662 lost, 69%. Maryland went from 1,566 addresses in 2018 to 320 in 2020 when it moved to Election Day vote centers.",
     "keyPoints": [
       "−14.6% — Change in polling-place addresses, 2012 to 2020 — 45,512 down to 38,850 across 23 states",
@@ -3934,6 +4013,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "County-level incarceration data across 1970–2016 reveal regional regimes that diverge for decades, not a single national mass-incarceration curve. The working extract holds 100,000 records; median population is 3,553, the top observation exceeds 6.8 million, and the South is the most common region label.",
     "keyPoints": [
       "100,000 — Records spanning 1970–2016 — coverage window includes federal war on drugs, sentencing-policy shifts, and the post-2000s plateau",
@@ -3985,6 +4065,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "BBC's July 2026 documentary on Jared Leto reopened the question every belated exposé raises: why not sooner? This report reframes it as an economic question — what was he still worth? Leto's 2020s film slate is mixed to softening (Tron: Ares returned 0.65x its reported budget; Masters of the Universe 0.66x), a pattern this report compares against The Weinstein Company's already-declining finances before its 2017 exposure, Bryan Singer's retained directing credit despite a 2017 firing, and two broadcaster cases — Jimmy Savile and Russell Brand — where the institution was selling trust rather than a bankable slate. The comparison is offered as an editorial framework, not a proven index.",
     "keyPoints": [
       "0.65x — Tron: Ares (2025) worldwide gross ÷ reported budget, Leto's most recent lead role",
@@ -4037,6 +4118,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "17,186 U.S. radio station records from TidyTuesday reveal a median frequency of 101 MHz, a high of 1,700 kHz on AM, and Country as the most common format. News/Talk stations sit 1,039 above the median because of their historic AM placement — spectrum physics and format culture tell separate stories about the same dial.",
     "keyPoints": [
       "17,186 — Station records in the dataset — full U.S. license snapshot from TidyTuesday 2022-11-08",
@@ -4084,6 +4166,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A 3,180-record TidyTuesday dataset from June 2019 places the median instant-ramen rating at 3.75 stars on a 5.00 scale. Dozens of brands share the perfect score, compressing the top into a plateau. Malaysia sits 0.50 stars above the median; Thailand trails by 0.25. The meaningful story lives in mid-range country gaps and review volume behind elite scores.",
     "keyPoints": [
       "3.75 — Median stars across 3,180 reviews — half of all ratings fall at or above this threshold",
@@ -4135,6 +4218,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Billboard Hot 100 is a weekly ranking machine: 100 positions, endlessly refreshed. The TidyTuesday billboard extract used here holds 100,000 song-week rows, with a median week position of 50.0 — exactly mid-chart — and a highest observed week position of 100 (the bottom rung).",
     "keyPoints": [
       "100,000 — Records in the working dataset",
@@ -4185,6 +4269,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": true,
+    "releaseDate": null,
     "tldr": "CMS's October 2026 HRRP supplemental file (measurement window July 2021–June 2024) shows 48.15% of hospital–condition pairs above an excess readmission ratio of 1.0. Hip/knee replacement averages 1.004 ERR—the highest of six tracks. New Jersey leads at 65.4% of pairs penalized; for-profits carry a larger high-tier share than non-profits. National AMI, heart-failure, and pneumonia readmission rates fell after 2012 then plateaued, while observation stays and mortality outcomes remain contested in peer-reviewed evaluations.",
     "keyPoints": [
       "48.15% — hospital–condition pairs with ERR > 1.0 in CMS dataset 9n3s-kdb3 (n = 11,720 pairs)",
@@ -4237,6 +4322,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "NYC restaurant inspection scores cluster at a median of 15.0 violation points, but the highest recorded score reaches 156 in a 100,000-record TidyTuesday extract covering 1900–2018. Grade A dominates the distribution, while the numeric scoring system reveals a long tail of extreme violations hidden behind letter grades.",
     "keyPoints": [
       "15.0 — Median violation score across 100,000 inspections — most establishments stay well below penalty thresholds",
@@ -4287,6 +4373,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "California scores 96 on GDP scale, 94 on tech role, and 91 on cultural output. Texas scores 96 on energy, 91 on migration attention, and 86 on GDP. The rivalry persists because each state represents a distinct governance model, export system, and labor market—not because they are interchangeable.",
     "keyPoints": [
       "96 — California's GDP scale score vs. 86 for Texas—both large enough to function as competing national models",
@@ -4338,6 +4425,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Across 27,944 U.S. local education agencies, the median Multi diversity score is 2.38, while Butteville Union Elementary leads at 85.3. Oklahoma sits 4.25 above the national median; New Jersey trails by 0.81. A flat center coexists with extreme upper-tail values.",
     "keyPoints": [
       "27,944 — Local education agencies in the working file — establishes coverage",
@@ -4385,6 +4473,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "San Francisco exports software systems, venture capital, and cultural permission at a global scale while operating within a 47-square-mile peninsula. The central tension is absorption capacity: the city generates economic output faster than it builds housing, office space, or transit to support it. This framework defines six questions any serious SF data portrait must answer.",
     "keyPoints": [
       "1,100+ datasets — DataSF public portal provides building permits, business registrations, 311 cases, and transit data at block level",
@@ -4436,6 +4525,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "A tokenized Sherlock Holmes corpus of 65,958 records shows a median word count of 12.0 and mean of 10.9—a near-symmetric distribution. The top five book entries account for 34% of total word count, while the leading title, The Yellow Face, reaches only 13.0, barely above the file-wide median.",
     "keyPoints": [
       "65,958 — Records in tokenized corpus — each row represents one text unit, not a complete story",
@@ -4485,6 +4575,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Marcia Wallace logged 175 guest appearances across 30 Simpsons seasons in the TidyTuesday dataset—2.7× more than the second-place performer. Season 24 recorded the highest guest density with 65 appearances, and most guest stars appeared only once.",
     "keyPoints": [
       "175 — Marcia Wallace's appearance count across 30 seasons — 2.7× the second-place guest",
@@ -4526,6 +4617,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The TidyTuesday 2021-03-16 video-games extract contains 83,631 Steam title-months from 2012 through 2021. Median average concurrent players (Avg) rose from 212 to 309, a 46 % climb, while the file median sits at 203. Dota 2 leads at 475,924 Avg; the highest single observation reaches 1,584,887. January runs 36.9 above the median; October trails by 23.3.",
     "keyPoints": [
       "203 — Median Avg across all 83,631 title-months, the center of a long-tailed concurrency distribution",
@@ -4578,6 +4670,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "26,688 Steam titles logged between 2004–2018 show median Metascore rising from 70.0 to 73.0. Games with 2–5 million owners score 10 points above the catalog median, while the smallest ownership tier trails by 5 points. Little Triangle leads at 98.0.",
     "keyPoints": [
       "26,688 — Titles in Steam Spy extract spanning 2004–2018",
@@ -4629,6 +4722,7 @@
     "author": null,
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Netflix's What We Watched report for January–June 2026 lists 17,370 titles with at least 50,000 views worldwide (8,193 shows and 9,177 movies), accounting for 96.80 billion named hours. The top 10% of those titles drew 67.9% of named hours, and the top 20% drew 82.6%. No public dataset measures homepage promotion or how many properties a platform markets in a quarter.",
     "keyPoints": [
       "17,370 titles — with at least 50,000 views worldwide in Jan–Jun 2026 (8,193 shows, 9,177 movies)",
@@ -4661,6 +4755,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Super Bowl commercials live a second life on YouTube. In 247 uploads from 2006–2021, median views fell from 111,814 to 33,766 as the archive grew, while the ceiling hit 176,373,378. Five brands—NFL, Doritos, and three others—account for 87% of aggregate views.",
     "keyPoints": [
       "87% — Five brands control this share of aggregate views",
@@ -4713,6 +4808,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The median TV season rating rose from 7.86 to 8.15 between 1990 and 2018—a 0.29-point gain that suggests the \"golden age\" raised the floor more than it crowned new peaks. Among 2,266 records, the overall median stood at 8.11, while the top decile began at 8.79. Touched by an Angel led at 9.60, but the distribution skewed less sharply than golden-age rhetoric implies.",
     "keyPoints": [
       "0.29 — Point increase in median rating from 1990 to 2018—a raised floor, not a spike",
@@ -4764,6 +4860,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "On 29 June 2026, the Suzhou Intermediate People's Court ordered Shenzhen Molly Tea to pay Louis Vuitton ¥10.3 million for infringing seven four-petal flower trademarks. Molly Tea will appeal. The legally routine ruling ignited nationalist backlash: viral posts placed LV's device beside Tang baoxiang decoration, framing the case as cultural appropriation rather than first-to-file doctrine.",
     "keyPoints": [
       "¥10.3M — First-instance damages and costs awarded to Louis Vuitton; judgment is not final",
@@ -4816,6 +4913,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Median state tuition rose from $5,876 in 2004 to $9,141 in 2015—a 56% increase—while Vermont led the nation at $13,486. The top decile began at $11,204, and five states accounted for 38% of aggregate tuition value across 600 state-year observations.",
     "keyPoints": [
       "$5,876→$9,141 — Median tuition rose 56% over 2004–2015",
@@ -4867,6 +4965,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "National turnout reached 132,609,063 in 2014 while the median state recorded 1,170,867 votes, according to 936 election records from 1980–2014. The national aggregate appears as a separate entity in the dataset, sitting 113 times higher than the typical state. Median state turnout rose 52% from 910,290 to 1,387,622 over the period.",
     "keyPoints": [
       "132,609,063 — Peak national turnout in 2014 — 113× the median state",
@@ -4918,6 +5017,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "The Warriors won 73 games in 2015–16—the most in NBA history—and by 2016 were attempting 14.9 more threes per game than the league average. Stephen Curry made 3,747 career threes through 2024, more than any player in history. Four championships (2015, 2017, 2018, 2022) built on a three-point volume advantage that the rest of the NBA copied within a decade.",
     "keyPoints": [
       "73 — Regular season wins in 2015–16 — broke the Bulls' 72-win record and remains the NBA ceiling",
@@ -4970,6 +5070,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Median wastewater discharge across 58,502 facilities is 1,079 m³/day; Singapore's plants average 223,683, while one U.S. facility exceeds 3 million. Secondary treatment dominates headcount, but advanced plants run 681 m³/day above the median—a mix of technology tier and urban scale.",
     "keyPoints": [
       "58,502 — Facilities logged in the TidyTuesday extract, covering operational and proposed plants worldwide",
@@ -5017,6 +5118,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Analysis of 2,916 Census records from 1967–2019 shows median income share held at 10.9%, rose to 11.2% by 2019, while middle brackets ($50,000–$74,999) captured 6.6 points above the median and top brackets ($150,000–$199,999) trailed by 6.7 points.",
     "keyPoints": [
       "2,916 — Census records covering 52 years of household income distribution",
@@ -5069,6 +5171,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "100,000 wine ratings from the TidyTuesday archive show a median score of 88.0, a perfect-score ceiling among elite titles, and Austria leading Chile by 2.00 points — a modest gap in a scoring culture that uses the high end of the scale. The points–price scatter reveals clusters that averages erase.",
     "keyPoints": [
       "100,000 — Records — enough to test whether price predicts points across countries and titles",
@@ -5120,6 +5223,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "Twenty-seven World Series titles distorted the measurement system around the Yankees—winning became an operating requirement, not an achievement. The franchise still spends at the top of the league, but conversion collapsed: five championships from 1996–2009 set a modern efficiency standard that hasn't been met in the 15 seasons since.",
     "keyPoints": [
       "27 — World Series championships — more than any franchise and twice the nearest competitor",
@@ -5171,6 +5275,7 @@
     "author": "kyle-mcauliffe",
     "draft": false,
     "listed": false,
+    "releaseDate": null,
     "tldr": "YouTube is no longer a sidebar in Google's filings: $36.1B in FY2024 YouTube ad revenue, $100B+ paid to creators since 2021 (YouTube, Sep 2025), and 15.8% of U.S. TV watch-time in August 2026 (Nielsen Gauge, August 2026, before Nielsen's September 2026 method change), ahead of Disney (9.3%) and Netflix (7.7%). July 2025 was 13.4%. The Partner Program still splits watch-page ad revenue 55/45 with creators on long-form video. In that economy, the H3 Podcast Frenemies co-host run (Sep 2020–Jun 2021) tripled monthly views and left a structural ceiling; episodes now median 220+ minutes for a smaller core audience.",
     "keyPoints": [
       "$36.1B — YouTube advertising revenue, Alphabet FY2024 10-K",

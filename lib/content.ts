@@ -18,6 +18,15 @@ export type PodcastEpisode = (typeof podcastData)[number];
 export type Author = (typeof authorsData)[number];
 export type LegalPage = (typeof legalData)[number];
 
+export function formatDateBar(now = new Date()) {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  }).format(now);
+}
+
 export function deckLine(description: string, maxWords = 18): string {
   const trimmed = description.trim();
   const match = trimmed.match(/^(.+?[.!?])(?:\s|$)/);
