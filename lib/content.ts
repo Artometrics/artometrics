@@ -161,6 +161,10 @@ export function formatSubjectLabel(subject: string): string {
     .join(" ");
 }
 
+function labelToken(s: string): string {
+  return s.trim().toLowerCase();
+}
+
 /** Desk eyebrow: "Arts · Film · Anime" when subdomain and subject are known. */
 export function sectionLabel(
   tags: string[] | undefined,
@@ -169,13 +173,28 @@ export function sectionLabel(
   if (!tags?.length) return null;
   const domain = primaryDomain(tags);
   const sub = primarySubdomain(tags);
+  const subTitle = sub && SUBDOMAIN_META[sub] ? SUBDOMAIN_META[sub].title : null;
+  const domainTitle = DOMAIN_META[domain].title;
   const subjectPart =
     subject && subject.trim() ? formatSubjectLabel(subject) : null;
-  const desk =
-    sub && SUBDOMAIN_META[sub]
-      ? `${DOMAIN_META[domain].title} · ${SUBDOMAIN_META[sub].title}`
-      : DOMAIN_META[domain].title;
+
+  if (subTitle && subjectPart && labelToken(subjectPart) === labelToken(subTitle)) {
+    return subTitle;
+  }
+
+  const deskParts: string[] = subTitle ? [domainTitle, subTitle] : [domainTitle];
+  const desk = deskParts
+    .filter((part, index) => index === 0 || labelToken(part) !== labelToken(deskParts[index - 1]))
+    .join(" · ");
+
   if (!subjectPart) return desk;
+  if (
+    labelToken(subjectPart) === labelToken(domainTitle) ||
+    (subTitle && labelToken(subjectPart) === labelToken(subTitle)) ||
+    desk.toLowerCase().includes(labelToken(subjectPart))
+  ) {
+    return desk;
+  }
   return `${desk} · ${subjectPart}`;
 }
 

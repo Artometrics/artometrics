@@ -1,6 +1,8 @@
 ---
 import { formatDateBar } from "@/lib/content";
 import { TAGLINE } from "@/lib/tagline.mjs";
+import { DEFAULT_WORDMARK_ID, WORDMARKS } from "@/lib/wordmarks";
+import { jsonForScript } from "../lib/static-charts";
 
 interface Props {
   menuId?: string;
@@ -10,6 +12,7 @@ interface Props {
 
 const { menuId = "nfp-menu", menuBtnId = "nfp-menu-btn", themeBtnId = "nfp-theme-btn" } = Astro.props;
 const dateBar = formatDateBar();
+const wordmark = WORDMARKS.find((mark) => mark.id === DEFAULT_WORDMARK_ID) ?? WORDMARKS[0];
 ---
 
 <div class="ksm-nfp-datebar">
@@ -30,7 +33,19 @@ const dateBar = formatDateBar();
     >
   </button>
   <div class="ksm-nfp-brand">
-    <a href="/" class="ksm-wordmark ksm-nfp-wordmark" aria-label="Artometrics home">ARTOMETRICS</a>
+    <a href="/" class="ksm-nfp-logo wordmark" aria-label="Artometrics home">
+      <span class="ksm-nfp-logo-plate wordmark__plate">
+        <img
+          id="nfp-site-wordmark"
+          alt=""
+          src={wordmark.src}
+          width={600}
+          height={124}
+          decoding="async"
+          fetchpriority="high"
+        />
+      </span>
+    </a>
     <p class="ksm-nfp-tagline">{TAGLINE.replace(/\./g, "")} · reports · data</p>
   </div>
   <button type="button" class="ksm-nfp-icon-btn" id={themeBtnId} aria-label="Toggle light or dark theme">
@@ -48,4 +63,5 @@ const dateBar = formatDateBar();
   <a href="/search">Search</a>
 </nav>
 
+<script type="application/json" id="nfp-wordmark-catalog" set:html={jsonForScript(WORDMARKS)} />
 <script src="/js/newspaper-ui.js" defer></script>
