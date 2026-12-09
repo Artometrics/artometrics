@@ -9,6 +9,7 @@ dek: "Hospitals have paid penalties for a decade. Nearly half of the hospital-co
 heroImage: /images/content/articles/readmitted/hero.png
 audioSrc: /audios/readmitted-kore.mp3
 draft: false
+listed: true
 tags:
   - science
   - medicine

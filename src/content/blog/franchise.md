@@ -10,6 +10,7 @@ dek: "Merchandise, not box office, pays for the world's biggest franchises."
 heroImage: /images/content/articles/franchise/banner.png
 audioSrc: /audios/franchise-kore-v4.mp3
 draft: false
+listed: true
 tags:
   - arts
   - film
@@ -62,6 +63,32 @@ faq:
 <div class="art-callout" id="narration-placeholder">
 <p class="art-p"><strong>Narration placeholder.</strong> The player on this page is the existing Kore recording, 27 minutes 3 seconds, file <code>/audios/franchise-kore-v4.mp3</code>. It reads the October article. This November text has not been re-rendered. Please do not treat the audio as a reading of the paragraphs below.</p>
 </div>
+
+<p class="art-p">Kyle McAuliffe wrote his first pass on this question in graduate econometrics after David Robinson's TidyTuesday screencast <a href="https://youtu.be/1xsbTs9-a50" rel="noopener noreferrer">Analyzing franchise revenue</a> (22 July 2019). The dataset is TidyTuesday's 2 July 2019 <em>media_franchises</em> file — 107 properties from Wikipedia's list of highest-grossing media franchises, with revenue cleaned for R. Robinson's move was simple and stubborn: stop staring at character names and group the rows by owner. Do that and Disney is not merely large; it is operating on a different floor. Roll Marvel and Fox into the same parent and the gap widens. The honest question at the end of that exercise is not "who has the coolest IP?" It is closer to: is there basically one franchise owner? This November ledger is the same exercise with seven more years of Wikipedia edits and a wider basket. [S001]</p>
+
+<h2 id="disney-empire-consolidated" class="anchored">The Disney empire, consolidated</h2>
+<p class="art-p">On Wikipedia revision 1384334611, read 10 November 2026, 140 franchises sum to $1,460.1 billion in stated lifetime consumer spending. Under our first-listed parent rule — map each row to one 2026 corporate name, not a legal title search — Disney is $430.7 billion. That is 29.5% of the list, with a bootstrap range of about 18.0–42.9% depending on which franchises stay in the resample. Warner Bros. Discovery is next at $133.0 billion, then The Pokémon Company at $130.7 billion, Microsoft at $84.2 billion, and Paramount Skydance at $72.8 billion. Disney is roughly 3.2× the second parent and larger than the second and third combined ($263.7 billion). This is not profit, not market share of tickets sold last weekend, and not proof of unlawful monopoly. It is a concentration picture: one assignable parent sits on nearly a third of the nominal ledger everyone else is also standing on. [S017]</p>
+<figure class="art-chart">
+<div class="art-chart-live art-chart-live--roomy" data-chart="/data/articles/franchise/charts/chart12_owner_concentration_2026.plotly.json" data-fallback="/images/content/articles/franchise/charts/chart12_owner_concentration_2026.png" data-source="Wikipedia rev 1384334611 (S017)" role="img" aria-label="Top parent companies on the November 2026 list."></div>
+<figcaption class="art-chart-caption art-chart-caption--visible">First-listed parent on the November list. Disney $430.7B (29.5%). Top five parents: 58.3% (range 52.3–72.7). Not a legal audit.</figcaption>
+</figure>
+<ul class="stat-cards stat-cards--five" aria-label="Assigned parent and listed lifetime revenue">
+<li class="stat-card stat-card--blue"><span class="stat-card__name">Disney</span><strong class="stat-card__value">$430.7B</strong><span class="stat-card__meta">29.5% of $1,460.1B list [S017]</span></li>
+<li class="stat-card stat-card--pink"><span class="stat-card__name">Warner Bros. Discovery</span><strong class="stat-card__value">$133.0B</strong><span class="stat-card__meta">listed lifetime revenue</span></li>
+<li class="stat-card stat-card--cream"><span class="stat-card__name">The Pokémon Company</span><strong class="stat-card__value">$130.7B</strong><span class="stat-card__meta">Nintendo part-owns the copyright; do not add this row to Nintendo's label</span></li>
+<li class="stat-card stat-card--blue"><span class="stat-card__name">Microsoft</span><strong class="stat-card__value">$84.2B</strong><span class="stat-card__meta">includes Call of Duty after the October–November row edit</span></li>
+<li class="stat-card stat-card--pink"><span class="stat-card__name">Paramount Skydance</span><strong class="stat-card__value">$72.8B</strong><span class="stat-card__meta">listed lifetime revenue</span></li>
+</ul>
+<p class="art-p">The 2019 TidyTuesday file makes the same structural point in older dollars. There, the owner field "The Walt Disney Company" alone sums to $259.0 billion. Our roll-up rule folds Marvel Entertainment and 20th Century Fox (among other Disney-tagged rows) into one bar at $426.2 billion — against a standalone Nintendo label of $49.0 billion that does not include The Pokémon Company string. Chart 3a leaves subsidiaries written the way Wikipedia did; Chart 3b collapses them the way an acquirer does. [S001]</p>
+<figure class="art-chart">
+<div class="art-chart-live art-chart-live--roomy" data-chart="/data/articles/franchise/charts/chart3a_disney_non_consolidated.plotly.json" data-fallback="/images/content/articles/franchise/charts/chart3a_disney_non_consolidated.png" data-source="S001, 2019 baseline" role="img" aria-label="2019 owner totals with subsidiaries left separate."></div>
+<figcaption class="art-chart-caption art-chart-caption--visible">2019 owner field, subsidiaries left as written — $259.0B on the Walt Disney Company label alone.</figcaption>
+</figure>
+<figure class="art-chart">
+<div class="art-chart-live art-chart-live--roomy" data-chart="/data/articles/franchise/charts/chart3b_disney_consolidated.plotly.json" data-fallback="/images/content/articles/franchise/charts/chart3b_disney_consolidated.png" data-source="S001, 2019 baseline" role="img" aria-label="2019 owner totals with Disney subsidiaries rolled together."></div>
+<figcaption class="art-chart-caption art-chart-caption--visible">Same 2019 file, Marvel and Fox rolled into Disney — $426.2B. A counting rule, not a court filing.</figcaption>
+</figure>
+<p class="art-p"><strong>Caveats worth keeping beside the chart.</strong> Disney's share range (18.0–42.9) is wide because the bootstrap resamples franchises, not because antitrust law has a margin of error. Spider-Man's row lists Marvel and Sony in different fields — film and merchandise rights are not one clean owner string. Pokémon's $130.7 billion sits with The Pokémon Company; Nintendo, Game Freak and Creatures share the copyright. Treating that row as "Nintendo's" would flatter simplicity and insult the spreadsheet.</p>
 
 <h2 id="pokemon" class="anchored">How does Pokémon end up this large?</h2>
 <p class="art-p">Pokémon is listed at $130.7 billion. Star Wars is $46.7 billion and the Marvel Cinematic Universe is $37.5 billion. Add those two film-world rows and you get $84.2 billion. You can bring a space station and a team of superheroes. On this list, the merchandise still needs counting. [S017]</p>
@@ -146,28 +173,8 @@ faq:
 <p class="art-p">Wizarding World started with books and then became films and merchandise. Its existence does not mean any successful novel can support endless films. The later Fantastic Beasts films are a reason to ask about execution, not a reason to blame the original medium.</p>
 
 <h2 id="disney" class="anchored">How much of the table sits with Disney?</h2>
-<p class="art-p">First decide what "Disney" includes. On the <strong>2019 file</strong>, the owner string "The Walt Disney Company" sums to $259.0 billion. Roll in the subsidiaries the way our rule does and the same file sums to $426.2 billion. The standalone Nintendo label, which does not include the Pokémon Company string, is $49.0 billion. Leaving the rooms uncounted is a good way to lose the house. Combining them still needs a rule, especially when rights are shared. [S001]</p>
-<figure class="art-chart">
-<div class="art-chart-live art-chart-live--roomy" data-chart="/data/articles/franchise/charts/chart3a_disney_non_consolidated.plotly.json" data-fallback="/images/content/articles/franchise/charts/chart3a_disney_non_consolidated.png" data-source="S001, 2019 baseline" role="img" aria-label="2019 owner totals with subsidiaries left separate."></div>
-<figcaption class="art-chart-caption art-chart-caption--visible">2019 owner field, subsidiaries left as written.</figcaption>
-</figure>
-<figure class="art-chart">
-<div class="art-chart-live art-chart-live--roomy" data-chart="/data/articles/franchise/charts/chart3b_disney_consolidated.plotly.json" data-fallback="/images/content/articles/franchise/charts/chart3b_disney_consolidated.png" data-source="S001, 2019 baseline" role="img" aria-label="2019 owner totals with Disney subsidiaries rolled together."></div>
-<figcaption class="art-chart-caption art-chart-caption--visible">Same file, one roll-up rule. Not a legal audit.</figcaption>
-</figure>
-<p class="art-p">On the <strong>November 2026 list</strong>, the same style of first-listed parent puts Disney at $430.7 billion, 29.5%, with a range of 18.0–42.9. The top five are 58.3%, range 52.3–72.7. [S017]</p>
-<ul class="stat-cards stat-cards--five" aria-label="Assigned parent and listed lifetime revenue">
-<li class="stat-card stat-card--blue"><span class="stat-card__name">Disney</span><strong class="stat-card__value">$430.7B</strong><span class="stat-card__meta">listed lifetime revenue</span></li>
-<li class="stat-card stat-card--pink"><span class="stat-card__name">Warner Bros. Discovery</span><strong class="stat-card__value">$133.0B</strong><span class="stat-card__meta">listed lifetime revenue</span></li>
-<li class="stat-card stat-card--cream"><span class="stat-card__name">The Pokémon Company</span><strong class="stat-card__value">$130.7B</strong><span class="stat-card__meta">listed lifetime revenue</span></li>
-<li class="stat-card stat-card--blue"><span class="stat-card__name">Microsoft</span><strong class="stat-card__value">$84.2B</strong><span class="stat-card__meta">listed lifetime revenue</span></li>
-<li class="stat-card stat-card--pink"><span class="stat-card__name">Paramount Skydance</span><strong class="stat-card__value">$72.8B</strong><span class="stat-card__meta">listed lifetime revenue</span></li>
-</ul>
-<figure class="art-chart">
-<div class="art-chart-live art-chart-live--roomy" data-chart="/data/articles/franchise/charts/chart12_owner_concentration_2026.plotly.json" data-fallback="/images/content/articles/franchise/charts/chart12_owner_concentration_2026.png" data-source="S017" role="img" aria-label="Top parent companies on the November 2026 list."></div>
-<figcaption class="art-chart-caption art-chart-caption--visible">Microsoft's bar includes Call of Duty, which is why it is larger than it was in October.</figcaption>
-</figure>
-<p class="art-p">The 2019 file, with today's parent labels, put the top five at 62.8% in one of our checks and 46.4% before that roll-up. Consolidation changes the answer. None of this means a company earned every dollar historically spent on a character it now controls. Spider-Man's merchandise and film rights connect Disney/Marvel and Sony in different ways. Pokémon's row sits with The Pokémon Company; Nintendo, Game Freak and Creatures share the copyright. Adding $130.7 billion to Nintendo's old $49.0 billion label would mix dates and pretend the rights were simpler than they are. [S001; S017]</p>
+<p class="art-p">The concentration charts at the top of this report are the short answer. The longer answer is that consolidation changes the denominator. The 2019 file, relabeled with today's parent names, puts the top five at 62.8% in one of our checks and 46.4% before the roll-up. On the November list the top five are 58.3% (52.3–72.7). None of that means a company earned every dollar audiences once spent on a character it now controls — lifetime list estimates are not cash to the rights holder. [S001; S017]</p>
+<p class="art-p">Microsoft's bar grew in November because Call of Duty's row moved to $40 billion. Warner's DC rows remain awkwardly sliced: Batman, Superman and the DC Extended Universe sum to $46.1 billion on the 2026 list, while Wizarding World is a separate $35.1 billion row. These groupings are editorial convenience on a wiki table, not a clean corporate account. [S017]</p>
 <p class="art-p">For Warner, the November list's DC rows are Batman $29.9 billion, Superman $8.2 billion and the DC Extended Universe $8.0 billion. The sum is $46.1 billion. That sum is three rows on the 2026 list (S017), not a total from the 2019 file. An earlier version of this paragraph pointed the 2026 figure at <code>franchise.csv</code>, which is the 2019 file. That citation was wrong, and it is withdrawn. The 2019 DC sum, same three names, is $44.4 billion (S001). Wizarding World, $35.1 billion, is a separate Warner row. These groupings are not a clean, non-overlapping corporate account. [S017; S001]</p>
 
 <h2 id="deals" class="anchored">What did those billions buy?</h2>
@@ -243,10 +250,15 @@ faq:
 </ul>
 <p class="art-p">Before you quote a number from this report, give its vintage (the Wikipedia revision and the date we read it), give the range, say that it is an estimate of consumer spending, and check the <a href="/franchise/changelog">changelog</a> for a later revision. [S017]</p>
 
+<h2 id="kyles-take" class="anchored">Kyle's take: Is that a problem?</h2>
+<p class="art-p"><em>Opinion, by Kyle McAuliffe.</em> I do not think this spreadsheet settles antitrust law, and Wikipedia's franchise list is not a merger ledger. It does settle the vibe. When you group rows the way Robinson grouped them in 2019 — and the way we still group them here — you are looking at a market where one assignable parent holds roughly a third of the nominal lifetime total and the next two parents do not catch up even added together. Disney did not get there only by inventing characters in a garage. It bought Pixar, Marvel and Lucasfilm, then paid $71.3 billion in cash and stock for 21st Century Fox in a 2018 SEC exhibit — a deal that, among many other assets, put <em>The Simpsons</em> on the same corporate map as Mickey Mouse. [S009–S012]</p>
+<p class="art-p">The same company's FY2025 10-K reports Sports revenue of $17.7 billion — ESPN lives in that segment, not in a Princess row — alongside Entertainment and Experiences that include parks and merchandise. [S093] I am not going to pretend ESPN dollars belong to a cartoon mouse. I am going to notice that the firm on the other side of a toy license may also be the firm behind the game you watched last night and the theme-park queue you stood in on vacation. That is a lot of cultural plumbing in one place.</p>
+<p class="art-p">Whether that is a <em>problem</em> is for courts, regulators and adults with better briefcases than mine. Whether it is <em>real</em> is what the chart shows. And if you have ever wondered why The Simpsons can ride a rollercoaster at Universal while Fox-era episodes stream inside Disney's bundle — that is not this article claiming to know every license term. It is an invitation to ask who signed what, and when, and whether anyone without nine figures and a law department still has a seat at the table.</p>
+
 <h2 id="takeaway" class="anchored">What to keep</h2>
-<p class="art-p">Counting only movies leaves out most of this list. Merchandise, licensing and retail are 55.6% of the recorded lifetime spending, inside a range wide enough to respect. Pokémon's $130.7 billion is larger than Star Wars and the MCU combined. Five assigned parents sit behind 58.3% of the table, on a rule that is not a title search. [S017]</p>
-<p class="art-p">Every useful comparison needs a date, a denominator and a description of what the number measures. Consumer spending is not profit. A changed estimate is not a collapsing business. A national label is not a national industry. Buying a company does not retroactively earn the money audiences once spent on its characters.</p>
-<p class="art-p">The characters may travel between games, films, shelves and parks. The accounting labels should travel with them.</p>
+<p class="art-p">Merchandise, licensing and retail are 55.6% of this list (range 43.2–65.8). Pokémon at $130.7 billion is larger than Star Wars and the MCU combined. Those are different lessons from the same ledger: extraction through toys and cards, and ownership through decades of acquisitions. Pokémon shows what sustained merchandise can do when the story meets the shelf. Disney shows what buying the companies that own the stories does when you refuse to leave subsidiaries counted as strangers. [S017; S001]</p>
+<p class="art-p">The companies that have mastered both — merchandise and acquisition — are not playing the same game as everyone else. They operate higher on the stack. You can respect the craft and still finish the article realizing there is, for practical purposes, one dominant franchise owner on this table, with a handful of very large runners-up who do not close the gap when you add them in pairs.</p>
+<p class="art-p">Every useful comparison still needs a date, a denominator, and a plain sentence about what the number measures. Consumer spending is not profit. A revised Wikipedia row is not a corporate collapse. A national label is not a national industry. But ownership labels should follow the cash — even when the cash is wearing a Spider-Man mask and the owner field lists two companies at once.</p>
 
 <h2 id="gallery" class="anchored">More charts</h2>
 <p class="art-p">Twenty-four candidates were drawn in the same theme and scored for a single point, a surprise, whether a phone can read them, and whether the data can hold the claim. The five above led. Eight more are below: swipe or use the buttons. Nothing moves on its own. Scores and the contact sheet: <a href="/data/articles/franchise/charts/candidates/scores.csv">scores.csv</a>, <a href="/data/articles/franchise/charts/candidates/contact_sheet.png">contact sheet</a>.</p>

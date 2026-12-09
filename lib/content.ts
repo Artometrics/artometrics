@@ -182,6 +182,13 @@ export function getBlogPosts(): BlogPost[] {
     .sort((a, b) => new Date(b.pubDate!).getTime() - new Date(a.pubDate!).getTime());
 }
 
+/** Magazine-front candidates: explicit `listed: true` in blog frontmatter (not `draft`). */
+export function getListedBlogPosts(): BlogPost[] {
+  return getBlogPosts()
+    .filter((post) => Boolean((post as BlogPost & { listed?: boolean }).listed))
+    .sort((a, b) => new Date(b.pubDate!).getTime() - new Date(a.pubDate!).getTime());
+}
+
 export function getBlogPost(slug: string | undefined): BlogPost | undefined {
   if (!slug) return undefined;
   return getBlogPosts().find((p) => p.slug === slug);
