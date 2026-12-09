@@ -922,6 +922,14 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   filter: none !important;
 }
 
+/* Listed newspaper reports: chrome already supplies masthead + hero. */
+.report-page--newspaper > header.cover,
+.report-page--newspaper > nav.share-row,
+.report-page--newspaper > .report-updated,
+.report-page--newspaper > p.report-dek {
+  display: none !important;
+}
+
 /* Inline essay figures. */
 .ksm-nfp-prose figure.ksm-essay-figure {
   margin: 1.8em 0;

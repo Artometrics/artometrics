@@ -34,6 +34,7 @@ export const BLOG_SUBJECT_BY_SLUG = {
   fame: "Pop Music",
   fandom: "Fandom",
   franchise: "Franchises",
+  "gta-6-leak": "Gaming",
   games: "Board Games",
   geopolitics: "Exports",
   giants: "Giants",

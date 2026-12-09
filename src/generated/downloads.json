@@ -428,6 +428,17 @@
     "transcript": "/exports/transcripts/giants.txt",
     "github": null
   },
+  "gta-6-leak": {
+    "slug": "gta-6-leak",
+    "dataset": null,
+    "quarto": null,
+    "html": null,
+    "pdf": null,
+    "epub": null,
+    "audio": null,
+    "transcript": null,
+    "github": null
+  },
   "gutenberg": {
     "slug": "gutenberg",
     "dataset": null,

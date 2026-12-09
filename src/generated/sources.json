@@ -1436,6 +1436,26 @@
           "fixes": []
         },
         {
+          "slug": "gta-6-leak",
+          "title": "Take-Two's takedowns hit thousands of GTA 6 PC port repositories, but the ports keep coming back",
+          "kicker": "Gaming",
+          "href": "/gta-6-leak",
+          "updatedThrough": "Updated through: not yet checked",
+          "updatedThroughKind": "unchecked",
+          "datasets": [],
+          "citations": [
+            {
+              "text": "",
+              "href": "https://www.bbc.co.uk/news/articles/c9zr5nyv5dj2o"
+            },
+            {
+              "text": "",
+              "href": "https://raw.githubusercontent.com/github/dmca/master/2026/11/2026-11-24-take-two.md"
+            }
+          ],
+          "fixes": []
+        },
+        {
           "slug": "steam",
           "title": "Ten Hours per Dollar Owns the Shelf",
           "kicker": "Steam",
