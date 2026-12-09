@@ -825,6 +825,10 @@ body.newspaper-site .ksm-page--newspaper {
   --cream: #000000;
   --muted: #1a1a1a;
   --subtle: #333333;
+  --sys-ink: #000000;
+  --sys-muted: #333333;
+  --sys-panel: #ffffff;
+  --sys-plot: #ffffff;
 }
 
 html[data-theme="dark"] body.newspaper-site,
@@ -833,6 +837,10 @@ html[data-theme="dark"] body.newspaper-site .ksm-page--newspaper {
   --cream: #ffffff;
   --muted: #e6e6e6;
   --subtle: #cccccc;
+  --sys-ink: #f5f5f5;
+  --sys-muted: #cccccc;
+  --sys-panel: #000000;
+  --sys-plot: #000000;
 }
 
 /* —— Dec 9: crisp monochrome ink on home, essay and launcher ——
@@ -1092,6 +1100,49 @@ body.newspaper-site .report-page--newspaper .ksm-nfp-prose .keyfig__value {
 
 html[data-theme="dark"] body.newspaper-site .report-page--newspaper .ksm-nfp-section-kicker {
   color: #e6e6e6 !important;
+}
+
+html[data-theme="dark"] body.newspaper-site .report-page--newspaper .report-body.artometrics-article-body,
+html[data-theme="dark"] body.newspaper-site .report-page--newspaper .report-body.artometrics-article-body.ksm-nfp-prose {
+  color: var(--newspaper-ink, #f5f5f5) !important;
+  -webkit-text-fill-color: var(--newspaper-ink, #f5f5f5) !important;
+}
+
+html[data-theme="dark"] body.newspaper-site .report-page--newspaper .report-body.artometrics-article-body :is(
+  p,
+  li,
+  h2,
+  h3,
+  h4,
+  strong,
+  em,
+  blockquote,
+  ol,
+  ul,
+  td,
+  th,
+  .art-p,
+  .art-chart-caption,
+  figcaption,
+  a
+),
+html[data-theme="light"] body.newspaper-site .report-page--newspaper .report-body.artometrics-article-body :is(
+  p,
+  li,
+  h2,
+  h3,
+  h4,
+  strong,
+  em,
+  blockquote,
+  ol,
+  ul,
+  .art-p,
+  figcaption,
+  a
+) {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
 }
 
 .ksm-nfp-share {

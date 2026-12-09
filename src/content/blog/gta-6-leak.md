@@ -16,7 +16,7 @@ tags:
 subject: Gaming
 ---
 
-GTA 6 had [the biggest entertainment launch in history](https://www.bbc.co.uk/news/articles/c9zr5nyv5dj2o), according to BBC News. Its headline on November 20, 2026 read: "GTA 6 sales hit $3.8bn in a single day - the biggest entertainment launch in history." The story says Take-Two, Rockstar's parent company, described the figure as an estimate of retail sales through the end of launch day, November 19.
+<p>GTA 6 had <a href="https://www.bbc.co.uk/news/articles/c9zr5nyv5dj2o">the biggest entertainment launch in history</a>, according to BBC News. Its headline on November 20, 2026 read: "GTA 6 sales hit $3.8bn in a single day - the biggest entertainment launch in history." The story says Take-Two, Rockstar's parent company, described the figure as an estimate of retail sales through the end of launch day, November 19.</p>
 
 <figure class="ksm-essay-figure">
   <img src="/images/content/articles/gta-6-leak/bbc-headline.webp" alt="BBC News headline, November 20, 2026" width="1280" height="720" loading="lazy" decoding="async" />
