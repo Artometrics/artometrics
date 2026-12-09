@@ -266,6 +266,11 @@ const blog = listFiles(join(CONTENT, "blog")).map((file) => {
     channels: [domain],
     author: data.author ?? null,
     draft: Boolean(data.draft),
+    listed: Boolean(data.listed),
+    releaseDate:
+      typeof data.releaseDate === "string" && data.releaseDate.trim()
+        ? data.releaseDate.trim()
+        : null,
     tldr: typeof data.tldr === "string" ? data.tldr.trim() : null,
     keyPoints,
     faq,

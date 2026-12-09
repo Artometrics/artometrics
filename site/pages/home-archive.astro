@@ -1,0 +1,18 @@
+---
+import Base from "../layouts/Base.astro";
+import DeskHome from "../components/DeskHome.astro";
+import { TAGLINE } from "@/lib/tagline.mjs";
+---
+
+<Base
+  title={`Artometrics — classic home (${TAGLINE})`}
+  description="Previous Artometrics desk homepage (archived)."
+  path="/home-archive"
+  robots="noindex, follow"
+  footer="site"
+>
+  <p class="wrap page" style="margin-bottom:0">
+    <span class="kicker">Archive</span> · <a href="/">Return to the newspaper front page</a>
+  </p>
+  <DeskHome />
+</Base>

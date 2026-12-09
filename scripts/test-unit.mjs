@@ -352,7 +352,9 @@ assert(ebookCard.includes("magazineIssueHref"), "ebook entry opens the page-flip
 const home = readFileSync(join(ROOT, "site/pages/index.astro"), "utf8");
 assert(!home.includes("home-c"), "home is not the narrow home column");
 assert(!home.includes("desk-nav"), "home does not put the section strip back");
-assert(home.includes("DeskHome"), "home is the desk-sections front page");
+assert(home.includes("NewspaperHome"), "home is the newspaper front page");
+assert(home.includes("newspaper.css"), "home loads newspaper stylesheet");
+assert(readFileSync(join(ROOT, "site/pages/home-archive.astro"), "utf8").includes("DeskHome"), "classic desk home archived at home-archive");
 const deskHome = ["site/components/DeskHome.astro", "site/components/CategoryGrid.astro", "site/lib/desks.ts"]
   .map((file) => readFileSync(join(ROOT, file), "utf8"))
   .join("\n");
@@ -598,8 +600,12 @@ assert(!deskHome.includes("Trending"), "Trending is not a homepage control");
 assert(header.includes('id="close-menu"'), "Close is in the menu");
 assert(header.indexOf('id="close-menu"') < header.indexOf('id="nav-search"'), "Close comes before the search field");
 assert(header.indexOf('id="nav-search"') < header.indexOf('id="nav-clear"'), "Clear comes after the search field");
-assert(home.includes('footer="site"'), "the front page renders the full footer bumper");
-assert(reportPage.includes('footer="site"'), "report pages render the full footer bumper");
+assert(home.includes('footer="none"'), "the newspaper front page uses its own footer chrome");
+assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-foot"), "newspaper home has footer links");
+assert(
+  reportPage.includes('useNewspaperArticle ? "none" : "site"') || reportPage.includes('footer={useNewspaperArticle ? "none" : "site"}'),
+  "listed newspaper reports omit the site footer; others keep the bumper",
+);
 assert(reportPage.includes("CategoryGrid"), "report pages end with the homepage category grid");
 assert(reportPage.includes("ShareRow") && reportPage.indexOf("<ArticleCover") < reportPage.indexOf("<ShareRow"), "the share row sits directly under the cover");
 assert(reportPage.includes("Artwork downloads") || reportPage.includes("artwork"), "article downloads stay on the report");

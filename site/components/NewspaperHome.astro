@@ -1,0 +1,173 @@
+---
+import { formatDateBar, getBlogPost, reportHeadlineRest, reportKicker } from "@/lib/content";
+import { TAGLINE } from "@/lib/tagline.mjs";
+import { siteFlags } from "@/lib/visibility";
+import {
+  countLockedPosts,
+  countOpenListed,
+  getHomeSectionLabel,
+  getHomeStoryRows,
+  getHomeTiles,
+} from "@/lib/homepageFeed";
+
+const dateBar = formatDateBar();
+const featured = getBlogPost(siteFlags.featuredPost);
+const tiles = getHomeTiles();
+const sectionLabel = getHomeSectionLabel(tiles);
+const stories = getHomeStoryRows();
+const openCount = countOpenListed();
+const lockedCount = countLockedPosts();
+const heroTitle = featured
+  ? `${reportKicker(featured.title, featured.subject)}: ${reportHeadlineRest(featured.title)}`
+  : "";
+---
+
+<div class="ksm-page ksm-page--newspaper">
+  <div class="ksm-nfp ksm-nfp--weekly">
+    <div class="ksm-nfp-datebar">
+      <time datetime={new Date().toISOString().slice(0, 10)}>{dateBar}</time>
+    </div>
+
+    <header class="ksm-nfp-top">
+      <button type="button" class="ksm-nfp-icon-btn" id="nfp-menu-btn" aria-expanded="false" aria-controls="nfp-menu" aria-label="Open section menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="ksm-nfp-brand">
+        <a href="/" class="ksm-wordmark ksm-nfp-wordmark" aria-label="Artometrics home">ARTOMETRICS</a>
+        <p class="ksm-nfp-tagline">{TAGLINE.replace(/\./g, "")} · reports · data</p>
+      </div>
+      <button type="button" class="ksm-nfp-icon-btn" id="nfp-theme-btn" aria-label="Toggle light or dark theme">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      </button>
+    </header>
+
+    <nav id="nfp-menu" class="ksm-nfp-menu" hidden aria-label="Sections">
+      <a href="/blog">Reports</a>
+      <a href="/blog">Blog</a>
+      <a href="/about">About</a>
+      <a href="/home-archive">Classic home</a>
+      <a href="/search">Search</a>
+    </nav>
+
+    {featured ? (
+      <a class="ksm-nfp-hero" href={`/${featured.slug}`}>
+        <img class="ksm-nfp-hero-img" src={featured.heroImage} alt="" loading="eager" width="1200" height="675" />
+        <span class="ksm-nfp-hero-scrim" />
+        <div class="ksm-nfp-hero-copy">
+          <h1 class="ksm-nfp-hero-title">{heroTitle}</h1>
+          {(featured as { dek?: string }).dek || featured.description ? (
+            <p class="ksm-nfp-hero-dek">{(featured as { dek?: string }).dek || featured.description}</p>
+          ) : null}
+        </div>
+      </a>
+    ) : (
+      <p>Featured report missing. Set <code>featuredPost</code> in siteFlags.json.</p>
+    )}
+
+    {tiles.length ? (
+      <section class="ksm-nfp-grid-section" aria-labelledby="nfp-grid-heading">
+        <h2 id="nfp-grid-heading" class="ksm-nfp-grid-kicker">{sectionLabel} →</h2>
+        <div class="ksm-nfp-tile-grid">
+          {tiles.map((tile) =>
+            tile.kind === "locked" ? (
+              <div class="ksm-nfp-tile ksm-nfp-tile--locked" aria-disabled="true">
+                <img class="ksm-nfp-tile-img" src={tile.image} alt="" loading="lazy" />
+                <span class="ksm-nfp-tile-scrim" />
+                <span class="ksm-nfp-tile-lock" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                </span>
+                <span class="ksm-nfp-tile-title">{tile.title}</span>
+                <span class="ksm-nfp-tile-soon">{tile.comingLabel}</span>
+              </div>
+            ) : (
+              <a class="ksm-nfp-tile" href={tile.href}>
+                <img class="ksm-nfp-tile-img" src={tile.image} alt="" loading="lazy" />
+                <span class="ksm-nfp-tile-scrim" />
+                <span class="ksm-nfp-tile-title">{tile.title}</span>
+              </a>
+            ),
+          )}
+        </div>
+        {lockedCount > 24 ? <p class="ksm-nfp-grid-note">{lockedCount} reports in progress; grid shows 24 locked tiles.</p> : null}
+      </section>
+    ) : null}
+
+    {stories.length ? (
+      <section class="ksm-nfp-rows" aria-labelledby="nfp-rows-heading">
+        <h2 id="nfp-rows-heading" class="visually-hidden">Story list</h2>
+        <ul class="ksm-nfp-row-list">
+          {stories.map((row) => (
+            <li>
+              {row.locked ? (
+                <div class="ksm-nfp-row ksm-nfp-row--locked">
+                  <span class="ksm-nfp-row-text">
+                    <span class="ksm-nfp-row-meta">{row.section}{row.dateLabel ? ` · ${row.dateLabel}` : ""} · Locked</span>
+                    <span class="ksm-nfp-row-headline">{row.title}</span>
+                    <span class="ksm-nfp-row-byline">by {row.author}</span>
+                  </span>
+                  <img class="ksm-nfp-row-thumb ksm-nfp-bw" src={row.image} alt="" loading="lazy" />
+                </div>
+              ) : (
+                <a class="ksm-nfp-row" href={row.href}>
+                  <span class="ksm-nfp-row-text">
+                    <span class="ksm-nfp-row-meta">{row.section}{row.dateLabel ? ` · ${row.dateLabel}` : ""}</span>
+                    <span class="ksm-nfp-row-headline">{row.title}</span>
+                    <span class="ksm-nfp-row-byline">by {row.author}</span>
+                  </span>
+                  <img class="ksm-nfp-row-thumb" src={row.image} alt="" loading="lazy" />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null}
+
+    <div class="ksm-nfp-featured-strip" role="presentation">
+      <span>Featured reports</span>
+      <span>{openCount} open · {lockedCount} in progress</span>
+    </div>
+
+    <footer class="ksm-nfp-foot" aria-label="Site">
+      <a href="/blog">Reports</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/home-archive">Classic home</a>
+    </footer>
+  </div>
+</div>
+
+<script>
+  const menuBtn = document.getElementById("nfp-menu-btn");
+  const menu = document.getElementById("nfp-menu");
+  const themeBtn = document.getElementById("nfp-theme-btn");
+  menuBtn?.addEventListener("click", () => {
+    const open = menu?.hasAttribute("hidden");
+    if (open) menu?.removeAttribute("hidden");
+    else menu?.setAttribute("hidden", "");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  themeBtn?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    root.setAttribute("data-theme", next);
+    root.style.colorScheme = next === "light" ? "light" : "dark";
+    try {
+      localStorage.setItem("artometrics-theme", next);
+    } catch (_) {}
+  });
+</script>
+
+<style>
+  .ksm-nfp-grid-note {
+    margin: 10px 0 0;
+    font-family: var(--nfp-mono, monospace);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ksm-nfp-row--locked {
+    cursor: default;
+    opacity: 0.92;
+  }
+</style>

@@ -1,0 +1,968 @@
+/* Temporary NYT-style front page — self-hosted fonts, overrides v3 global sans */
+
+@font-face {
+  font-family: "Chomsky";
+  src: url("/fonts/Chomsky.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UnifrakturCook";
+  src: url("/fonts/UnifrakturCook-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/skins/source-serif-4.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/fonts/skins/source-serif-4.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Piazzolla.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("/fonts/Piazzolla-Italic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Beat v3.css `*:not(.ksm-wordmark) { font-family: Inter !important }` */
+.ksm-page--newspaper {
+  --newspaper-ink: #111111;
+  --newspaper-paper: #ffffff;
+  --nfp-serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, "Times New Roman", serif;
+  --nfp-display: "Fraunces", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --nfp-blackletter: "Chomsky", "UnifrakturCook", "Times New Roman", serif;
+  background: var(--newspaper-paper) !important;
+  color: var(--newspaper-ink) !important;
+}
+
+html:has(.ksm-page--newspaper),
+html:has(.ksm-page--newspaper) body {
+  background: #ffffff !important;
+  color: #111111 !important;
+}
+
+.ksm-page--newspaper .v3-sky,
+.ksm-page--newspaper .ksm-topbar,
+.ksm-page--newspaper .ksm-utility,
+.ksm-page--newspaper .ksm-side,
+.ksm-page--newspaper .ksm-mobile-chrome,
+.ksm-page--newspaper .ksm-footer {
+  display: none !important;
+}
+
+.ksm-page--newspaper .ksm-main {
+  padding-bottom: 0 !important;
+}
+
+.ksm-page--newspaper .ksm-frame {
+  background: #fff !important;
+}
+
+.ksm-nfp {
+  color: var(--newspaper-ink, #111);
+  background: #fff;
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 20px 56px;
+  box-sizing: border-box;
+  min-height: 100%;
+}
+
+@media (min-width: 720px) {
+  .ksm-nfp {
+    padding: 32px 40px 72px;
+  }
+}
+
+.ksm-nfp-masthead {
+  text-align: center;
+  padding: 4px 0 0;
+}
+
+.ksm-nfp-nameplate {
+  padding: 0 0 12px;
+  margin: 0 0 0;
+  border-bottom: 1px solid #111;
+  box-shadow: 0 3px 0 0 #111;
+}
+
+.ksm-nfp-wordmark {
+  display: inline-block;
+  font-family: var(--nfp-blackletter) !important;
+  font-size: clamp(3rem, 11vw, 4.75rem) !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: none !important;
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+  text-decoration: none;
+  margin: 0;
+}
+
+.ksm-nfp-wordmark:hover {
+  opacity: 0.88;
+}
+
+.ksm-nfp-monogram-s {
+  font-family: "UnifrakturCook", "Chomsky", serif !important;
+  font-size: 1.12em;
+  display: inline-block;
+  transform: translateY(0.04em);
+  letter-spacing: 0;
+}
+
+.ksm-nfp-date-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  padding: 11px 0 10px;
+  border-bottom: 1px solid #111;
+  font-family: var(--nfp-serif) !important;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.14em !important;
+  text-transform: lowercase;
+  color: #222;
+}
+
+.ksm-nfp-date-row time,
+.ksm-nfp-date-row .ksm-nfp-section,
+.ksm-nfp-date-row .ksm-nfp-meta {
+  font-family: inherit !important;
+  font-weight: 600 !important;
+  text-transform: lowercase;
+  font-variant: small-caps;
+}
+
+.ksm-nfp-section::before,
+.ksm-nfp-section::after {
+  content: "·";
+  margin: 0 0.45em;
+  font-variant: normal;
+  opacity: 0.85;
+}
+
+.ksm-nfp-section::before {
+  margin-left: 0;
+}
+
+.ksm-nfp-article {
+  margin-top: 28px;
+}
+
+.ksm-nfp-headline {
+  font-family: var(--nfp-display) !important;
+  font-size: clamp(1.9rem, 5.5vw, 2.85rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  text-transform: none !important;
+  margin: 0 0 14px;
+  color: #111 !important;
+  -webkit-text-fill-color: #111 !important;
+}
+
+.ksm-nfp-dek {
+  font-family: var(--nfp-serif) !important;
+  font-size: clamp(1.05rem, 2.5vw, 1.22rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  color: #2a2a2a !important;
+  margin: 0 0 18px;
+  max-width: 42rem;
+}
+
+.ksm-nfp-byline {
+  font-family: var(--nfp-serif) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.1em !important;
+  text-transform: lowercase;
+  color: #444 !important;
+  margin: 0 0 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #111;
+}
+
+.ksm-nfp-byline a {
+  color: inherit !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ksm-nfp-prose {
+  max-width: 65ch;
+  margin: 28px auto 0;
+  font-family: var(--nfp-serif) !important;
+  font-size: 18px !important;
+  font-weight: 400 !important;
+  line-height: 1.72 !important;
+  letter-spacing: 0 !important;
+  color: #111 !important;
+}
+
+.ksm-nfp-prose p {
+  margin: 0 0 1.15em;
+  font-family: inherit !important;
+}
+
+.ksm-nfp-lede {
+  margin: 0 0 1.15em;
+}
+
+.ksm-nfp-lede::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.ksm-nfp-dropcap {
+  float: left;
+  font-family: var(--nfp-display) !important;
+  font-size: 3.55em;
+  line-height: 0.78;
+  padding: 0.08em 0.14em 0 0;
+  margin-right: 0.02em;
+  font-weight: 700 !important;
+  color: #111 !important;
+}
+
+/* Higher specificity than v3 `.ksm-page * { font-family: Inter !important }` */
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-headline,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-dek,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-byline,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose p,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose h2,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose li,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-date-row,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-foot,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-foot a {
+  font-family: var(--nfp-serif) !important;
+  letter-spacing: normal;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-headline,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose h2,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-dropcap {
+  font-family: var(--nfp-display) !important;
+  font-weight: 700 !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp a.ksm-nfp-wordmark,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-wordmark,
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-monogram-s {
+  font-family: var(--nfp-blackletter) !important;
+  font-weight: 700 !important;
+}
+
+.ksm-nfp-prose h2 {
+  font-family: var(--nfp-display) !important;
+  font-size: 1.35rem !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  margin: 2em 0 0.75em;
+  padding-top: 1.25em;
+  border-top: 1px solid #ccc;
+  letter-spacing: -0.01em !important;
+  text-transform: none !important;
+  color: #111 !important;
+}
+
+.ksm-nfp-prose a {
+  color: #111 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ksm-nfp-foot {
+  margin-top: 56px;
+  padding: 22px 0 calc(24px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #111;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  justify-content: center;
+  font-family: var(--nfp-serif) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.12em !important;
+  text-transform: lowercase;
+}
+
+.ksm-nfp-foot a {
+  color: #555 !important;
+  text-decoration: none !important;
+  font-family: inherit !important;
+}
+
+.ksm-nfp-foot a:hover {
+  color: #111 !important;
+  text-decoration: underline !important;
+}
+
+@font-face {
+  font-family: "DM Mono";
+  src: url("/fonts/DMMono-Medium.ttf") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/Anton-Regular.ttf") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.ksm-page--newspaper {
+  --nfp-mono: "DM Mono", ui-monospace, monospace;
+  --nfp-condensed: "Anton", Impact, Haettenschweiler, sans-serif;
+}
+
+html[data-theme="dark"] .ksm-page--newspaper,
+html[data-theme="dark"]:has(.ksm-page--newspaper) body {
+  --newspaper-ink: #f5f5f5;
+  --newspaper-paper: #000000;
+  background: #000 !important;
+  color: #f5f5f5 !important;
+}
+
+html[data-theme="dark"] .ksm-page--newspaper .ksm-frame {
+  background: #000 !important;
+}
+
+html[data-theme="dark"] .ksm-nfp {
+  background: #000;
+  color: var(--newspaper-ink, #f5f5f5);
+}
+
+html[data-theme="dark"] .ksm-nfp-wordmark,
+html[data-theme="dark"] .ksm-nfp-headline,
+html[data-theme="dark"] .ksm-nfp-row-headline {
+  color: #f5f5f5 !important;
+  -webkit-text-fill-color: #f5f5f5 !important;
+}
+
+html[data-theme="dark"] .ksm-nfp-nameplate,
+html[data-theme="dark"] .ksm-nfp-date-row,
+html[data-theme="dark"] .ksm-nfp-byline,
+html[data-theme="dark"] .ksm-nfp-foot {
+  border-color: #f5f5f5;
+}
+
+html[data-theme="dark"] .ksm-nfp-datebar,
+html[data-theme="dark"] .ksm-nfp-top,
+html[data-theme="dark"] .ksm-nfp-hero,
+html[data-theme="dark"] .ksm-nfp-tile,
+html[data-theme="dark"] .ksm-nfp-featured-strip {
+  border-color: #f5f5f5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* —— Weekly front page (Artometrics structure, monochrome) —— */
+
+.ksm-nfp--weekly {
+  max-width: 1100px;
+  padding-top: 0;
+}
+
+.ksm-nfp-datebar {
+  border-bottom: 1px solid var(--newspaper-ink, #111);
+  padding: 8px 0;
+  text-align: center;
+  font-family: var(--nfp-mono) !important;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant: small-caps;
+}
+
+.ksm-nfp-top {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: start;
+  gap: 8px;
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--newspaper-ink, #111);
+}
+
+.ksm-nfp-brand {
+  text-align: center;
+  min-width: 0;
+}
+
+.ksm-nfp-tagline {
+  margin: 6px 0 0;
+  font-family: var(--nfp-mono) !important;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  font-variant: small-caps;
+  color: color-mix(in srgb, var(--newspaper-ink, #111) 72%, transparent);
+}
+
+.ksm-nfp-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--newspaper-ink, #111);
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.ksm-nfp-icon-btn:hover {
+  opacity: 0.75;
+}
+
+.ksm-nfp-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-bottom: 1px solid var(--newspaper-ink, #111);
+  margin-bottom: 4px;
+}
+
+.ksm-nfp-menu a {
+  font-family: var(--nfp-serif) !important;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 4px;
+  border-top: 1px solid color-mix(in srgb, var(--newspaper-ink, #111) 18%, transparent);
+  color: var(--newspaper-ink, #111) !important;
+  text-decoration: none;
+}
+
+.ksm-nfp-menu a:hover {
+  text-decoration: underline;
+}
+
+.ksm-nfp-bw {
+  filter: grayscale(100%) contrast(1.06);
+}
+
+.ksm-nfp-hero {
+  position: relative;
+  display: block;
+  margin: 16px 0 0;
+  min-height: clamp(220px, 52vw, 420px);
+  overflow: hidden;
+  border: 1px solid var(--newspaper-ink, #111);
+  text-decoration: none;
+  color: #fff !important;
+}
+
+.ksm-nfp-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ksm-nfp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+}
+
+html[data-theme="dark"] .ksm-nfp-hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+}
+
+.ksm-nfp-hero-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(220px, 52vw, 420px);
+  padding: 20px 16px 18px;
+  box-sizing: border-box;
+}
+
+.ksm-nfp-hero-title {
+  margin: 0;
+  font-family: var(--nfp-condensed) !important;
+  font-size: clamp(1.65rem, 7vw, 2.75rem) !important;
+  font-weight: 400 !important;
+  line-height: 0.95 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+
+.ksm-nfp-hero-dek {
+  margin: 10px 0 0;
+  max-width: 36rem;
+  font-family: var(--nfp-mono) !important;
+  font-size: clamp(0.65rem, 2.4vw, 0.78rem);
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.ksm-nfp-grid-section {
+  margin-top: 22px;
+}
+
+.ksm-nfp-grid-kicker {
+  margin: 0 0 10px;
+  font-family: var(--nfp-mono) !important;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.ksm-nfp-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 380px) {
+  .ksm-nfp-tile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 720px) {
+  .ksm-nfp-tile-grid {
+    gap: 12px;
+  }
+}
+
+.ksm-nfp-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--newspaper-ink, #111);
+  text-decoration: none;
+  color: #fff !important;
+}
+
+.ksm-nfp-tile--locked {
+  cursor: default;
+  pointer-events: none;
+}
+
+.ksm-nfp-tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ksm-nfp-tile--locked .ksm-nfp-tile-img {
+  filter: grayscale(100%) blur(3px) contrast(0.95);
+  transform: scale(1.04);
+}
+
+.ksm-nfp-tile-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.ksm-nfp-tile-lock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  padding: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+.ksm-nfp-tile-title {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 28px;
+  font-family: var(--nfp-condensed) !important;
+  font-size: clamp(1rem, 4vw, 1.35rem) !important;
+  line-height: 0.95 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 400 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.ksm-nfp-tile-soon {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  font-family: var(--nfp-mono) !important;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.ksm-nfp-rows {
+  margin-top: 28px;
+}
+
+.ksm-nfp-row-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ksm-nfp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 14px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--newspaper-ink, #111) 22%, transparent);
+  text-decoration: none;
+  color: inherit !important;
+}
+
+@media (min-width: 720px) {
+  .ksm-nfp-row {
+    grid-template-columns: minmax(0, 1fr) 120px;
+    gap: 20px;
+  }
+}
+
+.ksm-nfp-row:first-child {
+  border-top: 1px solid var(--newspaper-ink, #111);
+}
+
+.ksm-nfp-row-meta {
+  display: block;
+  font-family: var(--nfp-serif) !important;
+  font-size: 12px;
+  color: color-mix(in srgb, var(--newspaper-ink, #111) 62%, transparent);
+  margin-bottom: 6px;
+}
+
+.ksm-nfp-row-headline {
+  display: block;
+  font-family: var(--nfp-condensed) !important;
+  font-size: clamp(1.05rem, 3.5vw, 1.35rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 400 !important;
+  color: var(--newspaper-ink, #111) !important;
+  -webkit-text-fill-color: unset !important;
+}
+
+.ksm-nfp-row-byline {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--nfp-serif) !important;
+  font-style: italic;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--newspaper-ink, #111) 70%, transparent);
+}
+
+.ksm-nfp-row-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid color-mix(in srgb, var(--newspaper-ink, #111) 25%, transparent);
+}
+
+.ksm-nfp-featured-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 12px 0;
+  border-top: 2px solid var(--newspaper-ink, #111);
+  border-bottom: 2px solid var(--newspaper-ink, #111);
+  font-family: var(--nfp-display) !important;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.06em;
+}
+
+.ksm-nfp--soon {
+  max-width: 42rem;
+  padding-top: 48px;
+}
+
+.ksm-nfp-soon-kicker {
+  font-family: var(--nfp-mono) !important;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.ksm-nfp-soon-title {
+  font-family: var(--nfp-display) !important;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin: 0 0 10px;
+}
+
+.ksm-nfp-soon-meta {
+  font-family: var(--nfp-serif) !important;
+  margin: 0 0 24px;
+}
+
+.ksm-nfp-soon-back a {
+  color: var(--newspaper-ink, #111);
+}
+/* Artometrics: hide default site chrome on newspaper home */
+body.newspaper-site .site-header,
+body.newspaper-site .site-footer,
+body.newspaper-site .skip {
+  display: none !important;
+}
+
+body.newspaper-site {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+html[data-theme="dark"] body.newspaper-site {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+/* Prevent site.css pale ink on white paper (KSM dark-mode leak fix) */
+body.newspaper-site,
+body.newspaper-site .ksm-page--newspaper {
+  --ink: #000000;
+  --cream: #000000;
+  --muted: #1a1a1a;
+  --subtle: #333333;
+}
+
+html[data-theme="dark"] body.newspaper-site,
+html[data-theme="dark"] body.newspaper-site .ksm-page--newspaper {
+  --ink: #ffffff;
+  --cream: #ffffff;
+  --muted: #e6e6e6;
+  --subtle: #cccccc;
+}
+
+/* —— Dec 9: crisp monochrome ink on home, essay and launcher ——
+   Root cause: v3.css paints every h1/h2/h3 and p/li with --v3-ink (!important on headings).
+   In dark mode --v3-ink is #fbf3f2 (pale pink), while the newspaper paper stayed white,
+   so the headline and body washed out. Force pure black/white ink + paper here. */
+
+.ksm-page.ksm-page--newspaper,
+.ksm-page.ksm-page--mono {
+  --newspaper-ink: #000000;
+  --newspaper-paper: #ffffff;
+  --v3-ink: #000000;
+  --v3-muted: #1a1a1a;
+  --v3-halo: none;
+  --v2-ink: #000000;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html:has(.ksm-page--newspaper),
+html:has(.ksm-page--newspaper) body,
+html:has(.ksm-page--mono),
+html:has(.ksm-page--mono) body {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+html[data-theme="dark"] .ksm-page.ksm-page--newspaper,
+html[data-theme="dark"] .ksm-page.ksm-page--mono {
+  --newspaper-ink: #ffffff;
+  --newspaper-paper: #000000;
+  --v3-ink: #ffffff;
+  --v3-muted: #e6e6e6;
+  --v2-ink: #ffffff;
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"]:has(.ksm-page--newspaper),
+html[data-theme="dark"]:has(.ksm-page--newspaper) body,
+html[data-theme="dark"]:has(.ksm-page--mono),
+html[data-theme="dark"]:has(.ksm-page--mono) body {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Launcher keeps its chrome; only the sky backdrop goes so the paper is plain. */
+.ksm-page--mono .v3-sky {
+  display: none !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-frame,
+.ksm-page.ksm-page--mono .ksm-frame,
+.ksm-page.ksm-page--newspaper .ksm-nfp,
+html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-frame,
+html[data-theme="dark"] .ksm-page.ksm-page--mono .ksm-frame,
+html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
+  background: var(--newspaper-paper) !important;
+}
+
+/* Text: solid ink, no halo, no blur, no translucent fill. */
+.ksm-page.ksm-page--newspaper :is(h1, h2, h3, h4, p, li, span, a, time, button, label, figcaption, blockquote, strong, em, div.ksm-nfp),
+.ksm-page.ksm-page--mono :is(h1, h2, h3, h4, p, li, span, a, time, button, label, figcaption, blockquote, strong, em) {
+  text-shadow: none !important;
+  filter: none;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp :is(
+  .ksm-nfp-wordmark, .ksm-nfp-monogram-s, .ksm-nfp-datebar, .ksm-nfp-date-row, .ksm-nfp-date-row *,
+  .ksm-nfp-headline, .ksm-nfp-dek, .ksm-nfp-byline, .ksm-nfp-byline *,
+  .ksm-nfp-prose, .ksm-nfp-prose p, .ksm-nfp-prose li, .ksm-nfp-prose h2, .ksm-nfp-prose h3,
+  .ksm-nfp-prose strong, .ksm-nfp-prose em, .ksm-nfp-prose blockquote, .ksm-nfp-dropcap,
+  .ksm-nfp-tagline, .ksm-nfp-menu a, .ksm-nfp-icon-btn, .ksm-nfp-row-headline, .ksm-nfp-row-byline,
+  .ksm-nfp-grid-kicker, .ksm-nfp-foot, .ksm-nfp-foot a, .ksm-nfp-soon-kicker, .ksm-nfp-soon-title, .ksm-nfp-soon-meta
+) {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose a {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+  text-decoration: underline;
+}
+
+/* Text that sits on top of photographs stays white with a dark scrim behind it. */
+.ksm-page.ksm-page--newspaper .ksm-nfp :is(.ksm-nfp-hero-title, .ksm-nfp-hero-dek, .ksm-nfp-tile-title, .ksm-nfp-tile-soon, .ksm-nfp-tile-lock) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85), 0 0 14px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Essay page hero art: full colour, full column width. */
+.ksm-nfp-post-hero {
+  margin: 22px 0 8px;
+  padding: 0;
+  border: 1px solid var(--newspaper-ink, #111);
+}
+
+.ksm-nfp-post-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: none !important;
+}
+
+/* Inline essay figures. */
+.ksm-nfp-prose figure.ksm-essay-figure {
+  margin: 1.8em 0;
+  padding: 0;
+  width: 100%;
+}
+
+.ksm-nfp-prose figure.ksm-essay-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--newspaper-ink, #111);
+  filter: none !important;
+}
+
+.ksm-page.ksm-page--newspaper .ksm-nfp .ksm-nfp-prose figure.ksm-essay-figure figcaption {
+  margin-top: 8px;
+  font-family: var(--nfp-serif) !important;
+  font-style: italic !important;
+  font-size: 14px !important;
+  line-height: 1.45 !important;
+  text-align: left !important;
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+}
+
+.ksm-nfp-share {
+  margin-top: 32px;
+}
+
+/* Launcher top bar icons were hard-coded white (v2.css) for the sky backdrop; use ink on plain paper. */
+.ksm-page.ksm-page--mono .ksm-topbar,
+.ksm-page.ksm-page--mono .ksm-topbar *,
+.ksm-page.ksm-page--mono .ksm-tabs,
+.ksm-page.ksm-page--mono .ksm-tabs * {
+  color: var(--newspaper-ink) !important;
+  stroke: var(--newspaper-ink) !important;
+}
+
+/* Story-row meta/byline and tagline: solid ink instead of translucent color-mix. */
+.ksm-page.ksm-page--newspaper .ksm-nfp :is(.ksm-nfp-row-meta, .ksm-nfp-row-byline, .ksm-nfp-tagline) {
+  color: var(--newspaper-ink) !important;
+  -webkit-text-fill-color: var(--newspaper-ink) !important;
+}
