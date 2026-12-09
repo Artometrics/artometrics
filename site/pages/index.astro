@@ -36,14 +36,5 @@ const jsonLd = [
   robots="index, follow"
 >
   <link slot="head" rel="stylesheet" href="/css/newspaper.css" />
-  <script slot="head" is:inline>
-    try {
-      var t = localStorage.getItem("artometrics-theme");
-      if (t !== "dark") {
-        document.documentElement.setAttribute("data-theme", "light");
-        document.documentElement.style.colorScheme = "light";
-      }
-    } catch (e) {}
-  </script>
   <NewspaperHome />
 </Base>

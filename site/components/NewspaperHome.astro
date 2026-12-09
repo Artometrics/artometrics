@@ -1,6 +1,6 @@
 ---
-import { formatDateBar, getBlogPost, reportHeadlineRest, reportKicker } from "@/lib/content";
-import { TAGLINE } from "@/lib/tagline.mjs";
+import { getBlogPost, reportHeadlineRest, reportKicker } from "@/lib/content";
+import NewspaperTop from "./NewspaperTop.astro";
 import { siteFlags } from "@/lib/visibility";
 import {
   countLockedPosts,
@@ -10,7 +10,6 @@ import {
   getHomeTiles,
 } from "@/lib/homepageFeed";
 
-const dateBar = formatDateBar();
 const featured = getBlogPost(siteFlags.featuredPost);
 const tiles = getHomeTiles();
 const sectionLabel = getHomeSectionLabel(tiles);
@@ -24,30 +23,7 @@ const heroTitle = featured
 
 <div class="ksm-page ksm-page--newspaper">
   <div class="ksm-nfp ksm-nfp--weekly">
-    <div class="ksm-nfp-datebar">
-      <time datetime={new Date().toISOString().slice(0, 10)}>{dateBar}</time>
-    </div>
-
-    <header class="ksm-nfp-top">
-      <button type="button" class="ksm-nfp-icon-btn" id="nfp-menu-btn" aria-expanded="false" aria-controls="nfp-menu" aria-label="Open section menu">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-      <div class="ksm-nfp-brand">
-        <a href="/" class="ksm-wordmark ksm-nfp-wordmark" aria-label="Artometrics home">ARTOMETRICS</a>
-        <p class="ksm-nfp-tagline">{TAGLINE.replace(/\./g, "")} · reports · data</p>
-      </div>
-      <button type="button" class="ksm-nfp-icon-btn" id="nfp-theme-btn" aria-label="Toggle light or dark theme">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-      </button>
-    </header>
-
-    <nav id="nfp-menu" class="ksm-nfp-menu" hidden aria-label="Sections">
-      <a href="/blog">Reports</a>
-      <a href="/blog">Blog</a>
-      <a href="/about">About</a>
-      <a href="/home-archive">Classic home</a>
-      <a href="/search">Search</a>
-    </nav>
+    <NewspaperTop />
 
     {featured ? (
       <a class="ksm-nfp-hero" href={`/${featured.slug}`}>
@@ -136,27 +112,6 @@ const heroTitle = featured
     </footer>
   </div>
 </div>
-
-<script>
-  const menuBtn = document.getElementById("nfp-menu-btn");
-  const menu = document.getElementById("nfp-menu");
-  const themeBtn = document.getElementById("nfp-theme-btn");
-  menuBtn?.addEventListener("click", () => {
-    const open = menu?.hasAttribute("hidden");
-    if (open) menu?.removeAttribute("hidden");
-    else menu?.setAttribute("hidden", "");
-    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  themeBtn?.addEventListener("click", () => {
-    const root = document.documentElement;
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    root.setAttribute("data-theme", next);
-    root.style.colorScheme = next === "light" ? "light" : "dark";
-    try {
-      localStorage.setItem("artometrics-theme", next);
-    } catch (_) {}
-  });
-</script>
 
 <style>
   .ksm-nfp-grid-note {

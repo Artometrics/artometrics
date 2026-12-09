@@ -41,6 +41,8 @@ const {
   logoReview,
 } = Astro.props;
 
+const isNewspaperSite = bodyClass.includes("newspaper-site");
+
 const review = logoReview ? LOGO_REVIEW[logoReview] : null;
 const monograms = Object.fromEntries(
   WORDMARKS.map((mark) => [
@@ -110,7 +112,11 @@ const navIndex = [
           var logo = localStorage.getItem("artometrics-logo");
           var form = localStorage.getItem("artometrics-logo-form");
           var allowed = { white: 1, svg: 1, halftone: 1, d01: 1, d02: 1, d03: 1, d04: 1, d05: 1, d06: 1, d07: 1, d08: 1 };
-          if (theme !== "light") theme = "dark";
+          if (theme !== "light" && theme !== "dark") {
+            theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+          } else if (theme !== "light") {
+            theme = "dark";
+          }
           if (!allowed[logo]) logo = "halftone";
           if (form !== "single") form = "wordmark";
           root.setAttribute("data-theme", theme);
@@ -164,7 +170,7 @@ const navIndex = [
   </head>
   <body class={bodyClass}>
     <a class="skip" href="#main">Skip to content</a>
-    <Header variant={headerVariant} logoReview={logoReview} />
+    {isNewspaperSite ? null : <Header variant={headerVariant} logoReview={logoReview} />}
     <main id="main">
       <slot />
     </main>

@@ -1,0 +1,51 @@
+---
+import { formatDateBar } from "@/lib/content";
+import { TAGLINE } from "@/lib/tagline.mjs";
+
+interface Props {
+  menuId?: string;
+  menuBtnId?: string;
+  themeBtnId?: string;
+}
+
+const { menuId = "nfp-menu", menuBtnId = "nfp-menu-btn", themeBtnId = "nfp-theme-btn" } = Astro.props;
+const dateBar = formatDateBar();
+---
+
+<div class="ksm-nfp-datebar">
+  <time datetime={new Date().toISOString().slice(0, 10)}>{dateBar}</time>
+</div>
+
+<header class="ksm-nfp-top">
+  <button
+    type="button"
+    class="ksm-nfp-icon-btn"
+    id={menuBtnId}
+    aria-expanded="false"
+    aria-controls={menuId}
+    aria-label="Open section menu"
+  >
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"
+      ><path d="M4 7h16M4 12h16M4 17h16"></path></svg
+    >
+  </button>
+  <div class="ksm-nfp-brand">
+    <a href="/" class="ksm-wordmark ksm-nfp-wordmark" aria-label="Artometrics home">ARTOMETRICS</a>
+    <p class="ksm-nfp-tagline">{TAGLINE.replace(/\./g, "")} · reports · data</p>
+  </div>
+  <button type="button" class="ksm-nfp-icon-btn" id={themeBtnId} aria-label="Toggle light or dark theme">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"
+      ><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg
+    >
+  </button>
+</header>
+
+<nav id={menuId} class="ksm-nfp-menu" hidden aria-label="Sections">
+  <a href="/blog">Reports</a>
+  <a href="/blog">Blog</a>
+  <a href="/about">About</a>
+  <a href="/home-archive">Classic home</a>
+  <a href="/search">Search</a>
+</nav>
+
+<script src="/js/newspaper-ui.js" defer></script>

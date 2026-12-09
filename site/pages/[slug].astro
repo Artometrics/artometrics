@@ -47,7 +47,7 @@ export function getStaticPaths() {
 const { post } = Astro.props;
 const isFranchiseEg = post.slug === "franchise";
 const isListedPost = Boolean((post as { listed?: boolean }).listed);
-const useNewspaperArticle = isListedPost && !isFranchiseEg;
+const useNewspaperArticle = isListedPost;
 const label = sectionLabel(post.tags, post.subject);
 const kicker = reportKicker(post.title, post.subject);
 const headlineRest = reportHeadlineRest(post.title);
@@ -214,12 +214,13 @@ const jsonLd = [
   <link slot="head" rel="stylesheet" href="/css/system.css" />
   <link slot="head" rel="stylesheet" href="/css/report-system.css" />
   <link slot="head" rel="stylesheet" href="/css/report-cover.css" />
-  {isFranchiseEg ? <link slot="head" rel="stylesheet" href="/css/franchise-eg.css" /> : null}
+  {isFranchiseEg && !useNewspaperArticle ? <link slot="head" rel="stylesheet" href="/css/franchise-eg.css" /> : null}
 
   {useNewspaperArticle ? (
     <NewspaperArticleChrome
       title={post.title}
       subject={post.subject}
+      sectionLabel={label}
       description={dek}
       author={post.author}
       pubDate={post.pubDate}
@@ -228,18 +229,18 @@ const jsonLd = [
     />
   ) : null}
   <article class:list={["preview-frame", "preview-report", "report-page", bakedBanner && "report-page--franchise", isFranchiseEg && "report-page--eg", useNewspaperArticle && "report-page--newspaper"]}>
-    {isFranchiseEg ? <div class="eg-topline" aria-hidden="true"></div> : null}
+    {!useNewspaperArticle && isFranchiseEg ? <div class="eg-topline" aria-hidden="true"></div> : null}
     {printCover ? (
       <figure class="print-cover" aria-hidden="true">
         <img src={printCover} alt="" width="900" height="1200" loading="lazy" />
       </figure>
     ) : null}
-    {isFranchiseEg ? (
+    {!useNewspaperArticle && isFranchiseEg ? (
       <header class="eg-header">
         <p class="eg-kicker">{(sub && SUBDOMAIN_META[sub] ? SUBDOMAIN_META[sub].title : label) || "Film"}</p>
         <h1 class="eg-headline" data-fit-words>{headlineRest}</h1>
       </header>
-    ) : (
+    ) : !useNewspaperArticle ? (
       <ArticleCover
         kicker={kicker}
         headline={headlineRest}
@@ -252,11 +253,11 @@ const jsonLd = [
           ...(sub && SUBDOMAIN_META[sub] ? [{ href: `/topics/${domain}?sub=${sub}`, label: SUBDOMAIN_META[sub].title }] : []),
         ]}
       />
-    )}
+    ) : null}
 
-    <ShareRow slug={post.slug} title={post.title} links={links} />
+    {!useNewspaperArticle ? <ShareRow slug={post.slug} title={post.title} links={links} /> : null}
 
-    {isFranchiseEg ? (
+    {!useNewspaperArticle && isFranchiseEg ? (
       <div class="eg-intro">
         <p class="eg-byline">
           <span>By {author}</span>
@@ -271,7 +272,7 @@ const jsonLd = [
         </p>
         <p class="eg-dek">{dek}</p>
       </div>
-    ) : (
+    ) : !useNewspaperArticle ? (
       <div class="report-updated report-updated--line">
         <p class="report-updated__line">
           {publishedLabel ? <span>{publishedLabel}</span> : null}
@@ -281,11 +282,11 @@ const jsonLd = [
           <span aria-hidden="true"> · </span><span>{minutes} min read</span>
         </p>
       </div>
-    )}
+    ) : null}
 
-    {!isFranchiseEg ? <p class="preview-dek report-dek">{dek}</p> : null}
+    {!useNewspaperArticle && !isFranchiseEg ? <p class="preview-dek report-dek">{dek}</p> : null}
 
-    {meta?.whatChanged ? (
+    {!useNewspaperArticle && meta?.whatChanged ? (
       <div class="report-updated report-updated--note">
         <p class="report-updated__note">
           <strong>What changed:</strong> {meta.whatChanged}
@@ -294,7 +295,7 @@ const jsonLd = [
       </div>
     ) : null}
 
-    {meta?.status ? (
+    {!useNewspaperArticle && meta?.status ? (
       <aside class="report-status" data-state={meta.status.state} aria-label="Which version is current">
         <p class="report-status__label">{meta.status.label}</p>
         <p class="report-status__note">{meta.status.note}</p>
@@ -308,7 +309,7 @@ const jsonLd = [
       </aside>
     ) : null}
 
-    {isFranchiseEg ? (
+    {!useNewspaperArticle && isFranchiseEg ? (
       <figure class="eg-engraving">
         <div class="eg-engraving__frame">
           <img
@@ -324,13 +325,13 @@ const jsonLd = [
         <figcaption class="eg-engraving__caption">Artometrics editorial illustration for the Franchise report. © Artometrics.</figcaption>
       </figure>
     ) : null}
-    {isFranchiseEg ? (
+    {!useNewspaperArticle && isFranchiseEg ? (
       <blockquote class="eg-pull">
         <p class="eg-pull__text">Pokémon, at $130.7 billion, is larger than Star Wars and the MCU combined.</p>
       </blockquote>
     ) : null}
 
-    {keyFacts.length ? <KeyFigures facts={keyFacts} /> : null}
+    {!useNewspaperArticle && keyFacts.length ? <KeyFigures facts={keyFacts} /> : null}
 
     {toc.length > 2 ? (
       <details class="on-page on-page--inline">
@@ -341,7 +342,7 @@ const jsonLd = [
       </details>
     ) : null}
 
-    <ChartCarousel slides={slides} />
+    {!useNewspaperArticle ? <ChartCarousel slides={slides} /> : null}
     <ArticleDownloads files={fileTiles} artwork={artwork} audioSrc={audioFile ? post.audioSrc : null} />
 
     {post.slug === "longevity" ? (
@@ -480,7 +481,7 @@ const jsonLd = [
 
   <section class="report-categories" aria-labelledby="report-categories-title">
     <h2 class="sr-only" id="report-categories-title">Browse every desk</h2>
-    <CategoryGrid />
+    {!useNewspaperArticle ? <CategoryGrid /> : null}
   </section>
 
   <script is:inline src="/js/anchor-jump.js"></script>
