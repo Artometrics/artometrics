@@ -102,7 +102,7 @@ def draw_frame() -> Image.Image:
     draw.rectangle((2, 2, W - 2, H - 2), outline=gold_rgb(0.95) + (180,), width=2)
 
   # Soften carving
-    im = im.filter(ImageFilter.GaussianBlur(radius=0.4))
+    im = im.filter(ImageFilter.GaussianBlur(radius=0.15))
 
     # Re-punch transparent sight
     sight = Image.new("RGBA", (W, H), (0, 0, 0, 0))

@@ -785,7 +785,7 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
 /* Louis XIV photographic frame border (generated asset, 9-slice). */
 .ksm-nfp-hero-gilded-frame {
   position: relative;
-  --hero-frame-pad: clamp(26px, 7.4vw, 36px);
+  --hero-frame-pad: clamp(30px, 8.4vw, 40px);
   --hero-frame-slice: 140;
   --hero-mat-gap: clamp(2px, 0.55vw, 4px);
   --hero-frame-corner: 0px;
