@@ -493,7 +493,7 @@ body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame::before {
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: url("/images/brand/louis-xiv-hero-frame.webp") center / 100% 100% no-repeat;
+  background: url("/images/brand/louis-xiv-hero-frame.png") center / 100% 100% no-repeat;
 }
 
 body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame__mat {
@@ -504,8 +504,17 @@ body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame__mat {
 
 @media (min-width: 720px) {
   body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame__mat {
-    margin: 11% 13.75%;
+    margin: 14% 17.5%;
   }
+}
+
+body.museum-chrome.newspaper-home main,
+body.newspaper-home .ksm-nfp.ksm-nfp--one-screen {
+  padding-top: 0 !important;
+}
+
+body.museum-chrome.newspaper-home .mast-row {
+  padding-bottom: 6px;
 }
 
 body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame__sight {

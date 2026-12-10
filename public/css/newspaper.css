@@ -847,13 +847,15 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
 }
 
-.ksm-nfp-hero-gilded-frame::before {
-  content: "";
+.ksm-nfp-hero-louis-overlay-img {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
   pointer-events: none;
-  background: url("/images/brand/louis-xiv-hero-frame.webp") center / 100% 100% no-repeat;
+  user-select: none;
 }
 
 .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame.ksm-nfp-hero-carousel {
@@ -876,9 +878,9 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   /* Match frame asset border ratio (~140/800) when the PNG is stretched as an overlay. */
   .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-viewport,
   .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-viewport {
-    margin: 9% 13.75%;
-    width: 72.5%;
-    max-height: 82%;
+    margin: 12% 17.5%;
+    width: 65%;
+    max-height: 76%;
     align-self: center;
   }
 }
