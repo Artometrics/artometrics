@@ -2,10 +2,10 @@
   <defs>
     <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#fff6d0"/>
-      <stop offset="18%" stop-color="#e8c96a"/>
-      <stop offset="42%" stop-color="#9a7518"/>
-      <stop offset="58%" stop-color="#f2dc88"/>
-      <stop offset="78%" stop-color="#6b5312"/>
+      <stop offset="22%" stop-color="#e8c96a"/>
+      <stop offset="48%" stop-color="#9a7518"/>
+      <stop offset="62%" stop-color="#f2dc88"/>
+      <stop offset="82%" stop-color="#6b5312"/>
       <stop offset="100%" stop-color="#c9a227"/>
     </linearGradient>
     <linearGradient id="wood" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -14,15 +14,11 @@
       <stop offset="100%" stop-color="#1a1406"/>
     </linearGradient>
   </defs>
-  <!-- Frame band only — center stays transparent for the sight -->
-  <path fill="url(#wood)" d="M0 0 H400 V560 H0 Z M42 42 V518 H358 V42 Z" fill-rule="evenodd"/>
-  <path fill="none" stroke="url(#g1)" stroke-width="4" d="M6 6 H394 V554 H6 Z"/>
-  <path fill="none" stroke="#2a1808" stroke-width="2" d="M14 14 H386 V546 H14 Z"/>
-  <path fill="none" stroke="url(#g1)" stroke-width="2.5" d="M22 22 H378 V538 H22 Z"/>
-  <path fill="none" stroke="url(#g1)" stroke-width="1.5" d="M36 36 H364 V524 H36 Z"/>
-  <!-- Acanthus corners -->
-  <path d="M24 24 C44 14 60 32 56 54 C52 70 36 74 26 62 M18 30 C10 18 26 8 38 18" fill="none" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/>
-  <g transform="translate(400,0) scale(-1,1)"><path d="M24 24 C44 14 60 32 56 54 C52 70 36 74 26 62 M18 30 C10 18 26 8 38 18" fill="none" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/></g>
-  <g transform="translate(0,560) scale(1,-1)"><path d="M24 24 C44 14 60 32 56 54 C52 70 36 74 26 62" fill="none" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/></g>
-  <g transform="translate(400,560) scale(-1,-1)"><path d="M24 24 C44 14 60 32 56 54 C52 70 36 74 26 62" fill="none" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/></g>
+  <path fill="url(#wood)" d="M0 0 H400 V560 H0 Z M44 44 V516 H356 V44 Z" fill-rule="evenodd"/>
+  <path fill="none" stroke="url(#g1)" stroke-width="4.5" d="M5 5 H395 V555 H5 Z"/>
+  <path fill="none" stroke="#1a1406" stroke-width="2" d="M12 12 H388 V548 H12 Z"/>
+  <path fill="none" stroke="url(#g1)" stroke-width="2.5" d="M20 20 H380 V540 H20 Z"/>
+  <path fill="none" stroke="url(#g1)" stroke-width="1.8" d="M32 32 H368 V528 H32 Z"/>
+  <!-- Scroll molding (inset, stays inside band — no outer corner bleed) -->
+  <path fill="none" stroke="url(#g1)" stroke-width="1.4" d="M24 44 C40 28 60 28 76 44 M324 44 C340 28 360 28 376 44 M24 516 C40 532 60 532 76 516 M324 516 C340 532 360 532 376 516"/>
 </svg>

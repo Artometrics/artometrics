@@ -34,9 +34,9 @@ body.museum-chrome .icon-btn {
 
 body.museum-chrome #appearance-toggle svg.icon-btn__moon,
 body.museum-chrome #appearance-toggle svg {
-  width: 44px;
-  height: 44px;
-  stroke-width: 1.45;
+  width: 48px;
+  height: 48px;
+  stroke-width: 1.4;
 }
 
 body.museum-chrome #open-menu svg {
@@ -45,7 +45,7 @@ body.museum-chrome #open-menu svg {
 }
 
 body.museum-chrome .wordmark img {
-  max-height: 68px;
+  max-height: 80px;
   width: auto;
 }
 
@@ -339,7 +339,16 @@ body.museum-chrome .nav-overlay--museum .nav-catalogue:not(.nav-catalogue--museu
 }
 
 body.museum-chrome.newspaper-home {
-  --nfp-mast-height: 112px;
+  --nfp-mast-height: 120px;
+}
+
+body.museum-chrome.newspaper-home .skip {
+  top: -9999px;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
 }
 
 body.museum-chrome .appearance--museum {
