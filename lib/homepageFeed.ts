@@ -3,6 +3,8 @@ import {
   getBlogPosts,
   getListedBlogPosts,
   primarySubdomain,
+  reportHeadlineRest,
+  reportKicker,
   sectionLabel,
   type BlogPost,
 } from "@/lib/content";
@@ -46,10 +48,16 @@ function tileImage(post: BlogPost): string {
   return post.heroImage || "/images/brand/og-default.png";
 }
 
-function shortTitle(post: BlogPost): string {
-  const t = post.title.replace(/^[^:]+:\s*/, "").trim();
-  return t.length > 72 ? `${t.slice(0, 69)}…` : t;
+/** Titles on the home grid/rows: keep the kicker when stripping would collapse distinct reports. */
+export function homeFeedTitle(post: BlogPost, maxLen = 72): string {
+  const full = post.title.trim();
+  const rest = reportHeadlineRest(full).trim();
+  if (!rest) return full.length > maxLen ? `${full.slice(0, maxLen - 1)}…` : full;
+  const line = `${reportKicker(full, post.subject)}: ${rest}`;
+  return line.length > maxLen ? `${line.slice(0, maxLen - 1)}…` : line;
 }
+
+const HOME_TILE_MAX = 16;
 
 export function getHomeSectionLabel(tiles: HomeTile[]): string {
   const sections = tiles.map((t) => t.section).filter(Boolean);
@@ -75,7 +83,7 @@ export function getHomeTiles(now = new Date()): HomeTile[] {
     .map((post) => ({
       kind: "locked" as const,
       key: `locked-${post.slug}`,
-      title: shortTitle(post),
+      title: homeFeedTitle(post, 96),
       section: sectionOf(post),
       image: tileImage(post),
       comingLabel: formatComingLabel(post.releaseDate ?? null),
@@ -87,13 +95,13 @@ export function getHomeTiles(now = new Date()): HomeTile[] {
     .map((post) => ({
       kind: "open" as const,
       key: `open-${post.slug}`,
-      title: shortTitle(post),
+      title: homeFeedTitle(post, 96),
       section: sectionOf(post),
       href: `/${post.slug}`,
       image: tileImage(post),
     }));
 
-  return [...locked.slice(0, 24), ...openPosts];
+  return [...locked.slice(0, HOME_TILE_MAX), ...openPosts];
 }
 
 export function getHomeStoryRows(now = new Date()): HomeStoryRow[] {
@@ -120,7 +128,7 @@ function rowFromPost(post: BlogPost, locked: boolean): HomeStoryRow {
   const author = post.author ? formatAuthorName(String(post.author)) : "Artometrics";
   return {
     key: post.slug,
-    title: shortTitle(post),
+    title: homeFeedTitle(post),
     section: sectionOf(post),
     dateLabel: post.pubDate
       ? new Intl.DateTimeFormat("en-US", {

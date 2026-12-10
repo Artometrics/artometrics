@@ -616,19 +616,27 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim {
 
 .ksm-nfp-tile-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
 }
 
-@media (max-width: 380px) {
+@media (min-width: 390px) {
   .ksm-nfp-tile-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
   }
 }
 
 @media (min-width: 720px) {
   .ksm-nfp-tile-grid {
-    gap: 12px;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ksm-nfp-tile-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
   }
 }
 
@@ -656,55 +664,103 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim {
 }
 
 .ksm-nfp-tile--locked .ksm-nfp-tile-img {
-  filter: grayscale(100%) blur(3px) contrast(0.95);
-  transform: scale(1.04);
+  filter: grayscale(35%) blur(1.25px) contrast(1.02) brightness(1.05);
+  transform: scale(1.02);
 }
 
 .ksm-nfp-tile-scrim {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.42);
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.08) 0%,
+    rgba(0, 0, 0, 0.22) 42%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
 }
 
 .ksm-nfp-tile-lock {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  display: inline-flex;
-  padding: 6px;
-  background: rgba(0, 0, 0, 0.55);
-  color: #fff;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ksm-nfp-tile-lock-icon {
+  width: 40%;
+  max-width: 72px;
+  min-width: 28px;
+  height: auto;
+  stroke: rgba(255, 255, 255, 0.42);
+  stroke-width: 1.35;
+  color: transparent;
+}
+
+.ksm-nfp-tile-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px 6px 6px;
+  pointer-events: none;
 }
 
 .ksm-nfp-tile-title {
-  position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 28px;
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
   font-family: var(--nfp-condensed) !important;
-  font-size: clamp(1rem, 4vw, 1.35rem) !important;
-  line-height: 0.95 !important;
-  letter-spacing: 0.03em;
+  font-size: clamp(0.48rem, 2.55vw, 0.72rem) !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   font-weight: 400 !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .ksm-nfp-tile-title {
+    font-size: clamp(0.55rem, 1.1vw, 0.82rem) !important;
+    -webkit-line-clamp: 3;
+  }
 }
 
 .ksm-nfp-tile-soon {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
+  position: relative;
+  left: auto;
+  bottom: auto;
   font-family: var(--nfp-mono) !important;
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: clamp(7px, 1.8vw, 9px);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.88) !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.ksm-nfp-tile:not(.ksm-nfp-tile--locked) .ksm-nfp-tile-title {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  font-size: clamp(0.5rem, 2.6vw, 0.75rem) !important;
+  -webkit-line-clamp: 4;
 }
 
 .ksm-nfp-rows {
-  margin-top: 28px;
+  margin-top: 18px;
 }
 
 .ksm-nfp-row-list {

@@ -602,6 +602,14 @@ assert(header.indexOf('id="close-menu"') < header.indexOf('id="nav-search"'), "C
 assert(header.indexOf('id="nav-search"') < header.indexOf('id="nav-clear"'), "Clear comes after the search field");
 assert(home.includes('footer="none"'), "the newspaper front page uses its own footer chrome");
 assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-foot"), "newspaper home has footer links");
+const homepageFeed = readFileSync(join(ROOT, "lib/homepageFeed.ts"), "utf8");
+assert(homepageFeed.includes("homeFeedTitle"), "newspaper home feed keeps full kickers in titles");
+assert(homepageFeed.includes("reportKicker"), "home feed title helper uses reportKicker");
+assert(!homepageFeed.includes("replace(/^[^:]+"), "home feed does not strip slug prefix only");
+assert(homepageFeed.includes("HOME_TILE_MAX = 16"), "locked tile grid caps at four rows");
+const newspaperCss = readFileSync(join(ROOT, "public/css/newspaper.css"), "utf8");
+assert(newspaperCss.includes("ksm-nfp-tile-lock-icon"), "locked tiles use a centered lock icon");
+assert(newspaperCss.includes("repeat(4, minmax(0, 1fr))"), "mobile tile grid uses four columns at 390px");
 assert(
   reportPage.includes('useNewspaperArticle ? "none" : "site"') || reportPage.includes('footer={useNewspaperArticle ? "none" : "site"}'),
   "listed newspaper reports omit the site footer; others keep the bumper",
