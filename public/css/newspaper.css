@@ -493,6 +493,12 @@ body.newspaper-home .ksm-nfp--one-screen {
 
 body.newspaper-home .ksm-nfp-os-hero + .ksm-nfp-os-tiles {
   margin-top: 0;
+  padding-top: 2px;
+}
+
+body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-carousel-wrap {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 body.newspaper-home .ksm-nfp-os-story {
@@ -774,10 +780,9 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
 /* Gilded gallery frame — outer footprint matches prior hero (padding eats into matte). */
 .ksm-nfp-hero-gilded-frame {
   position: relative;
-  /* ~8–10% of 390px width ≈ 24–30px molding band */
-  --hero-frame-pad: clamp(26px, 7.8vw, 34px);
-  --hero-frame-corner: clamp(34px, 9.5vw, 48px);
-  --hero-mat-gap: clamp(4px, 1.2vw, 7px);
+  --hero-frame-pad: clamp(28px, 8.2vw, 38px);
+  --hero-frame-corner: 0px;
+  --hero-mat-gap: clamp(3px, 0.9vw, 5px);
   padding: var(--hero-frame-pad);
   height: calc(2 * var(--hero-frame-pad) + var(--hero-mat-gap) * 2 + var(--hero-sight-height));
   min-height: unset;
@@ -787,24 +792,18 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   border-radius: 0;
   background:
     repeating-linear-gradient(
-      92deg,
-      rgba(90, 68, 22, 0.35) 0 3px,
-      rgba(42, 32, 10, 0.2) 3px 7px,
-      rgba(120, 92, 30, 0.4) 7px 11px
+      105deg,
+      rgba(74, 56, 18, 0.45) 0 2px,
+      rgba(26, 20, 6, 0.2) 2px 6px,
+      rgba(96, 72, 24, 0.35) 6px 10px
     ),
-    linear-gradient(148deg, #5a4718 0%, #2a2008 30%, #1a1406 55%, #3f3210 78%, #6b5312 100%);
+    radial-gradient(ellipse 120% 80% at 30% 18%, rgba(255, 236, 180, 0.14) 0%, transparent 55%),
+    linear-gradient(165deg, #4d3c14 0%, #221808 42%, #1a1406 68%, #3a2c0c 100%);
   box-shadow:
     0 0 0 1px #0a0804,
-    0 0 0 3px #4a3912,
-    0 0 0 6px #c9a227,
-    0 0 0 9px #2a1808,
-    0 0 0 11px #8b6914,
-    0 4px 0 rgba(255, 236, 180, 0.22),
-    0 16px 36px rgba(0, 0, 0, 0.42),
-    inset 0 3px 0 rgba(255, 244, 210, 0.4),
-    inset 0 -6px 14px rgba(0, 0, 0, 0.55),
-    inset 8px 0 12px rgba(0, 0, 0, 0.25),
-    inset -8px 0 12px rgba(0, 0, 0, 0.25);
+    0 10px 28px rgba(0, 0, 0, 0.38),
+    inset 0 2px 0 rgba(255, 236, 190, 0.28),
+    inset 0 -8px 16px rgba(0, 0, 0, 0.5);
 }
 
 .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame.ksm-nfp-hero-carousel {
@@ -816,15 +815,23 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
 .ksm-nfp-hero-gilded-frame::before {
   content: "";
   position: absolute;
-  inset: calc(var(--hero-frame-pad) * 0.35);
+  inset: 0;
   pointer-events: none;
-  border-radius: 1px;
-  box-shadow:
-    inset 0 0 0 2px #8b6914,
-    inset 0 0 0 4px #f0dc82,
-    inset 0 0 0 5px #3d3010,
-    inset 0 0 0 6px #d4af37;
+  background: url("/svg/louis-xiv-hero-frame.svg") center / 100% 100% no-repeat;
   z-index: 3;
+  opacity: 0.98;
+}
+
+.ksm-nfp-hero-louis-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ksm-nfp-hero-frame-chrome--louis {
+  overflow: hidden;
+  clip-path: inset(0);
 }
 
 @media (min-width: 720px) {

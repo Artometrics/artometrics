@@ -1,7 +1,6 @@
 ---
 import type { HomeHeroSlide } from "@/lib/homeHeroSlides";
 import { articleHeroCoverSrc } from "@/lib/heroCoverImage";
-import HeroGildedCorner from "./HeroGildedCorner.astro";
 
 interface Props {
   slides: HomeHeroSlide[];
@@ -32,15 +31,8 @@ const slidePayload = slides.map((slide) => ({
       data-nfp-hero-carousel
       data-hero-slides={JSON.stringify(slidePayload)}
     >
-      <div class="ksm-nfp-hero-frame-chrome" aria-hidden="true">
-        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--top" />
-        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--right" />
-        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--bottom" />
-        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--left" />
-        <HeroGildedCorner corner="tl" />
-        <HeroGildedCorner corner="tr" />
-        <HeroGildedCorner corner="br" />
-        <HeroGildedCorner corner="bl" />
+      <div class="ksm-nfp-hero-frame-chrome ksm-nfp-hero-frame-chrome--louis" aria-hidden="true">
+        <span class="ksm-nfp-hero-louis-overlay" />
       </div>
       <div class="ksm-nfp-hero-viewport" role="region" aria-roledescription="carousel" aria-label="Featured reports">
         <a

@@ -113,7 +113,16 @@ const museumCovers = museum ? MUSEUM_CATALOGUE : catalogue;
         aria-controls="appearance-panel"
         aria-label="Appearance"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <svg
+          class:list={[museum && "icon-btn__moon"]}
+          width={museum ? "44" : "20"}
+          height={museum ? "44" : "20"}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width={museum ? "1.5" : "1.75"}
+          aria-hidden="true"
+        >
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
         </svg>
       </button>

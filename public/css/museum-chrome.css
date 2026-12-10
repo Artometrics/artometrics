@@ -1,8 +1,16 @@
 /* Museum chrome — newspaper home + franchise article only (body.museum-chrome). */
 
-body.museum-chrome .mast {
-  border-top: none;
+body.museum-chrome .mast,
+body.museum-chrome.newspaper-home header.mast {
+  border-top: none !important;
+  border-bottom: none !important;
+  box-shadow: none;
   background: var(--museum-mast-bg, var(--bg-deep));
+}
+
+html[data-museum-scene="light"] body.museum-chrome .mast,
+html[data-museum-scene="light"] body.museum-chrome.newspaper-home header.mast {
+  background: #ffffff !important;
 }
 
 body.museum-chrome .dateline {
@@ -14,20 +22,21 @@ body.museum-chrome .wordmark__tag {
 }
 
 body.museum-chrome .mast-row {
-  grid-template-columns: 72px minmax(0, 1fr) 72px;
-  padding: 6px 0 8px;
+  grid-template-columns: 80px minmax(0, 1fr) 80px;
+  padding: 8px 0 10px;
 }
 
 body.museum-chrome .icon-btn {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   color: var(--cream);
 }
 
+body.museum-chrome #appearance-toggle svg.icon-btn__moon,
 body.museum-chrome #appearance-toggle svg {
-  width: 36px;
-  height: 36px;
-  stroke-width: 1.5;
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.45;
 }
 
 body.museum-chrome #open-menu svg {
@@ -36,25 +45,26 @@ body.museum-chrome #open-menu svg {
 }
 
 body.museum-chrome .wordmark img {
-  max-height: 52px;
+  max-height: 68px;
+  width: auto;
 }
 
 html[data-logo-form="single"] body.museum-chrome .wordmark img {
-  width: 64px;
-  height: 64px;
-  max-width: 64px;
-  max-height: 64px;
+  width: 72px;
+  height: 72px;
+  max-width: 72px;
+  max-height: 72px;
 }
 
 @media (min-width: 400px) {
   body.museum-chrome .wordmark img {
-    max-height: 58px;
+    max-height: 76px;
   }
   html[data-logo-form="single"] body.museum-chrome .wordmark img {
-    width: 70px;
-    height: 70px;
-    max-width: 70px;
-    max-height: 70px;
+    width: 78px;
+    height: 78px;
+    max-width: 78px;
+    max-height: 78px;
   }
 }
 
@@ -182,9 +192,9 @@ body.museum-chrome .appearance--museum .wrap {
 }
 
 .appearance__museum-singles button {
-  width: 52px;
-  height: 52px;
-  padding: 6px;
+  width: clamp(44px, 11vw, 52px);
+  height: clamp(44px, 11vw, 52px);
+  padding: 5px;
   border: 1px solid transparent;
   background: transparent;
   display: flex;
@@ -198,10 +208,10 @@ body.museum-chrome .appearance--museum .wrap {
 }
 
 .appearance__museum-singles img {
-  width: 100%;
-  height: 100%;
-  max-width: 40px;
-  max-height: 40px;
+  width: auto;
+  height: auto;
+  max-width: 92%;
+  max-height: 92%;
   object-fit: contain;
   object-position: center;
 }
@@ -303,7 +313,25 @@ body.museum-chrome .nav-overlay--museum .nav-catalogue:not(.nav-catalogue--museu
 }
 
 body.museum-chrome.newspaper-home {
-  --nfp-mast-height: 96px;
+  --nfp-mast-height: 112px;
+}
+
+body.museum-chrome .appearance--museum {
+  border-top: none;
+}
+
+body.museum-chrome .nav-overlay--museum .suggest {
+  display: none !important;
+}
+
+body.museum-chrome .nav-overlay--museum {
+  padding-top: env(safe-area-inset-top, 0);
+}
+
+html[data-museum-scene="light"] body.museum-chrome.newspaper-home,
+html[data-museum-scene="light"] body.museum-chrome.newspaper-home main,
+html[data-museum-scene="light"] body.museum-chrome.newspaper-home .ksm-page--newspaper {
+  background: #ffffff !important;
 }
 
 html[data-museum-scene="light"] body.museum-chrome.newspaper-home {
