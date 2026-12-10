@@ -1,6 +1,5 @@
 ---
-import { formatDateBar } from "@/lib/content";
-import { TAGLINE } from "@/lib/tagline.mjs";
+import { DEFAULT_WORDMARK_ID, WORDMARKS } from "@/lib/wordmarks";
 
 interface Props {
   menuId?: string;
@@ -9,12 +8,8 @@ interface Props {
 }
 
 const { menuId = "nfp-menu", menuBtnId = "nfp-menu-btn", themeBtnId = "nfp-theme-btn" } = Astro.props;
-const dateBar = formatDateBar();
+const wordmark = WORDMARKS.find((mark) => mark.id === DEFAULT_WORDMARK_ID) ?? WORDMARKS[0];
 ---
-
-<div class="ksm-nfp-datebar">
-  <time datetime={new Date().toISOString().slice(0, 10)}>{dateBar}</time>
-</div>
 
 <header class="ksm-nfp-top">
   <button
@@ -30,11 +25,19 @@ const dateBar = formatDateBar();
     >
   </button>
   <div class="ksm-nfp-brand">
-    <a href="/" class="ksm-nfp-lockup" aria-label="Artometrics home">
-      <span class="ksm-nfp-mark" aria-hidden="true">A</span>
-      <span class="ksm-wordmark ksm-nfp-wordmark">Artometrics</span>
+    <a href="/" class="wordmark ksm-nfp-wordmark-link" aria-label="Artometrics home">
+      <span class="wordmark__plate ksm-nfp-wordmark-plate">
+        <img
+          class="ksm-nfp-wordmark-img"
+          alt=""
+          src={wordmark.src}
+          width={600}
+          height={124}
+          decoding="async"
+          fetchpriority="high"
+        />
+      </span>
     </a>
-    <p class="ksm-nfp-tagline">{TAGLINE.replace(/\./g, "")} · reports · data</p>
   </div>
   <button type="button" class="ksm-nfp-icon-btn" id={themeBtnId} aria-label="Toggle light or dark theme">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"

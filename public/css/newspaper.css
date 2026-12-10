@@ -108,48 +108,42 @@ html:not([data-theme="dark"]):has(.ksm-page--newspaper) body {
   box-shadow: 0 3px 0 0 #111;
 }
 
-.ksm-nfp-lockup {
-  display: inline-flex;
-  align-items: center;
+body.newspaper-site .ksm-nfp-datebar,
+body.newspaper-site .ksm-nfp-tagline {
+  display: none !important;
+}
+
+.ksm-nfp-brand .ksm-nfp-wordmark-link {
+  display: flex;
   justify-content: center;
-  gap: clamp(5px, 1.8vw, 12px);
+  align-items: center;
   max-width: 100%;
   margin: 0 auto;
   text-decoration: none;
-  color: var(--newspaper-ink, #111) !important;
+  line-height: 0;
 }
 
-.ksm-nfp-mark {
-  flex: 0 0 auto;
-  font-family: "Chomsky", Georgia, serif !important;
-  font-size: clamp(1.85rem, 8.4vw, 3rem) !important;
-  font-weight: 400 !important;
-  line-height: 0.82 !important;
-  color: inherit !important;
-  -webkit-text-fill-color: inherit !important;
+.ksm-nfp-brand .ksm-nfp-wordmark-plate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: min(100%, 300px);
+  padding: 0 4px;
+  box-sizing: border-box;
 }
 
-.ksm-nfp-wordmark {
+.ksm-nfp-brand .ksm-nfp-wordmark-img {
   display: block;
-  flex: 1 1 auto;
-  min-width: 0;
-  font-family: "Chomsky", Georgia, serif !important;
-  font-size: clamp(1.45rem, 6.4vw, 2.85rem) !important;
-  font-weight: 400 !important;
-  line-height: 0.92 !important;
-  letter-spacing: 0.005em !important;
-  text-transform: none !important;
-  color: inherit !important;
-  -webkit-text-fill-color: inherit !important;
-  text-decoration: none;
-  margin: 0;
+  width: auto;
+  height: auto;
   max-width: 100%;
-  white-space: nowrap;
-  overflow: visible;
+  max-height: clamp(34px, 10vw, 52px);
+  object-fit: contain;
+  object-position: center;
 }
 
-.ksm-nfp-wordmark:hover {
-  opacity: 0.88;
+.ksm-nfp-brand .ksm-nfp-wordmark-link:hover .ksm-nfp-wordmark-img {
+  opacity: 0.92;
 }
 
 .ksm-nfp-monogram-s {
@@ -465,18 +459,13 @@ html[data-theme="dark"] .ksm-nfp-featured-strip {
   padding: 0 2px;
 }
 
-.ksm-nfp-brand .ksm-nfp-lockup {
-  padding: 0 2px;
-  box-sizing: border-box;
-}
-
 @media (min-width: 720px) {
-  .ksm-nfp-mark {
-    font-size: clamp(2.35rem, 4.2vw, 3rem) !important;
+  .ksm-nfp-brand .ksm-nfp-wordmark-plate {
+    max-width: min(100%, 380px);
   }
 
-  .ksm-nfp-brand .ksm-nfp-wordmark {
-    font-size: clamp(2rem, 3.6vw, 2.85rem) !important;
+  .ksm-nfp-brand .ksm-nfp-wordmark-img {
+    max-height: 52px;
   }
 }
 
@@ -935,7 +924,7 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
 }
 
 .ksm-page.ksm-page--newspaper .ksm-nfp :is(
-  .ksm-nfp-lockup, .ksm-nfp-mark, .ksm-nfp-wordmark, .ksm-nfp-monogram-s, .ksm-nfp-datebar, .ksm-nfp-date-row, .ksm-nfp-date-row *,
+  .ksm-nfp-monogram-s, .ksm-nfp-date-row, .ksm-nfp-date-row *,
   .ksm-nfp-headline, .ksm-nfp-dek, .ksm-nfp-byline, .ksm-nfp-byline *,
   .ksm-nfp-prose, .ksm-nfp-prose p, .ksm-nfp-prose li, .ksm-nfp-prose h2, .ksm-nfp-prose h3,
   .ksm-nfp-prose strong, .ksm-nfp-prose em, .ksm-nfp-prose blockquote, .ksm-nfp-dropcap,
