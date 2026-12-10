@@ -24,8 +24,7 @@ export type HomeHeroSlide = {
 
 function slideTitle(post: BlogPost): string {
   const rest = reportHeadlineRest(post.title).trim();
-  if (!rest) return post.title.trim();
-  return `${reportKicker(post.title, post.subject)}: ${rest}`;
+  return rest || post.title.trim();
 }
 
 function slideDek(post: BlogPost): string {
