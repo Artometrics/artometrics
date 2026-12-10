@@ -102,6 +102,20 @@ for (const width of [390, 430]) {
     await page.mouse.up();
   }
 
+  await page.goto(`${base}/?v=${Date.now()}`, { waitUntil: "networkidle" });
+  await setTheme(page, "dark");
+  await waitHome(page);
+  const story = page.locator('[data-nfp-carousel="story"]');
+  const sbox = await story.boundingBox();
+  if (sbox) {
+    await page.mouse.move(sbox.x + sbox.width * 0.75, sbox.y + sbox.height * 0.5);
+    await page.mouse.down();
+    await page.mouse.move(sbox.x + sbox.width * 0.2, sbox.y + sbox.height * 0.5, { steps: 8 });
+    await page.waitForTimeout(120);
+    await page.screenshot({ path: `${out}/home-${tag}-story-mid-swipe-dark.png`, fullPage: false });
+    await page.mouse.up();
+  }
+
   await page.close();
 }
 
