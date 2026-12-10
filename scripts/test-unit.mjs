@@ -620,7 +620,14 @@ assert(systemCss.includes("--sys-card-radius"), "report cards use rounded corner
 assert(!/\.card,\s*\n\.report-related/.test(systemCss), "cards are not on the offset pink shadow box group");
 assert(readFileSync(join(ROOT, "lib/homeHeroSlides.ts"), "utf8").includes("isPostPublishedOpen"), "hero carousel uses published-open posts");
 assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("NewspaperHeroCarousel"), "newspaper home uses hero carousel");
+assert(
+  readFileSync(join(ROOT, "site/components/NewspaperHeroCarousel.astro"), "utf8").includes("ksm-nfp-hero-gilded-frame"),
+  "hero carousel uses gilded picture frame chrome",
+);
+assert(existsSync(join(ROOT, "public/svg/hero-gilded-corner.svg")), "hero frame corner SVG is shipped");
 assert(existsSync(join(ROOT, "public/js/newspaper-hero-carousel.js")), "hero carousel script is shipped");
+assert(newspaperCss.includes("ksm-nfp-hero-gilded-frame"), "newspaper CSS styles gilded hero frame");
+assert(newspaperCss.includes("hyphens: none") && newspaperCss.includes(".ksm-nfp-flat__caption .ksm-nfp-tile-title"), "tile titles disable odd hyphenation");
 assert(
   reportPage.includes('useNewspaperArticle ? "none" : "site"') || reportPage.includes('footer={useNewspaperArticle ? "none" : "site"}'),
   "listed newspaper reports omit the site footer; others keep the bumper",

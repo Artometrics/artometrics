@@ -27,10 +27,20 @@ const slidePayload = slides.map((slide) => ({
 {count && first ? (
   <div class="ksm-nfp-hero-carousel-wrap">
     <div
-      class="ksm-nfp-hero-carousel ksm-nfp-zine-surface"
+      class="ksm-nfp-hero-carousel ksm-nfp-hero-gilded-frame"
       data-nfp-hero-carousel
       data-hero-slides={JSON.stringify(slidePayload)}
     >
+      <div class="ksm-nfp-hero-frame-chrome" aria-hidden="true">
+        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--top" />
+        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--right" />
+        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--bottom" />
+        <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--left" />
+        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--tl" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
+        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--tr" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
+        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--br" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
+        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--bl" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
+      </div>
       <div class="ksm-nfp-hero-viewport" role="region" aria-roledescription="carousel" aria-label="Featured reports">
         <a
           class="ksm-nfp-hero ksm-nfp-hero-stage"

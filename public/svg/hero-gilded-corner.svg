@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="hg-outer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a3710"/>
+      <stop offset="45%" stop-color="#2a1f08"/>
+      <stop offset="100%" stop-color="#5c4514"/>
+    </linearGradient>
+    <linearGradient id="hg-gold" x1="8%" y1="0%" x2="92%" y2="100%">
+      <stop offset="0%" stop-color="#fff1b8"/>
+      <stop offset="18%" stop-color="#e8c45a"/>
+      <stop offset="42%" stop-color="#b8860b"/>
+      <stop offset="58%" stop-color="#8b6914"/>
+      <stop offset="78%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#f5e6a8"/>
+    </linearGradient>
+    <linearGradient id="hg-carve" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#6b5312"/>
+      <stop offset="50%" stop-color="#f0dc8a"/>
+      <stop offset="100%" stop-color="#5a430f"/>
+    </linearGradient>
+    <linearGradient id="hg-lip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe9a0"/>
+      <stop offset="100%" stop-color="#a67c00"/>
+    </linearGradient>
+  </defs>
+  <!-- Outward corner flourish (points up-left from origin) -->
+  <path
+    d="M4 2c8-6 18-4 22 4 2 4 1 9-3 12-3 3-8 2-10-2M2 8c-5-4-4-12 4-14M8 2c-4 2-6 8-3 12"
+    stroke="url(#hg-gold)"
+    stroke-width="1.6"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path d="M0 14 L0 0 L14 0" stroke="url(#hg-outer)" stroke-width="5" stroke-linecap="square"/>
+  <path d="M2 16 L2 2 L16 2" stroke="url(#hg-gold)" stroke-width="4.5" stroke-linecap="square"/>
+  <path d="M6 20 L6 6 L20 6" stroke="url(#hg-carve)" stroke-width="2.2" stroke-linecap="square" opacity="0.95"/>
+  <path d="M8.5 21.5 L8.5 8.5 L21.5 8.5" stroke="url(#hg-lip)" stroke-width="1.1"/>
+  <!-- Carved bead band -->
+  <circle cx="12" cy="12" r="1.1" fill="#f0dc8a"/>
+  <circle cx="17" cy="7" r="1" fill="#c9a227"/>
+  <circle cx="7" cy="17" r="1" fill="#c9a227"/>
+  <!-- Inner mat wedge -->
+  <path d="M10 24 L10 10 L24 10 L24 11.5 L11.5 11.5 L11.5 24 Z" fill="#1a1408" opacity="0.85"/>
+</svg>
