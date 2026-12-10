@@ -404,7 +404,13 @@ body.museum-chrome.newspaper-home {
   }
 
   body.museum-chrome.newspaper-home .ksm-nfp-os-hero {
-    min-height: min(48dvh, 500px);
+    min-height: 0;
+    justify-content: flex-start;
+  }
+
+  body.museum-chrome.newspaper-home .ksm-nfp-os-story .ksm-nfp-os-viewport,
+  body.museum-chrome.newspaper-home .ksm-nfp-os-story .ksm-nfp-os-panel {
+    width: 100%;
   }
 }
 
@@ -468,6 +474,45 @@ body.museum-chrome.newspaper-home .ksm-nfp-os-dots {
 
 body.museum-chrome.newspaper-home .ksm-nfp-tile-grid--strip {
   gap: 4px !important;
+}
+
+/* Tile frames: smaller Louis XIV 9-slice (same asset as hero). */
+body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame {
+  --tile-louis-inset: clamp(8px, 1.15vw, 14px);
+  position: relative;
+  padding: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  animation: none !important;
+  border: none;
+}
+
+body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: url("/images/brand/louis-xiv-hero-frame.webp") center / 100% 100% no-repeat;
+}
+
+body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame__mat {
+  margin: var(--tile-louis-inset);
+  padding: 0;
+  background: transparent;
+}
+
+@media (min-width: 720px) {
+  body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame__mat {
+    margin: 11% 13.75%;
+  }
+}
+
+body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame__sight {
+  box-shadow:
+    inset 0 0 0 1px #120e06,
+    inset 0 0 0 2px #c9a227,
+    inset 0 0 0 3px #1a1408;
 }
 
 body.museum-chrome .nav-overlay--museum .suggest {

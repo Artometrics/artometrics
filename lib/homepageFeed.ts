@@ -192,14 +192,27 @@ function tileFromPost(post: BlogPost, pageKey: HomeGridPageKey): HomeTile {
 export function getHomeGridPages(now = new Date()): HomeGridPage[] {
   const featured = siteFlags.featuredPost;
   const all = getBlogPosts().filter((p) => p.slug !== featured);
+  const usedSlugs = new Set<string>();
+  const usedImages = new Set<string>();
 
-  return HOME_GRID_PAGE_ORDER.map((key, pageIndex) => {
+  return HOME_GRID_PAGE_ORDER.map((key) => {
     const meta = homeGridPageMeta(key);
     const forPage = all.filter((p) => postBelongsToHomeGridPage(p, key));
     const open = forPage
-      .filter((p) => isPostPublishedOpen(p, now))
+      .filter((p) => isPostPublishedOpen(p, now) && !usedSlugs.has(p.slug))
       .sort((a, b) => new Date(b.pubDate || 0).getTime() - new Date(a.pubDate || 0).getTime());
-    const picked = open.slice(0, HOME_GRID_PAGE_SIZE);
+    const picked: BlogPost[] = [];
+    const usedCaptions = new Set<string>();
+    for (const post of open) {
+      if (picked.length >= HOME_GRID_PAGE_SIZE) break;
+      const img = tileImage(post);
+      const caption = homeFeedTileCaption(post, 80);
+      if (usedImages.has(img) || usedCaptions.has(caption)) continue;
+      picked.push(post);
+      usedSlugs.add(post.slug);
+      usedImages.add(img);
+      usedCaptions.add(caption);
+    }
     const tiles = picked.map((post) => tileFromPost(post, key));
     return { key, title: meta.title, href: meta.href, tiles };
   });

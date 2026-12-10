@@ -514,7 +514,8 @@ body.newspaper-home .ksm-nfp--one-screen.ksm-nfp--weekly {
 @media (min-width: 720px) {
   body.newspaper-home .ksm-nfp-os-hero {
     flex: 1 1 auto;
-    min-height: min(46dvh, 52%);
+    min-height: 0;
+    justify-content: flex-start;
   }
 
   body.newspaper-home .ksm-nfp-os-tiles {
@@ -527,11 +528,21 @@ body.newspaper-home .ksm-nfp--one-screen.ksm-nfp--weekly {
   }
 
   body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame {
-    min-height: min(40dvh, 440px);
+    min-height: min(38dvh, 420px);
   }
 
-  body.newspaper-home .ksm-nfp-hero-gilded-frame {
-    --hero-frame-pad: clamp(34px, 3.6vw, 52px);
+  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-os-story .ksm-nfp-row,
+  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-os-story a.ksm-nfp-row {
+    max-width: none;
+    width: 100%;
+    margin-inline: 0;
+    justify-items: stretch;
+    box-sizing: border-box;
+  }
+
+  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-os-story .ksm-nfp-row-text {
+    max-width: none;
+    width: 100%;
   }
 }
 
@@ -797,6 +808,10 @@ body.newspaper-home .ksm-nfp-os-story {
     0 3px 8px rgba(0, 0, 0, 0.14);
 }
 
+body.newspaper-home .ksm-nfp-hero-carousel-wrap {
+  margin-top: 0;
+}
+
 html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   box-shadow:
     0 10px 22px rgba(0, 0, 0, 0.16),
@@ -811,31 +826,34 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   --ksm-offset-shadow: #8f3fd4;
 }
 
-/* Louis XIV photographic frame border (generated asset, 9-slice). */
+/* Louis XIV photographic frame (9-slice on ::before — reliable on desktop flex layouts). */
 .ksm-nfp-hero-gilded-frame {
   position: relative;
-  --hero-frame-pad: clamp(30px, 8.4vw, 40px);
+  --hero-louis-inset: clamp(28px, 7.8vw, 40px);
+  --hero-frame-pad: var(--hero-louis-inset);
   --hero-frame-slice: 140;
   --hero-mat-gap: clamp(2px, 0.55vw, 4px);
   --hero-frame-corner: 0px;
+  --hero-louis-image: url("/images/brand/louis-xiv-hero-frame.webp");
   box-sizing: border-box;
   padding: 0;
   overflow: hidden;
-  contain: paint;
-  border-style: solid;
-  border-color: transparent;
-  border-width: var(--hero-frame-pad);
-  border-image-source: image-set(
-    url("/images/brand/louis-xiv-hero-frame.webp") type("image/webp"),
-    url("/images/brand/louis-xiv-hero-frame.png") type("image/png")
-  );
-  border-image-slice: var(--hero-frame-slice) fill;
-  border-image-width: var(--hero-frame-pad);
-  border-image-repeat: stretch;
+  border: none;
   background: transparent;
-  height: calc(2 * var(--hero-frame-pad) + var(--hero-mat-gap) * 2 + var(--hero-sight-height));
+  height: calc(
+    2 * var(--hero-louis-inset) + var(--hero-mat-gap) * 2 + var(--hero-sight-height, 200px)
+  );
   min-height: unset;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+}
+
+.ksm-nfp-hero-gilded-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: url("/images/brand/louis-xiv-hero-frame.webp") center / 100% 100% no-repeat;
 }
 
 .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame.ksm-nfp-hero-carousel {
@@ -846,8 +864,22 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
 
 @media (min-width: 720px) {
   .ksm-nfp-hero-gilded-frame {
-    --hero-frame-pad: clamp(28px, 3vw, 40px);
+    --hero-louis-inset: clamp(32px, 4.5vw, 48px);
+    --hero-frame-pad: var(--hero-louis-inset);
     --hero-mat-gap: clamp(3px, 0.45vw, 5px);
+  }
+
+  body.newspaper-home .ksm-nfp-hero-gilded-frame {
+    --hero-louis-inset: clamp(34px, 4.8vw, 48px);
+  }
+
+  /* Match frame asset border ratio (~140/800) when the PNG is stretched as an overlay. */
+  .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-viewport,
+  .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-viewport {
+    margin: 9% 13.75%;
+    width: 72.5%;
+    max-height: 82%;
+    align-self: center;
   }
 }
 
@@ -958,11 +990,13 @@ html[data-theme="dark"] .ksm-nfp-hero-frame__rail {
 }
 
 .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-viewport {
+  position: relative;
+  z-index: 1;
   height: var(--hero-sight-height);
   min-height: unset;
   max-height: var(--hero-sight-height);
-  margin: var(--hero-mat-gap);
-  width: calc(100% - 2 * var(--hero-mat-gap));
+  margin: calc(var(--hero-louis-inset) + var(--hero-mat-gap));
+  width: calc(100% - 2 * (var(--hero-louis-inset) + var(--hero-mat-gap)));
   box-sizing: border-box;
 }
 
@@ -971,8 +1005,9 @@ html[data-theme="dark"] .ksm-nfp-hero-frame__rail {
   min-height: 6.5rem;
   height: auto;
   max-height: none;
-  width: calc(100% - 2 * var(--hero-mat-gap));
-  align-self: stretch;
+  margin: calc(var(--hero-louis-inset) + var(--hero-mat-gap));
+  width: calc(100% - 2 * (var(--hero-louis-inset) + var(--hero-mat-gap)));
+  align-self: center;
 }
 
 .ksm-nfp-hero-viewport {
@@ -1962,6 +1997,13 @@ html[data-theme="dark"] .ksm-nfp-placard {
   .ksm-nfp-row {
     max-width: 36rem;
     margin-inline: auto;
+  }
+
+  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-os-story a.ksm-nfp-row,
+  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-os-story .ksm-nfp-row {
+    max-width: none;
+    width: 100%;
+    margin-inline: 0;
   }
 }
 
