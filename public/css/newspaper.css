@@ -476,9 +476,10 @@ body.newspaper-home .ksm-nfp.ksm-nfp--one-screen {
   height: 100%;
   flex: 1 1 auto;
   max-height: calc(100dvh - var(--nfp-mast-height));
-  display: flex;
-  flex-direction: column;
-  gap: clamp(4px, 1.2dvh, 8px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  align-content: stretch;
+  gap: clamp(2px, 0.6dvh, 6px);
   overflow: hidden;
 }
 
@@ -513,22 +514,24 @@ body.newspaper-home .ksm-nfp--one-screen.ksm-nfp--weekly {
 
 @media (min-width: 720px) {
   body.newspaper-home .ksm-nfp-os-hero {
-    flex: 1 1 auto;
     min-height: 0;
+    max-height: 100%;
+    overflow: hidden;
     justify-content: flex-start;
   }
 
   body.newspaper-home .ksm-nfp-os-tiles {
-    flex: 0 0 auto;
+    min-height: 0;
   }
 
   body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-tile-grid--strip .ksm-nfp-art-frame__sight {
-    max-height: min(20dvh, 168px);
+    max-height: min(16dvh, 132px);
     width: 100%;
   }
 
   body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame {
-    min-height: min(38dvh, 420px);
+    min-height: 0;
+    max-height: 100%;
   }
 
   body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-os-story .ksm-nfp-row,
@@ -567,7 +570,6 @@ body.newspaper-home .ksm-nfp-os-story .ksm-nfp-os-viewport {
 }
 
 .ksm-nfp-os-hero {
-  flex: 1 1 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
@@ -604,7 +606,6 @@ body.newspaper-home .ksm-nfp-os-story .ksm-nfp-os-viewport {
 
 .ksm-nfp-os-tiles,
 .ksm-nfp-os-story {
-  flex: 0 0 auto;
   touch-action: pan-y;
 }
 
@@ -677,7 +678,7 @@ body.newspaper-home .ksm-nfp-os-story .ksm-nfp-os-viewport {
   align-items: center;
   justify-items: stretch;
   text-align: left;
-  padding: 8px 0;
+  padding: 6px 0;
   margin: 0;
   border-top: 1px solid color-mix(in srgb, var(--newspaper-ink, #111) 22%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--newspaper-ink, #111) 22%, transparent);
@@ -841,10 +842,12 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
 /* Louis XIV photographic frame (9-slice on ::before — reliable on desktop flex layouts). */
 .ksm-nfp-hero-gilded-frame {
   position: relative;
+  --louis-edge-ratio: 12%;
   --hero-louis-inset: clamp(28px, 7.8vw, 40px);
   --hero-frame-pad: var(--hero-louis-inset);
   --hero-frame-slice: 140;
   --hero-mat-gap: clamp(2px, 0.55vw, 4px);
+  --hero-inner-mat: clamp(2px, 0.55%, 6px);
   --hero-frame-corner: 0px;
   --hero-louis-image: url("/images/brand/louis-xiv-hero-frame.webp");
   box-sizing: border-box;
@@ -887,12 +890,14 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
     --hero-louis-inset: clamp(34px, 4.8vw, 48px);
   }
 
-  /* Match frame asset border ratio (~140/800) when the PNG is stretched as an overlay. */
-  .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-viewport,
+  /* Match frame PNG sight (140/800); thin inner mat so art fills ~88% of the opening. */
+  .ksm-nfp-hero-gilded-frame:has(.ksm-nfp-hero-louis-overlay-img) .ksm-nfp-hero-viewport,
   .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-viewport {
-    margin: 12% 17.5%;
-    width: 65%;
-    max-height: 76%;
+    margin: var(--hero-inner-mat) var(--louis-edge-ratio);
+    width: calc(100% - 2 * var(--louis-edge-ratio));
+    max-width: calc(100% - 2 * var(--louis-edge-ratio));
+    height: calc(100% - 2 * var(--hero-inner-mat));
+    max-height: calc(100% - 2 * var(--hero-inner-mat));
     align-self: center;
   }
 }
@@ -1167,14 +1172,18 @@ html[data-theme="light"]
   display: grid;
   grid-template-rows: auto auto minmax(0, auto);
   align-content: end;
-  justify-items: center;
+  justify-items: stretch;
   overflow: hidden;
   padding: 6px 12px 26px;
   gap: 3px;
 }
 
 .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-copy {
-  --hero-copy-block: 8.35rem;
+  --hero-copy-block: min(38%, 8.35rem);
+  min-height: 0;
+  max-height: min(42%, 9rem);
+  height: auto;
+  padding: 6px clamp(10px, 3.5%, 28px) clamp(16px, 2.5dvh, 22px);
 }
 
 .ksm-nfp-hero-stage {
@@ -1448,21 +1457,45 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim--banner {
   font-family: var(--nfp-condensed) !important;
   font-size: clamp(0.82rem, 3.6vw, 1.5rem) !important;
   font-weight: 400 !important;
-  line-height: 1.06 !important;
-  letter-spacing: 0.04em !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.03em !important;
   text-transform: uppercase !important;
   color: #fff !important;
   -webkit-text-fill-color: #fff !important;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
+  display: block;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-height: 0;
+  max-height: calc(3 * 1.1em);
+  grid-row: 2;
+}
+
+body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-title {
+  font-size: clamp(0.68rem, 2.65vw, 1.05rem) !important;
   -webkit-line-clamp: 3;
   line-clamp: 3;
-  overflow: hidden;
-  width: 100%;
-  min-height: calc(3 * 1.06em);
-  max-height: calc(3 * 1.06em);
-  grid-row: 2;
+}
+
+@media (min-width: 720px) {
+  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-title {
+    font-size: clamp(0.62rem, 0.92vw, 0.84rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: 0.024em !important;
+    max-width: 94%;
+    margin-inline: auto;
+    max-height: calc(3 * 1.12em) !important;
+  }
+
+  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-dek {
+    font-size: clamp(0.52rem, 0.72vw, 0.65rem);
+    -webkit-line-clamp: 2;
+  }
 }
 
 .ksm-nfp-hero-kicker {
@@ -2267,6 +2300,13 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
 }
 
 .ksm-page.ksm-page--newspaper .ksm-nfp :is(h2, p).ksm-nfp-hero-title {
+  display: block !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  overflow: hidden !important;
+  max-width: 100% !important;
+  max-height: calc(3 * 1.1em) !important;
   font-family: var(--nfp-condensed) !important;
   font-weight: 400 !important;
   visibility: visible !important;

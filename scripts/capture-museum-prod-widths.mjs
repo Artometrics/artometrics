@@ -49,7 +49,7 @@ async function metrics(page) {
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 
 for (const width of widths) {
-  const height = width >= 1024 ? 900 : 844;
+  const height = width === 1024 ? 768 : width >= 1280 ? 900 : 844;
   const tag = `w${width}`;
   for (const theme of ["dark", "light"]) {
     const page = await browser.newPage({ viewport: { width, height } });

@@ -11,7 +11,8 @@ except ImportError:
     raise SystemExit("pip install Pillow") from None
 
 W, H = 800, 1060
-BORDER = 140
+# Gilt band thickness in asset pixels (~12% of width → ~88% sight for mat + art).
+BORDER = 96
 OUT = os.path.join(os.path.dirname(__file__), "..", "public", "images", "brand")
 
 
