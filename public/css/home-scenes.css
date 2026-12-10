@@ -1,53 +1,65 @@
-/* Museum scene backgrounds — home + /franchise only (body[data-museum-scenes="1"]). */
+/* Museum scene backgrounds — home + /franchise only. Load after newspaper.css. */
 
-html[data-museum-scene="light"] body[data-museum-scenes="1"],
-html[data-museum-scene="light"] body[data-museum-scenes="1"] .ksm-page--newspaper {
+html[data-museum-scene="light"] body.newspaper-site[data-museum-scenes="1"],
+html[data-museum-scene="light"] body.newspaper-site[data-museum-scenes="1"] .ksm-page--newspaper {
   --newspaper-paper: #ffffff;
   --newspaper-ink: #111111;
   background: #ffffff !important;
   color: #111111 !important;
 }
 
-html[data-museum-scene="light"] body[data-museum-scenes="1"] .mast {
+html[data-museum-scene="light"] body.newspaper-site[data-museum-scenes="1"] .mast {
   background: #ffffff !important;
   border-color: color-mix(in srgb, #111 12%, transparent) !important;
 }
 
-html[data-museum-scene="flower"] body[data-museum-scenes="1"] {
+html[data-museum-scene="flower"] body.newspaper-site[data-museum-scenes="1"] {
   background-color: #f3e8f0 !important;
   background-image:
     radial-gradient(circle at 12% 18%, rgba(255, 182, 193, 0.55) 0 12px, transparent 13px),
     radial-gradient(circle at 78% 22%, rgba(221, 160, 221, 0.45) 0 14px, transparent 15px),
     radial-gradient(circle at 34% 72%, rgba(255, 105, 180, 0.35) 0 18px, transparent 19px),
     radial-gradient(circle at 88% 68%, rgba(186, 85, 211, 0.4) 0 10px, transparent 11px),
-    linear-gradient(165deg, #fff5fb 0%, #f0dce8 45%, #e8cfe0 100%);
+    linear-gradient(165deg, #fff5fb 0%, #f0dce8 45%, #e8cfe0 100%) !important;
+  color: #1a0f18 !important;
 }
 
-html[data-museum-scene="flame"] body[data-museum-scenes="1"] {
+html[data-museum-scene="flame"] body.newspaper-site[data-museum-scenes="1"] {
   background-color: #2a1208 !important;
-  background-image: linear-gradient(180deg, #5c1f0a 0%, #c24e12 38%, #ff9a3c 72%, #ffe8a8 100%);
+  background-image: linear-gradient(180deg, #5c1f0a 0%, #c24e12 38%, #ff9a3c 72%, #ffe8a8 100%) !important;
   color: #1a0a04 !important;
 }
 
-html[data-museum-scene="star"] body[data-museum-scenes="1"] {
+html[data-museum-scene="star"] body.newspaper-site[data-museum-scenes="1"] {
   background-color: #060814 !important;
   background-image:
     radial-gradient(1px 1px at 10% 20%, #fff 99%, transparent),
     radial-gradient(1px 1px at 30% 65%, rgba(255, 255, 255, 0.9) 99%, transparent),
     radial-gradient(1.5px 1.5px at 72% 30%, #fff 99%, transparent),
     radial-gradient(1px 1px at 88% 78%, rgba(255, 255, 255, 0.75) 99%, transparent),
-    radial-gradient(900px 500px at 50% 0%, #1a2744 0%, #060814 70%);
+    radial-gradient(900px 500px at 50% 0%, #1a2744 0%, #060814 70%) !important;
   color: #f2f5ff !important;
 }
 
-html[data-museum-scene="custom"] body[data-museum-scenes="1"] {
+html[data-museum-scene="custom"] body.newspaper-site[data-museum-scenes="1"] {
   background-color: var(--museum-scene-base, #120a18) !important;
-  background-image: var(--museum-scene-texture-image, none);
+  background-image: var(--museum-scene-texture-image, none) !important;
 }
 
-html[data-museum-scene="flower"] body[data-museum-scenes="1"] .ksm-page--newspaper,
-html[data-museum-scene="flame"] body[data-museum-scenes="1"] .ksm-page--newspaper,
-html[data-museum-scene="star"] body[data-museum-scenes="1"] .ksm-page--newspaper,
-html[data-museum-scene="custom"] body[data-museum-scenes="1"] .ksm-page--newspaper {
+html[data-museum-scene="flower"] body.newspaper-site[data-museum-scenes="1"] .ksm-page--newspaper,
+html[data-museum-scene="flame"] body.newspaper-site[data-museum-scenes="1"] .ksm-page--newspaper,
+html[data-museum-scene="star"] body.newspaper-site[data-museum-scenes="1"] .ksm-page--newspaper,
+html[data-museum-scene="custom"] body.newspaper-site[data-museum-scenes="1"] .ksm-page--newspaper,
+html[data-museum-scene="flower"] body.newspaper-site[data-museum-scenes="1"] main,
+html[data-museum-scene="flame"] body.newspaper-site[data-museum-scenes="1"] main,
+html[data-museum-scene="star"] body.newspaper-site[data-museum-scenes="1"] main,
+html[data-museum-scene="custom"] body.newspaper-site[data-museum-scenes="1"] main {
+  background: transparent !important;
+}
+
+html[data-museum-scene="flower"] body.newspaper-site[data-museum-scenes="1"] .mast,
+html[data-museum-scene="flame"] body.newspaper-site[data-museum-scenes="1"] .mast,
+html[data-museum-scene="star"] body.newspaper-site[data-museum-scenes="1"] .mast,
+html[data-museum-scene="custom"] body.newspaper-site[data-museum-scenes="1"] .mast {
   background: transparent !important;
 }

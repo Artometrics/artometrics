@@ -211,6 +211,9 @@ const jsonLd = [
   robots={(bakedBanner || isFranchiseEg) ? "noindex, nofollow" : "index, follow"}
 >
   {useNewspaperArticle ? <link slot="head" rel="stylesheet" href="/css/newspaper.css" /> : null}
+  {useNewspaperArticle && isFranchiseEg ? (
+    <link slot="head" rel="stylesheet" href="/css/home-scenes.css" />
+  ) : null}
   <link slot="head" rel="stylesheet" href="/css/artometrics-article.css" />
   <link slot="head" rel="stylesheet" href="/css/astro-contrast.css" />
   <link slot="head" rel="stylesheet" href="/css/system.css" />

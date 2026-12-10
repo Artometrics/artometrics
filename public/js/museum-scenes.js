@@ -124,7 +124,7 @@
       })(texButtons[t]);
     }
 
-    var sceneButtons = document.querySelectorAll("[data-museum-scene]");
+    var sceneButtons = document.querySelectorAll("button[data-museum-scene]");
     for (var s = 0; s < sceneButtons.length; s++) {
       sceneButtons[s].addEventListener("click", function (e) {
         var id = e.currentTarget.getAttribute("data-museum-scene");

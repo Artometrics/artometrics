@@ -302,10 +302,12 @@ body.museum-chrome .nav-overlay--museum .nav-catalogue:not(.nav-catalogue--museu
   display: none !important;
 }
 
-body.museum-chrome.newspaper-home,
+body.museum-chrome.newspaper-home {
+  --nfp-mast-height: 96px;
+}
+
 html[data-museum-scene="light"] body.museum-chrome.newspaper-home {
   background: #ffffff !important;
-  --nfp-mast-height: 96px;
 }
 
 html[data-museum-scene="light"] body.museum-chrome.newspaper-home main,
