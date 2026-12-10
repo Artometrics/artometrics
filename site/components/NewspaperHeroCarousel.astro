@@ -67,7 +67,7 @@ const slidePayload = slides.map((slide) => ({
             <span class="ksm-nfp-hero-kicker" data-nfp-hero-kicker style={`--ksm-offset-shadow: ${first.categoryColor}`}>
               {first.category}
             </span>
-            <h2 class="ksm-nfp-hero-title" data-nfp-hero-title>{first.title}</h2>
+            <p class="ksm-nfp-hero-title" data-nfp-hero-title role="heading" aria-level="2">{first.title}</p>
             <p
               class:list={["ksm-nfp-hero-dek", !first.description && "ksm-nfp-hero-dek--empty"]}
               data-nfp-hero-dek

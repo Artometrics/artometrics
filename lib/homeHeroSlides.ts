@@ -4,7 +4,7 @@ import {
   reportKicker,
   type BlogPost,
 } from "@/lib/content";
-import { articleHeroCoverSrc } from "@/lib/heroCoverImage";
+import { articleHeroCarouselSrc } from "@/lib/heroCoverImage";
 import {
   homeGridCategoryColorForPost,
   homeGridCategoryLabelForPost,
@@ -38,14 +38,19 @@ function slideDek(post: BlogPost): string {
 export function getHomeHeroSlides(now = new Date()): HomeHeroSlide[] {
   return getBlogPosts()
     .filter((post) => isPostPublishedOpen(post, now))
-    .map((post) => ({
-      key: post.slug,
-      slug: post.slug,
-      href: `/${post.slug}`,
-      category: homeGridCategoryLabelForPost(post),
-      categoryColor: homeGridCategoryColorForPost(post),
-      title: slideTitle(post),
-      description: slideDek(post),
-      image: articleHeroCoverSrc(post.slug, post.heroImage),
-    }));
+    .map((post) => {
+      const image = articleHeroCarouselSrc(post.slug, post.heroImage);
+      if (!image) return null;
+      return {
+        key: post.slug,
+        slug: post.slug,
+        href: `/${post.slug}`,
+        category: homeGridCategoryLabelForPost(post),
+        categoryColor: homeGridCategoryColorForPost(post),
+        title: slideTitle(post),
+        description: slideDek(post),
+        image,
+      };
+    })
+    .filter((slide): slide is HomeHeroSlide => slide !== null);
 }

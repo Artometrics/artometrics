@@ -3,13 +3,14 @@
   var DRAG_PX = 36;
 
   function initTrackCarousel(section, onChange) {
+    var viewport = section.querySelector(".ksm-nfp-os-viewport");
     var track = section.querySelector("[data-nfp-os-track]");
     var panels = track ? Array.prototype.slice.call(track.querySelectorAll("[data-nfp-os-panel]")) : [];
     var dots = Array.prototype.slice.call(
       section.querySelectorAll('[data-nfp-os-dot][data-carousel="' + section.getAttribute("data-nfp-carousel") + '"]'),
     );
     var count = panels.length;
-    if (!track || count < 1) return null;
+    if (!viewport || !track || count < 1) return null;
 
     var index = 0;
     var paused = false;
@@ -19,8 +20,13 @@
     var timer = 0;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    function pageWidth() {
+      return viewport.clientWidth || track.clientWidth;
+    }
+
     function setTransform(offsetPx) {
-      var base = -index * track.clientWidth;
+      var w = pageWidth();
+      var base = -index * w;
       track.style.transform = "translate3d(" + (base + offsetPx) + "px,0,0)";
     }
 
