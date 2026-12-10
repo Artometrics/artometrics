@@ -1189,25 +1189,23 @@ html[data-theme="light"] .ksm-nfp-hero-viewport {
 .ksm-nfp-hero-flip--vertical .ksm-nfp-hero-slat__face img {
   position: absolute;
   top: 0;
-  left: 0;
+  left: calc(-100% * var(--slat-i));
   height: 100%;
   width: calc(100% * var(--slat-n));
   max-width: none;
   object-fit: cover;
   object-position: center;
-  transform: translate3d(calc(-100% * var(--slat-i)), 0, 0);
 }
 
 .ksm-nfp-hero-flip--horizontal .ksm-nfp-hero-slat__face img {
   position: absolute;
-  top: 0;
+  top: calc(-100% * var(--slat-i));
   left: 0;
   width: 100%;
   height: calc(100% * var(--slat-n));
   max-width: none;
   object-fit: cover;
   object-position: center;
-  transform: translate3d(0, calc(-100% * var(--slat-i)), 0);
 }
 
 .ksm-nfp-hero-slat__face::after {
