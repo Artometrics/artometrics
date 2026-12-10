@@ -1,0 +1,82 @@
+---
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import type { HomeHeroSlide } from "@/lib/homeHeroSlides";
+
+interface Props {
+  slides: HomeHeroSlide[];
+}
+
+const { slides } = Astro.props;
+const count = slides.length;
+
+function bannerSrc(slide: HomeHeroSlide) {
+  const file = join(process.cwd(), "public/images/content/articles", slide.slug, "banner-art.webp");
+  if (existsSync(file)) return `/images/content/articles/${slide.slug}/banner-art.webp`;
+  return slide.image;
+}
+---
+
+{count ? (
+  <div class="ksm-nfp-hero-carousel-wrap">
+    <div
+      class="ksm-nfp-hero-carousel ksm-nfp-zine-surface"
+      data-nfp-hero-carousel
+      style={`--hero-slides: ${count}`}
+    >
+      <div class="ksm-nfp-hero-viewport" role="region" aria-roledescription="carousel" aria-label="Featured reports">
+        <div class="ksm-nfp-hero-track" data-nfp-hero-track>
+          {slides.map((slide, index) => (
+            <a
+              class="ksm-nfp-hero ksm-nfp-hero-slide"
+              href={slide.href}
+              data-nfp-hero-slide
+              data-slide-index={index}
+              style={`--ksm-offset-shadow: ${slide.categoryColor}`}
+              aria-hidden={index === 0 ? "false" : "true"}
+              tabindex={index === 0 ? 0 : -1}
+            >
+              <img
+                class="ksm-nfp-hero-img"
+                src={bannerSrc(slide)}
+                alt=""
+                loading={index === 0 ? "eager" : "lazy"}
+                width="1200"
+                height="675"
+                decoding="async"
+              />
+              <span class="ksm-nfp-hero-scrim ksm-nfp-hero-scrim--banner" aria-hidden="true" />
+              <div class="ksm-nfp-hero-copy">
+                <span class="ksm-nfp-hero-kicker" style={`--ksm-offset-shadow: ${slide.categoryColor}`}>
+                  {slide.category}
+                </span>
+                <h2 class="ksm-nfp-hero-title">{slide.title}</h2>
+                {slide.description ? <p class="ksm-nfp-hero-dek">{slide.description}</p> : null}
+              </div>
+            </a>
+          ))}
+        </div>
+        {count > 1 ? (
+          <div class="ksm-nfp-hero-dots ksm-nfp-hero-dots--overlay" role="tablist" aria-label="Choose featured story">
+            {slides.map((slide, i) => (
+              <button
+                type="button"
+                role="tab"
+                class:list={["ksm-nfp-hero-dot", i === 0 && "ksm-nfp-hero-dot--active"]}
+                data-nfp-hero-dot
+                data-slide-index={i}
+                aria-selected={i === 0 ? "true" : "false"}
+                aria-label={`${slide.category}: ${slide.title}`}
+                style={i === 0 ? `--ksm-offset-shadow: ${slide.categoryColor}` : undefined}
+              />
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </div>
+  </div>
+) : (
+  <p>No published reports yet.</p>
+)}
+
+<script src="/js/newspaper-hero-carousel.js" defer></script>

@@ -35,6 +35,19 @@ export function isPostComingSoon(post: GatePost, now = new Date()): boolean {
   return !isPostListedOnHome(post, now);
 }
 
+/** Live on the site (not schedule-gated). Newspaper hero includes every published report. */
+export function isPostPublishedOpen(
+  post: Pick<BlogPost, "slug" | "releaseDate" | "pubDate" | "draft">,
+  now = new Date(),
+): boolean {
+  if (isHiddenPostSlug(post.slug)) return false;
+  if (post.draft || !post.pubDate) return false;
+  if (isReleaseDateFuture(post.releaseDate ?? null, now)) return false;
+  const pub = parseCalendarDate(String(post.pubDate));
+  if (!pub || startOfUtcDay(pub) > startOfUtcDay(now)) return false;
+  return true;
+}
+
 export function formatComingLabel(releaseDate: string | null | undefined): string {
   if (!releaseDate) return "Coming soon";
   const rd = parseCalendarDate(releaseDate);

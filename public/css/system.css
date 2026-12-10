@@ -20,6 +20,13 @@
   --sys-red: #e60000;
   --sys-shadow: 4px 4px 0 var(--sys-pink);
   --sys-shadow-action: 4px 4px 0 var(--sys-blue);
+  --sys-card-radius: 14px;
+  --sys-card-rail-h: 7px;
+  --sys-card-rail-pink: #ff3d8a;
+  --sys-card-rail-purple: #7b4dff;
+  --sys-card-rail-blue: #0047ff;
+  --sys-card-rail-gold: #d4a017;
+  --sys-card-rail-green: #1fbf8f;
   --sys-gap: 16px;
   --sys-section: 44px;
   --sys-pad: 14px;
@@ -60,7 +67,6 @@ html[data-theme="light"] {
 .story-tile,
 .chart-frame,
 .file-tile,
-.card,
 .report-related a,
 .report-status,
 .source-entry,
@@ -179,12 +185,67 @@ html[data-theme="light"] {
 
 /* ---------- Cards and lists (downloads, blog index, stacks) ---------- */
 .stack {
-  gap: var(--sys-gap);
-  padding-right: 4px;
+  gap: calc(var(--sys-gap) + var(--sys-card-rail-h));
+  padding-right: 0;
 }
 
 .card {
+  position: relative;
+  display: block;
+  border: none;
+  border-radius: var(--sys-card-radius);
+  background: var(--sys-panel);
+  box-shadow: none;
   padding: var(--sys-pad);
+  color: inherit;
+  text-decoration: none;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: var(--sys-card-rail-h);
+  border-radius: 0 0 var(--sys-card-radius) var(--sys-card-radius);
+  background: var(--card-rail, var(--sys-card-rail-pink));
+  pointer-events: none;
+}
+
+.card[data-domain="arts"] {
+  --card-rail: var(--sys-card-rail-pink);
+}
+.card[data-domain="sports"] {
+  --card-rail: var(--sys-card-rail-blue);
+}
+.card[data-domain="science"] {
+  --card-rail: var(--sys-card-rail-green);
+}
+.card[data-domain="humanities"] {
+  --card-rail: var(--sys-card-rail-purple);
+}
+.card[data-domain="civics"] {
+  --card-rail: var(--sys-card-rail-gold);
+}
+.card[data-domain="culture"] {
+  --card-rail: var(--sys-card-rail-green);
+}
+
+.stack > .card:nth-child(5n + 1) {
+  --card-rail: var(--sys-card-rail-pink);
+}
+.stack > .card:nth-child(5n + 2) {
+  --card-rail: var(--sys-card-rail-purple);
+}
+.stack > .card:nth-child(5n + 3) {
+  --card-rail: var(--sys-card-rail-blue);
+}
+.stack > .card:nth-child(5n + 4) {
+  --card-rail: var(--sys-card-rail-gold);
+}
+.stack > .card:nth-child(5n + 5) {
+  --card-rail: var(--sys-card-rail-green);
 }
 
 .card h2 {

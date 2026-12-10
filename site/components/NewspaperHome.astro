@@ -1,7 +1,7 @@
 ---
-import { getBlogPost, reportHeadlineRest, reportKicker } from "@/lib/content";
 import NewspaperTop from "./NewspaperTop.astro";
-import { siteFlags } from "@/lib/visibility";
+import NewspaperHeroCarousel from "./NewspaperHeroCarousel.astro";
+import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
 import {
   countLockedPosts,
   countOpenListed,
@@ -10,35 +10,19 @@ import {
   getHomeTiles,
 } from "@/lib/homepageFeed";
 
-const featured = getBlogPost(siteFlags.featuredPost);
+const heroSlides = getHomeHeroSlides();
 const tiles = getHomeTiles();
 const sectionLabel = getHomeSectionLabel(tiles);
 const stories = getHomeStoryRows();
 const openCount = countOpenListed();
 const lockedCount = countLockedPosts();
-const heroTitle = featured
-  ? `${reportKicker(featured.title, featured.subject)}: ${reportHeadlineRest(featured.title)}`
-  : "";
 ---
 
 <div class="ksm-page ksm-page--newspaper">
   <div class="ksm-nfp ksm-nfp--weekly">
     <NewspaperTop />
 
-    {featured ? (
-      <a class="ksm-nfp-hero" href={`/${featured.slug}`}>
-        <img class="ksm-nfp-hero-img" src={featured.heroImage} alt="" loading="eager" width="1200" height="675" />
-        <span class="ksm-nfp-hero-scrim" />
-        <div class="ksm-nfp-hero-copy">
-          <h1 class="ksm-nfp-hero-title">{heroTitle}</h1>
-          {(featured as { dek?: string }).dek || featured.description ? (
-            <p class="ksm-nfp-hero-dek">{(featured as { dek?: string }).dek || featured.description}</p>
-          ) : null}
-        </div>
-      </a>
-    ) : (
-      <p>Featured report missing. Set <code>featuredPost</code> in siteFlags.json.</p>
-    )}
+    <NewspaperHeroCarousel slides={heroSlides} />
 
     {tiles.length ? (
       <section class="ksm-nfp-grid-section" aria-labelledby="nfp-grid-heading">

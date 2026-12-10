@@ -610,6 +610,13 @@ assert(homepageFeed.includes("HOME_TILE_MAX = 16"), "locked tile grid caps at fo
 const newspaperCss = readFileSync(join(ROOT, "public/css/newspaper.css"), "utf8");
 assert(newspaperCss.includes("ksm-nfp-tile-lock-icon"), "locked tiles use a centered lock icon");
 assert(newspaperCss.includes("repeat(4, minmax(0, 1fr))"), "mobile tile grid uses four columns at 390px");
+const systemCss = readFileSync(join(ROOT, "public/css/system.css"), "utf8");
+assert(systemCss.includes(".card::after"), "report cards use a bottom color rail shadow");
+assert(systemCss.includes("--sys-card-radius"), "report cards use rounded corners");
+assert(!/\.card,\s*\n\.report-related/.test(systemCss), "cards are not on the offset pink shadow box group");
+assert(readFileSync(join(ROOT, "lib/homeHeroSlides.ts"), "utf8").includes("isPostPublishedOpen"), "hero carousel uses published-open posts");
+assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("NewspaperHeroCarousel"), "newspaper home uses hero carousel");
+assert(existsSync(join(ROOT, "public/js/newspaper-hero-carousel.js")), "hero carousel script is shipped");
 assert(
   reportPage.includes('useNewspaperArticle ? "none" : "site"') || reportPage.includes('footer={useNewspaperArticle ? "none" : "site"}'),
   "listed newspaper reports omit the site footer; others keep the bumper",
