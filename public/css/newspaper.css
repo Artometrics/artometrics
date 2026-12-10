@@ -698,7 +698,17 @@ body.newspaper-home .ksm-nfp-os-story .ksm-nfp-os-viewport {
 
 .ksm-nfp--one-screen .ksm-nfp-os-story .ksm-nfp-row-headline {
   font-size: clamp(0.9rem, 3.2vw, 1.05rem) !important;
-  line-height: 1.08 !important;
+  line-height: 1.12 !important;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  text-overflow: clip;
+  max-height: calc(2 * 1.12em);
 }
 
 .ksm-nfp--one-screen .ksm-nfp-os-story .ksm-nfp-row-meta,
@@ -1179,11 +1189,12 @@ html[data-theme="light"]
 }
 
 .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-copy {
-  --hero-copy-block: min(38%, 8.35rem);
+  --hero-copy-block: auto;
   min-height: 0;
-  max-height: min(42%, 9rem);
+  max-height: min(52%, 13.5rem);
   height: auto;
-  padding: 6px clamp(10px, 3.5%, 28px) clamp(16px, 2.5dvh, 22px);
+  padding: 10px clamp(12px, 3.5%, 24px) clamp(20px, 3dvh, 28px);
+  gap: 6px;
 }
 
 .ksm-nfp-hero-stage {
@@ -1477,27 +1488,35 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim--banner {
 }
 
 body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-title {
-  font-size: clamp(0.68rem, 2.65vw, 1.05rem) !important;
-  width: min(100%, 36ch);
-  max-width: min(100%, 36ch);
-  margin-inline: auto;
+  font-size: clamp(28px, 3.2vw, 52px) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: normal !important;
+  width: 100%;
+  max-width: 100%;
+  margin-inline: 0;
+  max-height: calc(3 * 1.08em);
 }
 
-@media (min-width: 720px) {
-  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-title {
-    font-size: clamp(0.62rem, 0.92vw, 0.84rem) !important;
-    line-height: 1.12 !important;
-    letter-spacing: 0.024em !important;
-    width: min(100%, 42ch);
-    max-width: min(100%, 42ch);
-    margin-inline: auto;
-    max-height: calc(3 * 1.12em) !important;
-  }
+body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-dek {
+  font-size: clamp(14px, 1.55vw, 16px) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.03em !important;
+  max-width: 100%;
+  margin: 4px 0 0;
+  max-height: calc(2 * 1.35em);
+}
 
-  body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-dek {
-    font-size: clamp(0.52rem, 0.72vw, 0.65rem);
-    -webkit-line-clamp: 2;
-  }
+body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-kicker {
+  justify-self: center;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  margin: 0 auto 4px;
+  padding: 3px 10px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  border-radius: 2px;
+  line-height: 1.2;
 }
 
 .ksm-nfp-hero-kicker {
@@ -2308,13 +2327,17 @@ html[data-theme="dark"] .ksm-page.ksm-page--newspaper .ksm-nfp {
   word-break: break-word !important;
   overflow: hidden !important;
   max-width: 100% !important;
-  max-height: calc(3 * 1.1em) !important;
   font-family: var(--nfp-condensed) !important;
-  font-weight: 400 !important;
   visibility: visible !important;
   opacity: 1 !important;
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+}
+
+body.newspaper-home .ksm-nfp--one-screen .ksm-nfp :is(h2, p).ksm-nfp-hero-title {
+  font-weight: 700 !important;
+  letter-spacing: normal !important;
+  max-height: calc(3 * 1.08em) !important;
 }
 
 /* Essay page hero art: full colour, full column width. */

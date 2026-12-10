@@ -6,7 +6,7 @@ const base = process.env.SITE_URL || "https://artometrics.com";
 const out = "/opt/cursor/artifacts";
 mkdirSync(out, { recursive: true });
 
-const widths = [390, 430, 1024, 1280, 1440];
+const widths = [390, 430, 1024, 1440];
 
 async function setTheme(page, theme) {
   await page.evaluate((t) => {
