@@ -155,10 +155,11 @@
       })();
     }
 
-    function go(next) {
+    function go(next, opts) {
       waitHero(function () {
-        heroRoot.nfpHeroGo(next);
-        index = ((next % count) + count) % count;
+        heroRoot.nfpHeroGo(next, opts);
+        var target = ((next % count) + count) % count;
+        index = target;
       });
     }
 
@@ -183,7 +184,7 @@
       if (!dragging) return;
       dragging = false;
       var dx = e.clientX - startX;
-      if (Math.abs(dx) > DRAG_PX) go(index + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > DRAG_PX) go(index + (dx < 0 ? 1 : -1), { direction: dx < 0 ? 1 : -1 });
       paused = false;
       resetTimer();
     });
