@@ -67,6 +67,14 @@ export function homeFeedTitle(post: BlogPost, maxLen = 72): string {
   return line.length > maxLen ? `${line.slice(0, maxLen - 1)}…` : line;
 }
 
+/** One-screen story carousel: full headline; clamp in CSS, not character ellipsis. */
+export function homeFeedStoryRowTitle(post: BlogPost): string {
+  const full = post.title.trim();
+  const rest = reportHeadlineRest(full).trim();
+  if (!rest) return full;
+  return `${reportKicker(full, post.subject)}: ${rest}`;
+}
+
 /** Mobile caption under TV tiles: headline only (kicker is on the section chip). */
 export function homeFeedTileCaption(post: BlogPost, maxLen = 80): string {
   const full = post.title.trim();
@@ -321,7 +329,7 @@ function rowFromPost(post: BlogPost, locked: boolean): HomeStoryRow {
   const author = post.author ? formatAuthorName(String(post.author)) : "Artometrics";
   return {
     key: post.slug,
-    title: homeFeedTitle(post),
+    title: locked ? homeFeedTitle(post) : homeFeedStoryRowTitle(post),
     section: sectionOf(post),
     dateLabel: post.pubDate
       ? new Intl.DateTimeFormat("en-US", {

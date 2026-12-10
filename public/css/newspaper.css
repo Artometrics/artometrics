@@ -2340,6 +2340,19 @@ body.newspaper-home .ksm-nfp--one-screen .ksm-nfp :is(h2, p).ksm-nfp-hero-title 
   max-height: calc(3 * 1.08em) !important;
 }
 
+body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-os-story .ksm-nfp-row-headline {
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  text-overflow: clip !important;
+  max-height: calc(2 * 1.12em) !important;
+}
+
 /* Essay page hero art: full colour, full column width. */
 .ksm-nfp-post-hero {
   margin: 22px 0 8px;
