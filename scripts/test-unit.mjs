@@ -613,6 +613,10 @@ assert(homepageFeed.includes("HOME_GRID_MAX_ROWS = 2"), "home locked grid shows 
 assert(existsSync(join(ROOT, "lib/heroCoverImage.ts")), "hero cover prefers photographic art");
 const newspaperCss = readFileSync(join(ROOT, "public/css/newspaper.css"), "utf8");
 assert(newspaperCss.includes("ksm-nfp-tile-lock-icon"), "locked tiles use a centered lock icon");
+assert(homepageFeed.includes("HOME_ART_FRAME_STYLES"), "locked grid cycles eight museum frame styles");
+assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-placard"), "locked tiles use museum wall labels");
+assert(newspaperCss.includes("ksm-nfp-art-frame--ornate-gilded"), "gallery tile ornate gilded frame style exists");
+assert(newspaperCss.includes("ksm-nfp-placard"), "museum placard styles exist");
 assert(newspaperCss.includes("repeat(4, minmax(0, 1fr))"), "home tile grid uses four columns");
 assert(newspaperCss.includes("ksm-nfp-hero-slat"), "hero carousel uses tri-vision slat transition");
 const systemCss = readFileSync(join(ROOT, "public/css/system.css"), "utf8");
@@ -628,7 +632,7 @@ assert(
 assert(existsSync(join(ROOT, "public/svg/hero-gilded-corner.svg")), "hero frame corner SVG is shipped");
 assert(existsSync(join(ROOT, "public/js/newspaper-hero-carousel.js")), "hero carousel script is shipped");
 assert(newspaperCss.includes("ksm-nfp-hero-gilded-frame"), "newspaper CSS styles gilded hero frame");
-assert(newspaperCss.includes("hyphens: none") && newspaperCss.includes(".ksm-nfp-flat__caption .ksm-nfp-tile-title"), "tile titles disable odd hyphenation");
+assert(newspaperCss.includes("hyphens: none") && newspaperCss.includes(".ksm-nfp-placard__title"), "placard titles disable odd hyphenation");
 assert(
   reportPage.includes('useNewspaperArticle ? "none" : "site"') || reportPage.includes('footer={useNewspaperArticle ? "none" : "site"}'),
   "listed newspaper reports omit the site footer; others keep the bumper",

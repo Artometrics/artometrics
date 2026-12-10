@@ -31,7 +31,22 @@ export type HomeTile =
       accent: string;
       image: string;
       comingLabel: string;
+      frameStyle: HomeArtFrameStyle;
     };
+
+/** Fixed cycle of eight museum-style frames for the locked grid (2×4). */
+export const HOME_ART_FRAME_STYLES = [
+  "ornate-gilded",
+  "thin-gold",
+  "matte-black",
+  "walnut",
+  "brushed-silver",
+  "white-mat",
+  "black-mat",
+  "baroque-bronze",
+] as const;
+
+export type HomeArtFrameStyle = (typeof HOME_ART_FRAME_STYLES)[number];
 
 export type HomeStoryRow = {
   key: string;
@@ -125,6 +140,7 @@ export function getHomeTiles(now = new Date()): HomeTile[] {
       accent: sectionAccent(post, index),
       image: tileImage(post),
       comingLabel: formatComingLabel(post.releaseDate ?? null),
+      frameStyle: HOME_ART_FRAME_STYLES[index % HOME_ART_FRAME_STYLES.length]!,
     }));
 
   const showN = capLockedGridCount(locked.length);

@@ -29,36 +29,36 @@ const lockedCount = countLockedPosts();
     {tiles.length ? (
       <section class="ksm-nfp-grid-section" aria-labelledby="nfp-grid-heading">
         <h2 id="nfp-grid-heading" class="ksm-nfp-grid-kicker">{sectionLabel} →</h2>
-        <div class="ksm-nfp-tile-grid">
+        <div class="ksm-nfp-tile-grid ksm-nfp-tile-grid--gallery">
           {tiles.map((tile) =>
             tile.kind === "locked" ? (
               <div
-                class="ksm-nfp-tile ksm-nfp-tile--locked ksm-nfp-tile--flatscreen"
-                style={`--tile-accent: ${tile.accent}`}
+                class:list={[
+                  "ksm-nfp-tile",
+                  "ksm-nfp-tile--locked",
+                  "ksm-nfp-tile--framed",
+                  `ksm-nfp-art-frame--${tile.frameStyle}`,
+                ]}
                 aria-disabled="true"
               >
-                <div class="ksm-nfp-flat">
-                  <div class="ksm-nfp-flat__screen">
-                    <img class="ksm-nfp-tile-img" src={tile.image} alt="" loading="lazy" />
-                    <span class="ksm-nfp-tile-scrim" />
-                    <span class="ksm-nfp-flat__glass" aria-hidden="true" />
-                    <span class="ksm-nfp-tile-lock" aria-hidden="true">
-                      <span class="ksm-nfp-tile-lock-halo" />
-                      <svg class="ksm-nfp-tile-lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"
-                        ><rect x="5" y="11" width="14" height="10" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
-                      >
-                    </span>
-                    <div class="ksm-nfp-chyron" aria-hidden="true">
-                      <span class="ksm-nfp-chyron__desk">{tile.sectionChip}</span>
-                      <span class="ksm-nfp-chyron__title">{tile.title}</span>
-                      <span class="ksm-nfp-chyron__ticker">{tile.comingLabel.toUpperCase()}</span>
+                <div class="ksm-nfp-art-frame">
+                  <div class="ksm-nfp-art-frame__mat">
+                    <div class="ksm-nfp-art-frame__sight">
+                      <img class="ksm-nfp-tile-img" src={tile.image} alt="" loading="lazy" />
+                      <span class="ksm-nfp-tile-scrim" aria-hidden="true" />
+                      <span class="ksm-nfp-tile-lock" aria-hidden="true">
+                        <span class="ksm-nfp-tile-lock-halo" />
+                        <svg class="ksm-nfp-tile-lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                          ><rect x="5" y="11" width="14" height="10" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+                        >
+                      </span>
                     </div>
                   </div>
                 </div>
-                <div class="ksm-nfp-flat__caption">
-                  <span class="ksm-nfp-flat__caption-desk" style={`background: ${tile.accent}`}>{tile.sectionChip}</span>
-                  <span class="ksm-nfp-tile-title">{tile.caption}</span>
-                  <span class="ksm-nfp-tile-soon">{tile.comingLabel}</span>
+                <div class="ksm-nfp-placard">
+                  <span class="ksm-nfp-placard__section">{tile.sectionChip}</span>
+                  <span class="ksm-nfp-placard__title">{tile.caption}</span>
+                  <span class="ksm-nfp-placard__soon">{tile.comingLabel}</span>
                 </div>
               </div>
             ) : null,
