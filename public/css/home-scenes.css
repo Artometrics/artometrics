@@ -10,7 +10,8 @@ html[data-museum-scene="light"] body.newspaper-site[data-museum-scenes="1"] .ksm
 
 html[data-museum-scene="light"] body.newspaper-site[data-museum-scenes="1"] .mast {
   background: #ffffff !important;
-  border-color: color-mix(in srgb, #111 12%, transparent) !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 html[data-museum-scene="flower"] body.newspaper-site[data-museum-scenes="1"] {

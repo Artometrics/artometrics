@@ -2,10 +2,30 @@
 
 body.museum-chrome .mast,
 body.museum-chrome.newspaper-home header.mast {
+  position: sticky;
+  top: 0;
+  z-index: 80;
   border-top: none !important;
   border-bottom: none !important;
-  box-shadow: none;
+  box-shadow: none !important;
   background: var(--museum-mast-bg, var(--bg-deep));
+}
+
+body.museum-chrome.newspaper-home,
+body.museum-chrome.newspaper-home main,
+body.museum-chrome.newspaper-home .ksm-page--newspaper,
+html[data-museum-scene="light"] body.museum-chrome.newspaper-home .mast {
+  border-top: none !important;
+}
+
+body.museum-chrome.museum-appearance-open::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  top: var(--nfp-mast-height, 120px);
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.42);
+  pointer-events: none;
 }
 
 html[data-museum-scene="light"] body.museum-chrome .mast,
@@ -34,8 +54,8 @@ body.museum-chrome .icon-btn {
 
 body.museum-chrome #appearance-toggle svg.icon-btn__moon,
 body.museum-chrome #appearance-toggle svg {
-  width: 48px;
-  height: 48px;
+  width: 52px;
+  height: 52px;
   stroke-width: 1.4;
 }
 
@@ -68,14 +88,21 @@ html[data-logo-form="single"] body.museum-chrome .wordmark img {
   }
 }
 
-/* Appearance panel — one screen, no scroll */
+/* Appearance panel — fixed overlay (does not reflow hero). */
 body.museum-chrome .appearance--museum {
-  border-top: 1px solid var(--rule);
+  position: fixed;
+  top: var(--nfp-mast-height, 120px);
+  left: 0;
+  right: 0;
+  z-index: 75;
+  border-top: none !important;
+  border-bottom: 1px solid var(--rule);
   background: var(--bg);
   padding: 10px 12px 12px;
-  max-height: min(62dvh, calc(100dvh - var(--nfp-mast-height, 88px)));
+  max-height: min(66dvh, calc(100dvh - var(--nfp-mast-height, 120px)));
   overflow: hidden;
   box-sizing: border-box;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
 }
 
 body.museum-chrome .appearance--museum .wrap {
@@ -113,6 +140,11 @@ body.museum-chrome .appearance--museum .wrap {
 .appearance__scenes svg {
   width: 26px;
   height: 26px;
+}
+
+.appearance__scenes .appearance__icon-flame {
+  width: 28px;
+  height: 28px;
 }
 
 .appearance__custom {
@@ -185,16 +217,18 @@ body.museum-chrome .appearance--museum .wrap {
 }
 
 .appearance__museum-singles {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(8px, 2.4vw, 14px);
+  justify-items: center;
+  align-items: center;
 }
 
 .appearance__museum-singles button {
-  width: clamp(44px, 11vw, 52px);
-  height: clamp(44px, 11vw, 52px);
-  padding: 5px;
+  width: 100%;
+  max-width: 58px;
+  aspect-ratio: 1;
+  padding: 6px;
   border: 1px solid transparent;
   background: transparent;
   display: flex;
@@ -286,9 +320,9 @@ body.museum-chrome .nav-overlay--museum .nav-catalogue__grid {
   flex: 1 1 auto;
   min-height: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: 1fr 1fr;
-  gap: clamp(6px, 1.8vw, 10px);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.6vw, 10px);
   align-content: stretch;
   overflow: hidden;
 }
@@ -312,15 +346,26 @@ body.museum-chrome .nav-overlay--museum .nav-catalogue__card a {
   min-height: 0;
 }
 
-body.museum-chrome .nav-overlay--museum .nav-catalogue__card img {
-  width: 100%;
+body.museum-chrome .nav-overlay--museum .nav-catalogue__cover {
   flex: 1 1 auto;
   min-height: 0;
-  height: 100%;
-  max-height: none;
-  aspect-ratio: auto;
-  object-fit: cover;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+}
+
+body.museum-chrome .nav-overlay--museum .nav-catalogue__cover img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
 }
 
 body.museum-chrome .nav-overlay--museum .nav-catalogue__card span {
@@ -351,8 +396,40 @@ body.museum-chrome.newspaper-home .skip {
   clip: rect(0, 0, 0, 0);
 }
 
-body.museum-chrome .appearance--museum {
-  border-top: none;
+html[data-theme="light"] body.museum-chrome .wordmark img,
+html[data-museum-scene="light"] body.museum-chrome .wordmark img {
+  max-height: 84px !important;
+}
+
+html[data-logo-form="single"][data-theme="light"] body.museum-chrome .wordmark img,
+html[data-logo-form="single"][data-museum-scene="light"] body.museum-chrome .wordmark img {
+  width: 78px !important;
+  height: 78px !important;
+  max-width: 78px !important;
+  max-height: 78px !important;
+}
+
+@media (min-width: 400px) {
+  html[data-theme="light"] body.museum-chrome .wordmark img,
+  html[data-museum-scene="light"] body.museum-chrome .wordmark img {
+    max-height: 86px !important;
+  }
+  html[data-logo-form="single"][data-theme="light"] body.museum-chrome .wordmark img,
+  html[data-logo-form="single"][data-museum-scene="light"] body.museum-chrome .wordmark img {
+    width: 82px !important;
+    height: 82px !important;
+    max-width: 82px !important;
+    max-height: 82px !important;
+  }
+  html[data-theme="light"] body.museum-chrome #appearance-toggle svg,
+  html[data-museum-scene="light"] body.museum-chrome #appearance-toggle svg {
+    width: 54px !important;
+    height: 54px !important;
+  }
+}
+
+body.newspaper-home.museum-chrome .ksm-nfp--one-screen {
+  gap: 0 !important;
 }
 
 body.museum-chrome .nav-overlay--museum .suggest {

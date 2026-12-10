@@ -55,11 +55,13 @@
       if (!panel || !toggle) return;
       panel.hidden = false;
       toggle.setAttribute("aria-expanded", "true");
+      document.body.classList.add("museum-appearance-open");
     }
     function closePanel() {
       if (!panel || !toggle) return;
       panel.hidden = true;
       toggle.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("museum-appearance-open");
     }
 
     paintLogo(root.getAttribute("data-logo") || "halftone", root.getAttribute("data-logo-form") || "single", false);

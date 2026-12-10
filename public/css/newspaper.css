@@ -493,10 +493,15 @@ body.newspaper-home .ksm-nfp--one-screen {
 
 body.newspaper-home .ksm-nfp-os-hero + .ksm-nfp-os-tiles {
   margin-top: 0;
-  padding-top: 2px;
+  padding-top: 0;
 }
 
 body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-carousel-wrap {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+body.newspaper-home .ksm-nfp-os-hero {
   margin-bottom: 0;
   padding-bottom: 0;
 }
@@ -777,33 +782,28 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   --ksm-offset-shadow: #8f3fd4;
 }
 
-/* Gilded gallery frame — outer footprint matches prior hero (padding eats into matte). */
+/* Louis XIV photographic frame border (generated asset, 9-slice). */
 .ksm-nfp-hero-gilded-frame {
   position: relative;
-  --hero-frame-pad: clamp(28px, 8.2vw, 38px);
+  --hero-frame-pad: clamp(26px, 7.4vw, 36px);
+  --hero-frame-slice: 140;
+  --hero-mat-gap: clamp(2px, 0.55vw, 4px);
   --hero-frame-corner: 0px;
-  --hero-mat-gap: clamp(3px, 0.9vw, 5px);
-  padding: var(--hero-frame-pad);
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  contain: paint;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--hero-frame-pad);
+  border-image-source: url("/images/brand/louis-xiv-hero-frame.webp");
+  border-image-slice: var(--hero-frame-slice) fill;
+  border-image-width: var(--hero-frame-pad);
+  border-image-repeat: stretch;
+  background: transparent;
   height: calc(2 * var(--hero-frame-pad) + var(--hero-mat-gap) * 2 + var(--hero-sight-height));
   min-height: unset;
-  box-sizing: border-box;
-  overflow: hidden;
-  border: none;
-  border-radius: 0;
-  background:
-    repeating-linear-gradient(
-      105deg,
-      rgba(74, 56, 18, 0.45) 0 2px,
-      rgba(26, 20, 6, 0.2) 2px 6px,
-      rgba(96, 72, 24, 0.35) 6px 10px
-    ),
-    radial-gradient(ellipse 120% 80% at 30% 18%, rgba(255, 236, 180, 0.14) 0%, transparent 55%),
-    linear-gradient(165deg, #4d3c14 0%, #221808 42%, #1a1406 68%, #3a2c0c 100%);
-  box-shadow:
-    0 0 0 1px #0a0804,
-    0 10px 28px rgba(0, 0, 0, 0.38),
-    inset 0 2px 0 rgba(255, 236, 190, 0.28),
-    inset 0 -8px 16px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
 }
 
 .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame.ksm-nfp-hero-carousel {
@@ -812,46 +812,15 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   max-height: 100%;
 }
 
-.ksm-nfp-hero-gilded-frame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: url("/svg/louis-xiv-hero-frame.svg") center / 100% 100% no-repeat;
-  z-index: 3;
-  opacity: 0.98;
-  clip-path: inset(2px 2px 2px 2px);
-}
-
-.ksm-nfp-hero-louis-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-}
-
-.ksm-nfp-hero-frame-chrome--louis {
-  overflow: hidden;
-  clip-path: inset(0);
-}
-
 @media (min-width: 720px) {
   .ksm-nfp-hero-gilded-frame {
-    --hero-frame-pad: clamp(28px, 3.2vw, 42px);
-    --hero-frame-corner: clamp(44px, 4.8vw, 64px);
-    --hero-mat-gap: clamp(5px, 0.55vw, 9px);
+    --hero-frame-pad: clamp(28px, 3vw, 40px);
+    --hero-mat-gap: clamp(3px, 0.45vw, 5px);
   }
 }
 
 html[data-theme="light"] .ksm-nfp-hero-gilded-frame {
-  background:
-    linear-gradient(145deg, #5c4818 0%, #3a2d0e 38%, #4a3912 100%);
-  box-shadow:
-    0 0 0 1px #2a2008,
-    0 2px 0 rgba(255, 244, 210, 0.35),
-    0 10px 26px rgba(0, 0, 0, 0.22),
-    inset 0 1px 0 rgba(255, 248, 220, 0.45),
-    inset 0 -3px 5px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
 }
 
 .ksm-nfp-hero-frame-chrome {
