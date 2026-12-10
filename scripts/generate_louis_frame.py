@@ -101,14 +101,14 @@ def draw_frame() -> Image.Image:
     # Highlight stroke on outer lip
     draw.rectangle((2, 2, W - 2, H - 2), outline=gold_rgb(0.95) + (180,), width=2)
 
-  # Soften carving
-    im = im.filter(ImageFilter.GaussianBlur(radius=0.15))
+    im = im.filter(ImageFilter.GaussianBlur(radius=0.2))
 
-    # Re-punch transparent sight
-    sight = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(sight)
-    sd.rectangle(inner, fill=(0, 0, 0, 255))
-    im = Image.composite(im, Image.new("RGBA", im.size, (0, 0, 0, 0)), sight)
+    # Transparent sight (mask: opaque border band, clear center)
+    mask = Image.new("L", (W, H), 255)
+    md = ImageDraw.Draw(mask)
+    md.rectangle(inner, fill=0)
+    clear = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    im = Image.composite(im, clear, mask)
     return im
 
 
