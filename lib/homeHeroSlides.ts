@@ -1,9 +1,4 @@
-import {
-  getBlogPosts,
-  reportHeadlineRest,
-  reportKicker,
-  type BlogPost,
-} from "@/lib/content";
+import { getBlogPosts, reportHeadlineRest, type BlogPost } from "@/lib/content";
 import { articleHeroCarouselSrc } from "@/lib/heroCoverImage";
 import {
   homeGridCategoryColorForPost,
