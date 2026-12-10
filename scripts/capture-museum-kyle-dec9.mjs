@@ -82,7 +82,7 @@ for (const [width, height] of [
   await setScene(page, "custom");
   await waitHome(page);
   await openAppearance(page);
-  await page.locator('[data-museum-scene="custom"]').click();
+  await page.getByRole("radio", { name: "Custom color" }).click();
   await page.waitForSelector("#museum-custom-panel:not([hidden])", { timeout: 5000 });
   await page.screenshot({ path: `${out}/museum-${tag}-home-custom-wheel.png`, fullPage: false });
   await page.locator("#appearance-toggle").click();

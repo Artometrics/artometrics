@@ -70,7 +70,7 @@
   }
 
   function paintSceneButtons(scene) {
-    var buttons = document.querySelectorAll("[data-museum-scene]");
+    var buttons = document.querySelectorAll("button[data-museum-scene]");
     for (var i = 0; i < buttons.length; i++) {
       var on = buttons[i].getAttribute("data-museum-scene") === scene;
       buttons[i].setAttribute("aria-checked", on ? "true" : "false");
