@@ -604,6 +604,7 @@ assert(home.includes('footer="none"'), "the newspaper front page uses its own fo
 assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-foot"), "newspaper home has footer links");
 const homepageFeed = readFileSync(join(ROOT, "lib/homepageFeed.ts"), "utf8");
 assert(homepageFeed.includes("homeFeedTitle"), "newspaper home feed keeps full kickers in titles");
+assert(homepageFeed.includes("homeFeedTileCaption"), "mobile TV captions use headline-only under the chip");
 assert(homepageFeed.includes("reportKicker"), "home feed title helper uses reportKicker");
 assert(!homepageFeed.includes("replace(/^[^:]+"), "home feed does not strip slug prefix only");
 assert(homepageFeed.includes("capLockedGridCount"), "locked tile grid fills complete rows of four");

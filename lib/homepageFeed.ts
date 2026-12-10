@@ -25,6 +25,7 @@ export type HomeTile =
       kind: "locked";
       key: string;
       title: string;
+      caption: string;
       section: string;
       sectionChip: string;
       accent: string;
@@ -58,6 +59,13 @@ export function homeFeedTitle(post: BlogPost, maxLen = 72): string {
   if (!rest) return full.length > maxLen ? `${full.slice(0, maxLen - 1)}…` : full;
   const line = `${reportKicker(full, post.subject)}: ${rest}`;
   return line.length > maxLen ? `${line.slice(0, maxLen - 1)}…` : line;
+}
+
+/** Mobile caption under TV tiles: headline only (kicker is on the section chip). */
+export function homeFeedTileCaption(post: BlogPost, maxLen = 80): string {
+  const full = post.title.trim();
+  const rest = reportHeadlineRest(full).trim() || full;
+  return rest.length > maxLen ? `${rest.slice(0, maxLen - 1)}…` : rest;
 }
 
 export const HOME_GRID_COLS = 4;
@@ -111,6 +119,7 @@ export function getHomeTiles(now = new Date()): HomeTile[] {
       kind: "locked" as const,
       key: `locked-${post.slug}`,
       title: homeFeedTitle(post, 96),
+      caption: homeFeedTileCaption(post, 80),
       section: sectionOf(post),
       sectionChip: reportKicker(post.title, post.subject).toUpperCase(),
       accent: sectionAccent(post, index),
