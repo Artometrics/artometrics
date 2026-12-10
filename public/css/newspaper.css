@@ -820,6 +820,7 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   background: url("/svg/louis-xiv-hero-frame.svg") center / 100% 100% no-repeat;
   z-index: 3;
   opacity: 0.98;
+  clip-path: inset(2px 2px 2px 2px);
 }
 
 .ksm-nfp-hero-louis-overlay {

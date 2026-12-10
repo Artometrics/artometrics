@@ -96,14 +96,20 @@ for (const [width, height] of [
   await page.close();
 }
 
-const franchise = await browser.newPage({ viewport: { width: 390, height: 844 } });
-await franchise.goto(`${base}/franchise?v=${Date.now()}`, { waitUntil: "networkidle" });
-await franchise.evaluate(() => {
-  localStorage.setItem("artometrics-museum-scene", "flower");
-});
-await franchise.reload({ waitUntil: "networkidle" });
-await franchise.waitForTimeout(500);
-await franchise.screenshot({ path: `${out}/museum-w390-franchise-flower.png`, fullPage: false });
+for (const [width, height, tag] of [
+  [390, 844, "w390"],
+  [430, 932, "w430"],
+]) {
+  const franchise = await browser.newPage({ viewport: { width, height } });
+  await franchise.goto(`${base}/franchise?v=${Date.now()}`, { waitUntil: "networkidle" });
+  await franchise.evaluate(() => {
+    localStorage.setItem("artometrics-museum-scene", "flower");
+  });
+  await franchise.reload({ waitUntil: "networkidle" });
+  await franchise.waitForTimeout(500);
+  await franchise.screenshot({ path: `${out}/museum-${tag}-franchise-flower.png`, fullPage: false });
+  await franchise.close();
+}
 await browser.close();
 
 console.log("saved to", out);
