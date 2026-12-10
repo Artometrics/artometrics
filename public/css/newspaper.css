@@ -796,7 +796,10 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   border-style: solid;
   border-color: transparent;
   border-width: var(--hero-frame-pad);
-  border-image-source: url("/images/brand/louis-xiv-hero-frame.webp");
+  border-image-source: image-set(
+    url("/images/brand/louis-xiv-hero-frame.webp") type("image/webp"),
+    url("/images/brand/louis-xiv-hero-frame.png") type("image/png")
+  );
   border-image-slice: var(--hero-frame-slice) fill;
   border-image-width: var(--hero-frame-pad);
   border-image-repeat: stretch;
