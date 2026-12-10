@@ -395,6 +395,17 @@ body.museum-chrome .nav-overlay--museum .nav-catalogue:not(.nav-catalogue--museu
 
 body.museum-chrome.newspaper-home {
   --nfp-mast-height: 120px;
+  max-height: 100dvh;
+}
+
+@media (min-width: 720px) {
+  body.museum-chrome.newspaper-home .ksm-nfp--one-screen {
+    max-height: calc(100dvh - var(--nfp-mast-height, 120px));
+  }
+
+  body.museum-chrome.newspaper-home .ksm-nfp-os-hero {
+    min-height: min(48dvh, 500px);
+  }
 }
 
 body.museum-chrome.newspaper-home .skip {

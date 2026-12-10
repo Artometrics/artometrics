@@ -172,23 +172,9 @@ export function homeGridCategoryColorForPost(post: BlogPost): string {
   return homeGridCategoryColorForKey(homeGridCategoryKeyForPost(post));
 }
 
-function tileFromPost(post: BlogPost, pageKey: HomeGridPageKey, now: Date): HomeTile {
+function tileFromPost(post: BlogPost, pageKey: HomeGridPageKey): HomeTile {
   const chip = homeGridCategoryLabelForKey(pageKey);
   const accent = homeGridCategoryColorForKey(pageKey);
-  if (isPostComingSoon(post, now)) {
-    return {
-      kind: "locked",
-      key: `locked-${post.slug}`,
-      title: homeFeedTitle(post, 96),
-      caption: homeFeedTileCaption(post, 80),
-      section: sectionOf(post),
-      sectionChip: chip,
-      accent,
-      image: tileImage(post),
-      comingLabel: formatComingLabel(post.releaseDate ?? null),
-      frameCategory: pageKey,
-    };
-  }
   return {
     kind: "open",
     key: `open-${post.slug}`,
@@ -210,14 +196,11 @@ export function getHomeGridPages(now = new Date()): HomeGridPage[] {
   return HOME_GRID_PAGE_ORDER.map((key, pageIndex) => {
     const meta = homeGridPageMeta(key);
     const forPage = all.filter((p) => postBelongsToHomeGridPage(p, key));
-    const locked = forPage
-      .filter((p) => isPostComingSoon(p, now))
-      .sort((a, b) => a.title.localeCompare(b.title));
     const open = forPage
       .filter((p) => isPostPublishedOpen(p, now))
       .sort((a, b) => new Date(b.pubDate || 0).getTime() - new Date(a.pubDate || 0).getTime());
-    const picked = [...locked, ...open].slice(0, HOME_GRID_PAGE_SIZE);
-    const tiles = picked.map((post) => tileFromPost(post, key, now));
+    const picked = open.slice(0, HOME_GRID_PAGE_SIZE);
+    const tiles = picked.map((post) => tileFromPost(post, key));
     return { key, title: meta.title, href: meta.href, tiles };
   });
 }
