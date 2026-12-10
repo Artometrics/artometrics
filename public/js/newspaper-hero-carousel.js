@@ -170,11 +170,11 @@
 
       var front = document.createElement("div");
       front.className = "ksm-nfp-hero-slat__face ksm-nfp-hero-slat__face--front";
-      faceBackground(front, fromSrc, i, n, horizontal);
+      faceImage(front, fromSrc);
 
       var back = document.createElement("div");
       back.className = "ksm-nfp-hero-slat__face ksm-nfp-hero-slat__face--back";
-      faceBackground(back, toSrc, i, n, horizontal);
+      faceImage(back, toSrc);
 
       var edgeL = document.createElement("div");
       edgeL.className = "ksm-nfp-hero-slat__edge ksm-nfp-hero-slat__edge--left";
