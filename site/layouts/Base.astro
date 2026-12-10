@@ -24,6 +24,10 @@ interface Props {
   bodyClass?: string;
   /** Review routes only. Live pages leave this unset and keep the white default. */
   logoReview?: LogoReviewMark;
+  /** Museum home / franchise chrome (header, nav, appearance). */
+  museumChrome?: boolean;
+  /** Enable flower/flame/star/custom scene backgrounds. */
+  museumScenes?: boolean;
 }
 
 const {
@@ -39,6 +43,8 @@ const {
   showSocial = false,
   bodyClass = "",
   logoReview,
+  museumChrome = false,
+  museumScenes = false,
 } = Astro.props;
 
 const isNewspaperSite = bodyClass.includes("newspaper-site");
@@ -168,12 +174,21 @@ const navIndex = [
     <link rel="alternate" type="application/rss+xml" title="Artometrics podcast" href="/podcast.xml" />
     <link rel="stylesheet" href="/css/house-style.css" />
     <link rel="stylesheet" href="/css/system.css" />
+    {museumChrome ? <link rel="stylesheet" href="/css/museum-chrome.css" /> : null}
+    {museumScenes ? <link rel="stylesheet" href="/css/home-scenes.css" /> : null}
+    {museumScenes ? <script src="/js/museum-scenes.js" defer></script> : null}
+    {museumChrome ? <script src="/js/museum-appearance.js" defer></script> : null}
     <slot name="head" />
     {jsonLd ? <script type="application/ld+json" set:html={jsonForScript(jsonLd)} /> : null}
   </head>
-  <body class={bodyClass}>
+  <body
+    class:list={[bodyClass, museumChrome && "museum-chrome"]}
+    data-museum-scenes={museumScenes ? "1" : undefined}
+  >
     <a class="skip" href="#main">Skip to content</a>
-    {showSiteHeader ? <Header variant={headerVariant} logoReview={logoReview} /> : null}
+    {showSiteHeader ? (
+      <Header variant={headerVariant} logoReview={logoReview} chrome={museumChrome ? "museum" : "default"} />
+    ) : null}
     <main id="main">
       <slot />
     </main>
@@ -220,8 +235,13 @@ const navIndex = [
         if (!overlay) return;
         overlay.hidden = false;
         document.body.style.overflow = "hidden";
-        showFact();
-        placeOverlay();
+        if (!document.body.classList.contains("museum-chrome")) {
+          showFact();
+          placeOverlay();
+        } else {
+          overlay.style.top = "0";
+          overlay.style.height = "100dvh";
+        }
         search?.focus();
       }
       function closeMenu() {

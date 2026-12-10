@@ -487,6 +487,18 @@ body.newspaper-home .ksm-nfp.ksm-nfp--one-screen {
   min-height: 0;
 }
 
+body.newspaper-home .ksm-nfp--one-screen {
+  gap: 0;
+}
+
+body.newspaper-home .ksm-nfp-os-hero + .ksm-nfp-os-tiles {
+  margin-top: 0;
+}
+
+body.newspaper-home .ksm-nfp-os-story {
+  margin-top: clamp(4px, 1dvh, 8px);
+}
+
 .ksm-nfp--one-screen.ksm-nfp--weekly {
   --hero-copy-block: 7.85rem;
 }
@@ -763,8 +775,8 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
 .ksm-nfp-hero-gilded-frame {
   position: relative;
   /* ~8–10% of 390px width ≈ 24–30px molding band */
-  --hero-frame-pad: clamp(24px, 7.2vw, 30px);
-  --hero-frame-corner: clamp(36px, 10.5vw, 52px);
+  --hero-frame-pad: clamp(26px, 7.8vw, 34px);
+  --hero-frame-corner: clamp(34px, 9.5vw, 48px);
   --hero-mat-gap: clamp(4px, 1.2vw, 7px);
   padding: var(--hero-frame-pad);
   height: calc(2 * var(--hero-frame-pad) + var(--hero-mat-gap) * 2 + var(--hero-sight-height));
@@ -774,16 +786,25 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
   border: none;
   border-radius: 0;
   background:
-    linear-gradient(145deg, #4a3914 0%, #2a2008 38%, #1a1406 62%, #3d3010 100%);
+    repeating-linear-gradient(
+      92deg,
+      rgba(90, 68, 22, 0.35) 0 3px,
+      rgba(42, 32, 10, 0.2) 3px 7px,
+      rgba(120, 92, 30, 0.4) 7px 11px
+    ),
+    linear-gradient(148deg, #5a4718 0%, #2a2008 30%, #1a1406 55%, #3f3210 78%, #6b5312 100%);
   box-shadow:
     0 0 0 1px #0a0804,
-    0 0 0 3px #6b5312,
-    0 0 0 5px #c9a227,
-    0 0 0 7px #2a2008,
-    0 3px 0 rgba(255, 236, 180, 0.2),
-    0 14px 32px rgba(0, 0, 0, 0.38),
-    inset 0 2px 0 rgba(255, 244, 210, 0.35),
-    inset 0 -4px 8px rgba(0, 0, 0, 0.5);
+    0 0 0 3px #4a3912,
+    0 0 0 6px #c9a227,
+    0 0 0 9px #2a1808,
+    0 0 0 11px #8b6914,
+    0 4px 0 rgba(255, 236, 180, 0.22),
+    0 16px 36px rgba(0, 0, 0, 0.42),
+    inset 0 3px 0 rgba(255, 244, 210, 0.4),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.55),
+    inset 8px 0 12px rgba(0, 0, 0, 0.25),
+    inset -8px 0 12px rgba(0, 0, 0, 0.25);
 }
 
 .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame.ksm-nfp-hero-carousel {

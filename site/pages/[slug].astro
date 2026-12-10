@@ -206,6 +206,8 @@ const jsonLd = [
   jsonLd={jsonLd}
   footer={useNewspaperArticle ? "none" : "site"}
   bodyClass={useNewspaperArticle ? "newspaper-site newspaper-article newspaper-report" : "dash"}
+  museumChrome={useNewspaperArticle && isFranchiseEg}
+  museumScenes={useNewspaperArticle && isFranchiseEg}
   robots={(bakedBanner || isFranchiseEg) ? "noindex, nofollow" : "index, follow"}
 >
   {useNewspaperArticle ? <link slot="head" rel="stylesheet" href="/css/newspaper.css" /> : null}
