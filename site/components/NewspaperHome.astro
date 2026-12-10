@@ -1,154 +1,89 @@
 ---
-import NewspaperTop from "./NewspaperTop.astro";
 import NewspaperHeroCarousel from "./NewspaperHeroCarousel.astro";
 import NewspaperGridTile from "./NewspaperGridTile.astro";
 import NewspaperHomeRow from "./NewspaperHomeRow.astro";
 import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
-import {
-  chunkForPages,
-  getHomeGridPages,
-  HOME_GRID_PAGE_COUNT,
-  HOME_LIST_PAGE_SIZE,
-  type HomeGridPage,
-} from "@/lib/homepageFeed";
-import { getHomeStoryRows } from "@/lib/homepageFeed";
+import { getHomeGridPages, getHomePublishedStoryRows } from "@/lib/homepageFeed";
 
 const heroSlides = getHomeHeroSlides();
 const gridPages = getHomeGridPages();
-const firstGrid = gridPages[0] as HomeGridPage | undefined;
-const stories = getHomeStoryRows();
-const listPages = chunkForPages(stories, HOME_LIST_PAGE_SIZE);
+const storyRows = getHomePublishedStoryRows();
 const gridHasTiles = gridPages.some((p) => p.tiles.length > 0);
-const gridPageMeta = gridPages.map((p) => ({ title: p.title, href: p.href }));
 ---
 
 <div class="ksm-page ksm-page--newspaper">
-  <div class="ksm-nfp ksm-nfp--weekly" data-nfp-home-sync>
-    <NewspaperTop />
-
-    <NewspaperHeroCarousel slides={heroSlides} />
+  <div class="ksm-nfp ksm-nfp--weekly ksm-nfp--one-screen" data-nfp-one-screen>
+    <section class="ksm-nfp-os-hero" data-nfp-carousel="hero" aria-label="Featured report">
+      <NewspaperHeroCarousel slides={heroSlides} />
+    </section>
 
     {gridHasTiles ? (
-      <section class="ksm-nfp-grid-section" aria-labelledby="nfp-grid-heading">
-        <h2 id="nfp-grid-heading" class="ksm-nfp-grid-kicker ksm-nfp-grid-kicker--center">
-          <a
-            class="ksm-nfp-grid-kicker__link"
-            data-nfp-grid-heading
-            href={firstGrid?.href ?? "/topics/arts"}
-          >
-            {(firstGrid?.title ?? "Arts").toUpperCase()} →
-          </a>
-        </h2>
-        <div
-          class="ksm-nfp-page-carousel ksm-nfp-grid-carousel"
-          data-nfp-grid-carousel
-          data-nfp-page-count={HOME_GRID_PAGE_COUNT}
-          data-nfp-grid-pages={JSON.stringify(gridPageMeta)}
-        >
-          <div class="ksm-nfp-page-track" data-nfp-page-track>
+      <section class="ksm-nfp-os-tiles" data-nfp-carousel="tiles" aria-label="Category tiles">
+        <div class="ksm-nfp-os-viewport">
+          <div class="ksm-nfp-os-track" data-nfp-os-track>
             {gridPages.map((page, pageIndex) => (
-              <div
-                class="ksm-nfp-page-panel"
-                data-nfp-grid-page
-                data-page-index={pageIndex}
-                hidden={pageIndex !== 0}
-              >
-                {page.tiles.length ? (
-                  <div class="ksm-nfp-tile-grid ksm-nfp-tile-grid--gallery">
-                    {page.tiles.map((tile) => (
-                      <NewspaperGridTile tile={tile} />
-                    ))}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-          <div class="ksm-nfp-page-dots" role="tablist" aria-label="Report grid sections">
-            {gridPages.map((page, i) => (
-              <button
-                type="button"
-                role="tab"
-                class:list={["ksm-nfp-page-dot", i === 0 && "ksm-nfp-page-dot--active"]}
-                data-nfp-grid-dot
-                data-page-index={i}
-                aria-selected={i === 0 ? "true" : "false"}
-                aria-label={page.title}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-    ) : null}
-
-    {stories.length ? (
-      <section class="ksm-nfp-rows" aria-labelledby="nfp-rows-heading">
-        <h2 id="nfp-rows-heading" class="visually-hidden">Story list</h2>
-        <div
-          class="ksm-nfp-page-carousel ksm-nfp-list-carousel"
-          data-nfp-list-carousel
-          data-nfp-page-count={listPages.length}
-        >
-          <div class="ksm-nfp-page-track ksm-nfp-list-track" data-nfp-list-track>
-            {listPages.map((pageRows, pageIndex) => (
-              <div
-                class="ksm-nfp-page-panel ksm-nfp-list-panel"
-                data-nfp-list-page
-                data-page-index={pageIndex}
-                hidden={pageIndex !== 0}
-              >
-                <ul class="ksm-nfp-row-list">
-                  {pageRows.map((row) => (
-                    <li>
-                      <NewspaperHomeRow
-                        section={row.section}
-                        dateLabel={row.dateLabel}
-                        title={row.title}
-                        author={row.author}
-                        href={row.href}
-                        image={row.image}
-                        locked={row.locked}
-                      />
-                    </li>
+              <div class="ksm-nfp-os-panel" data-nfp-os-panel data-page-index={pageIndex}>
+                <div class="ksm-nfp-tile-grid ksm-nfp-tile-grid--strip">
+                  {page.tiles.map((tile) => (
+                    <NewspaperGridTile tile={tile} />
                   ))}
-                </ul>
+                </div>
               </div>
             ))}
           </div>
-          {listPages.length > 1 ? (
-            <div class="ksm-nfp-page-dots" role="tablist" aria-label="Story list pages">
-              {listPages.map((_page, i) => (
-                <button
-                  type="button"
-                  role="tab"
-                  class:list={["ksm-nfp-page-dot", i === 0 && "ksm-nfp-page-dot--active"]}
-                  data-nfp-list-dot
-                  data-page-index={i}
-                  aria-selected={i === 0 ? "true" : "false"}
-                  aria-label={`Page ${i + 1}`}
-                />
-              ))}
-            </div>
-          ) : null}
+        </div>
+        <div class="ksm-nfp-os-dots" role="tablist" aria-label="Categories" hidden={gridPages.length < 2}>
+          {gridPages.map((_page, i) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={["ksm-nfp-os-dot", i === 0 && "ksm-nfp-os-dot--active"]}
+              data-nfp-os-dot
+              data-carousel="tiles"
+              data-page-index={i}
+              aria-selected={i === 0 ? "true" : "false"}
+            />
+          ))}
         </div>
       </section>
     ) : null}
 
-    <footer class="ksm-nfp-foot" aria-label="Site">
-      <a href="/blog">Reports</a>
-      <a href="/about">About</a>
-      <a href="/contact">Contact</a>
-      <a href="/home-archive">Classic home</a>
-    </footer>
+  {storyRows.length ? (
+      <section class="ksm-nfp-os-story" data-nfp-carousel="story" aria-label="Published reports">
+        <div class="ksm-nfp-os-viewport">
+          <div class="ksm-nfp-os-track" data-nfp-os-track>
+            {storyRows.map((row, i) => (
+              <div class="ksm-nfp-os-panel" data-nfp-os-panel data-page-index={i}>
+                <NewspaperHomeRow
+                  section={row.section}
+                  dateLabel={row.dateLabel}
+                  title={row.title}
+                  author={row.author}
+                  href={row.href}
+                  image={row.image}
+                  locked={false}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="ksm-nfp-os-dots" role="tablist" aria-label="Stories" hidden={storyRows.length < 2}>
+          {storyRows.map((_row, i) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={["ksm-nfp-os-dot", i === 0 && "ksm-nfp-os-dot--active"]}
+              data-nfp-os-dot
+              data-carousel="story"
+              data-page-index={i}
+              aria-selected={i === 0 ? "true" : "false"}
+            />
+          ))}
+        </div>
+      </section>
+    ) : null}
   </div>
 </div>
 
 <script src="/js/newspaper-slat.js" defer></script>
-<script src="/js/newspaper-home-sync.js" defer></script>
-<script src="/js/newspaper-list-carousel.js" defer></script>
-
-<style>
-  .ksm-nfp-row--locked {
-    cursor: default;
-    opacity: 0.92;
-  }
-</style>
+<script src="/js/newspaper-home-one-screen.js" defer></script>

@@ -42,6 +42,9 @@ const {
 } = Astro.props;
 
 const isNewspaperSite = bodyClass.includes("newspaper-site");
+const isNewspaperHome = bodyClass.includes("newspaper-home");
+const isNewspaperReport = bodyClass.includes("newspaper-report");
+const showSiteHeader = !isNewspaperSite || isNewspaperHome || isNewspaperReport;
 
 const review = logoReview ? LOGO_REVIEW[logoReview] : null;
 const monograms = Object.fromEntries(
@@ -170,7 +173,7 @@ const navIndex = [
   </head>
   <body class={bodyClass}>
     <a class="skip" href="#main">Skip to content</a>
-    {isNewspaperSite ? null : <Header variant={headerVariant} logoReview={logoReview} />}
+    {showSiteHeader ? <Header variant={headerVariant} logoReview={logoReview} /> : null}
     <main id="main">
       <slot />
     </main>

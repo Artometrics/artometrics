@@ -51,9 +51,12 @@
       if (dek) {
         if (slide.description) {
           dek.textContent = slide.description;
-          dek.hidden = false;
+          dek.classList.remove("ksm-nfp-hero-dek--empty");
+          dek.removeAttribute("aria-hidden");
         } else {
-          dek.hidden = true;
+          dek.textContent = "\u00a0";
+          dek.classList.add("ksm-nfp-hero-dek--empty");
+          dek.setAttribute("aria-hidden", "true");
         }
       }
     }
@@ -178,7 +181,8 @@
     setDots();
 
     var syncRoot = root.closest("[data-nfp-home-sync]");
-    if (!syncRoot) {
+    var oneScreen = root.closest("[data-nfp-one-screen]");
+    if (!syncRoot && !oneScreen) {
       resetTimer();
     }
 

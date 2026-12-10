@@ -68,7 +68,13 @@ const slidePayload = slides.map((slide) => ({
               {first.category}
             </span>
             <h2 class="ksm-nfp-hero-title" data-nfp-hero-title>{first.title}</h2>
-            {first.description ? <p class="ksm-nfp-hero-dek" data-nfp-hero-dek>{first.description}</p> : null}
+            <p
+              class:list={["ksm-nfp-hero-dek", !first.description && "ksm-nfp-hero-dek--empty"]}
+              data-nfp-hero-dek
+              aria-hidden={!first.description ? "true" : undefined}
+            >
+              {first.description || "\u00a0"}
+            </p>
           </div>
         </a>
         {count > 1 ? (

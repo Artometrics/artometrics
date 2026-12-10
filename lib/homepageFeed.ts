@@ -75,7 +75,7 @@ export function homeFeedTileCaption(post: BlogPost, maxLen = 80): string {
 }
 
 export const HOME_GRID_COLS = 4;
-export const HOME_GRID_MAX_ROWS = 2;
+export const HOME_GRID_MAX_ROWS = 1;
 export const HOME_GRID_PAGE_SIZE = HOME_GRID_COLS * HOME_GRID_MAX_ROWS;
 export const HOME_LIST_PAGE_SIZE = 5;
 
@@ -215,7 +215,7 @@ export function getHomeGridPages(now = new Date()): HomeGridPage[] {
       .sort((a, b) => a.title.localeCompare(b.title));
     const open = forPage
       .filter((p) => isPostPublishedOpen(p, now))
-      .sort((a, b) => new Date(b.pubDate!).getTime() - new Date(a.pubDate!).getTime());
+      .sort((a, b) => new Date(b.pubDate || 0).getTime() - new Date(a.pubDate || 0).getTime());
     const picked = [...locked, ...open].slice(0, HOME_GRID_PAGE_SIZE);
     const tiles = picked.map((post) => tileFromPost(post, key, now));
     return { key, title: meta.title, href: meta.href, tiles };
@@ -310,6 +310,15 @@ export function getHomeStoryRows(now = new Date()): HomeStoryRow[] {
   }
 
   return rows;
+}
+
+/** One-screen home story strip: published articles only (one row per slide). */
+export function getHomePublishedStoryRows(now = new Date()): HomeStoryRow[] {
+  const featured = siteFlags.featuredPost;
+  return getBlogPosts()
+    .filter((p) => p.slug !== featured && isPostPublishedOpen(p, now))
+    .sort((a, b) => new Date(b.pubDate || 0).getTime() - new Date(a.pubDate || 0).getTime())
+    .map((post) => rowFromPost(post, false));
 }
 
 function rowFromPost(post: BlogPost, locked: boolean): HomeStoryRow {

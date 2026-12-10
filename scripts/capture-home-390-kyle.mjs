@@ -17,6 +17,7 @@ async function setTheme(page, theme) {
 async function waitHome(page) {
   await page.waitForSelector("[data-nfp-hero-carousel]", { timeout: 45000 });
   await page.waitForSelector("[data-nfp-grid-carousel]", { timeout: 45000 });
+  await page.waitForSelector("[data-nfp-grid-dot]", { timeout: 45000 });
 }
 
 async function showGridPage(page, index) {

@@ -600,8 +600,7 @@ assert(!deskHome.includes("Trending"), "Trending is not a homepage control");
 assert(header.includes('id="close-menu"'), "Close is in the menu");
 assert(header.indexOf('id="close-menu"') < header.indexOf('id="nav-search"'), "Close comes before the search field");
 assert(header.indexOf('id="nav-search"') < header.indexOf('id="nav-clear"'), "Clear comes after the search field");
-assert(home.includes('footer="none"'), "the newspaper front page uses its own footer chrome");
-assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-foot"), "newspaper home has footer links");
+assert(home.includes('footer="none"'), "the newspaper front page omits the site footer");
 const homepageFeed = readFileSync(join(ROOT, "lib/homepageFeed.ts"), "utf8");
 assert(homepageFeed.includes("homeFeedTitle"), "newspaper home feed keeps full kickers in titles");
 assert(homepageFeed.includes("homeFeedTileCaption"), "mobile TV captions use headline-only under the chip");
@@ -610,7 +609,8 @@ assert(!homepageFeed.includes("replace(/^[^:]+"), "home feed does not strip slug
 assert(homepageFeed.includes("HOME_GRID_PAGE_ORDER"), "home grid uses seven category pages");
 assert(homepageFeed.includes("homeGridCategoryLabelForPost"), "hero and tiles use desk category labels");
 assert(homepageFeed.includes("HOME_GRID_COLS = 4"), "home grid uses four columns on mobile");
-assert(homepageFeed.includes("HOME_GRID_MAX_ROWS = 2"), "home grid shows two rows of four per page");
+assert(homepageFeed.includes("HOME_GRID_MAX_ROWS = 1"), "home grid shows one row of four per category page");
+assert(homepageFeed.includes("getHomePublishedStoryRows"), "one-screen story strip uses published articles");
 assert(existsSync(join(ROOT, "lib/heroCoverImage.ts")), "hero cover prefers photographic art");
 const newspaperCss = readFileSync(join(ROOT, "public/css/newspaper.css"), "utf8");
 assert(newspaperCss.includes("ksm-nfp-tile-lock-icon"), "locked tiles use a centered lock icon");
@@ -634,7 +634,19 @@ assert(
   "hero pill shows desk category not topic kicker",
 );
 assert(!readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-featured-strip"), "featured strip removed from home");
-assert(existsSync(join(ROOT, "public/js/newspaper-home-sync.js")), "home hero/grid sync script is shipped");
+assert(
+  readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("data-nfp-one-screen"),
+  "home uses one-screen museum shell",
+);
+assert(
+  readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes('data-nfp-carousel="story"'),
+  "home cycles one classic list row at a time",
+);
+assert(!readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("NewspaperTop"), "home uses shared site mast not NewspaperTop");
+assert(readFileSync(join(ROOT, "site/components/NewspaperGridTile.astro"), "utf8").includes("ksm-nfp-placard__title"), "grid placard shows title only");
+assert(!readFileSync(join(ROOT, "site/components/NewspaperGridTile.astro"), "utf8").includes("placard__section"), "grid placard drops category chip");
+assert(existsSync(join(ROOT, "public/js/newspaper-home-one-screen.js")), "one-screen home carousel script is shipped");
+assert(newspaperCss.includes("body.newspaper-home") && newspaperCss.includes("100dvh"), "home locks to one viewport height");
 assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("NewspaperHeroCarousel"), "newspaper home uses hero carousel");
 assert(
   readFileSync(join(ROOT, "site/components/NewspaperHeroCarousel.astro"), "utf8").includes("ksm-nfp-hero-gilded-frame"),

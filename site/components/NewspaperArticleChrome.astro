@@ -1,6 +1,5 @@
 ---
 import { formatDate, formatAuthorName, reportHeadlineRest, reportKicker } from "@/lib/content";
-import NewspaperTop from "./NewspaperTop.astro";
 
 interface Props {
   title: string;
@@ -24,8 +23,6 @@ const section = sectionLabel || subject || "Report";
 
 <div class="ksm-page ksm-page--newspaper">
   <div class="ksm-nfp ksm-nfp--post">
-    <NewspaperTop menuId="nfp-menu-post" menuBtnId="nfp-menu-btn-post" themeBtnId="nfp-theme-btn-post" />
-
     <p class="ksm-nfp-section-kicker">{section}</p>
     <h1 class="ksm-nfp-headline">
       {kicker}{headline ? `: ${headline}` : ""}

@@ -361,6 +361,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://artometrics.com/gta-6-leak</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://artometrics.com/gutenberg</loc>
     <lastmod>2026-07-01</lastmod>
     <priority>0.8</priority>
@@ -897,6 +902,11 @@
   </url>
   <url>
     <loc>https://artometrics.com/sources/patriots</loc>
+    
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://artometrics.com/sources/gta-6-leak</loc>
     
     <priority>0.5</priority>
   </url>
