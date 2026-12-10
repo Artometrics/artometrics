@@ -4,6 +4,7 @@ import NewspaperHeroCarousel from "./NewspaperHeroCarousel.astro";
 import { getHomeHeroSlides } from "@/lib/homeHeroSlides";
 import {
   countLockedPosts,
+  countLockedTilesShown,
   countOpenListed,
   getHomeSectionLabel,
   getHomeStoryRows,
@@ -12,6 +13,7 @@ import {
 
 const heroSlides = getHomeHeroSlides();
 const tiles = getHomeTiles();
+const lockedTilesShown = countLockedTilesShown();
 const sectionLabel = getHomeSectionLabel(tiles);
 const stories = getHomeStoryRows();
 const openCount = countOpenListed();
@@ -30,29 +32,43 @@ const lockedCount = countLockedPosts();
         <div class="ksm-nfp-tile-grid">
           {tiles.map((tile) =>
             tile.kind === "locked" ? (
-              <div class="ksm-nfp-tile ksm-nfp-tile--locked" aria-disabled="true">
-                <img class="ksm-nfp-tile-img" src={tile.image} alt="" loading="lazy" />
-                <span class="ksm-nfp-tile-scrim" />
-                <span class="ksm-nfp-tile-lock" aria-hidden="true">
-                  <svg class="ksm-nfp-tile-lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"
-                    ><rect x="5" y="11" width="14" height="10" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
-                  >
-                </span>
-                <div class="ksm-nfp-tile-bottom">
+              <div
+                class="ksm-nfp-tile ksm-nfp-tile--locked ksm-nfp-tile--flatscreen"
+                style={`--tile-accent: ${tile.accent}`}
+                aria-disabled="true"
+              >
+                <div class="ksm-nfp-flat">
+                  <div class="ksm-nfp-flat__screen">
+                    <img class="ksm-nfp-tile-img" src={tile.image} alt="" loading="lazy" />
+                    <span class="ksm-nfp-tile-scrim" />
+                    <span class="ksm-nfp-flat__glass" aria-hidden="true" />
+                    <span class="ksm-nfp-tile-lock" aria-hidden="true">
+                      <span class="ksm-nfp-tile-lock-halo" />
+                      <svg class="ksm-nfp-tile-lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+                        ><rect x="5" y="11" width="14" height="10" rx="1.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg
+                      >
+                    </span>
+                    <div class="ksm-nfp-chyron" aria-hidden="true">
+                      <span class="ksm-nfp-chyron__desk">{tile.sectionChip}</span>
+                      <span class="ksm-nfp-chyron__title">{tile.title}</span>
+                      <span class="ksm-nfp-chyron__ticker">{tile.comingLabel.toUpperCase()}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ksm-nfp-flat__caption">
+                  <span class="ksm-nfp-flat__caption-desk" style={`background: ${tile.accent}`}>{tile.sectionChip}</span>
                   <span class="ksm-nfp-tile-title">{tile.title}</span>
                   <span class="ksm-nfp-tile-soon">{tile.comingLabel}</span>
                 </div>
               </div>
-            ) : (
-              <a class="ksm-nfp-tile" href={tile.href}>
-                <img class="ksm-nfp-tile-img" src={tile.image} alt="" loading="lazy" />
-                <span class="ksm-nfp-tile-scrim" />
-                <span class="ksm-nfp-tile-title">{tile.title}</span>
-              </a>
-            ),
+            ) : null,
           )}
         </div>
-        {lockedCount > 16 ? <p class="ksm-nfp-grid-note">{lockedCount} reports in progress; grid shows 16 locked tiles.</p> : null}
+        {lockedCount > lockedTilesShown ? (
+          <p class="ksm-nfp-grid-note">
+            {lockedCount} reports in progress; grid shows {lockedTilesShown} locked tiles.
+          </p>
+        ) : null}
       </section>
     ) : null}
 

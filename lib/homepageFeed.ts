@@ -2,6 +2,7 @@ import {
   formatAuthorName,
   getBlogPosts,
   getListedBlogPosts,
+  primarySection,
   primarySubdomain,
   reportHeadlineRest,
   reportKicker,
@@ -25,6 +26,8 @@ export type HomeTile =
       key: string;
       title: string;
       section: string;
+      sectionChip: string;
+      accent: string;
       image: string;
       comingLabel: string;
     };
@@ -57,7 +60,31 @@ export function homeFeedTitle(post: BlogPost, maxLen = 72): string {
   return line.length > maxLen ? `${line.slice(0, maxLen - 1)}…` : line;
 }
 
-const HOME_TILE_MAX = 16;
+export const HOME_GRID_COLS = 4;
+export const HOME_GRID_MAX_ROWS = 4;
+
+const SECTION_ACCENT: Record<string, string> = {
+  arts: "#ff3d8a",
+  sports: "#0047ff",
+  science: "#1fbf8f",
+  humanities: "#7b4dff",
+  civics: "#d4a017",
+  culture: "#21e4ff",
+};
+
+const ACCENT_CYCLE = ["#ff3d8a", "#7b4dff", "#0047ff", "#d4a017", "#1fbf8f"];
+
+function sectionAccent(post: BlogPost, index: number): string {
+  const desk = primarySection(post.tags);
+  if (desk && SECTION_ACCENT[desk]) return SECTION_ACCENT[desk]!;
+  return ACCENT_CYCLE[index % ACCENT_CYCLE.length]!;
+}
+
+export function capLockedGridCount(totalLocked: number): number {
+  const max = HOME_GRID_COLS * HOME_GRID_MAX_ROWS;
+  const capped = Math.min(totalLocked, max);
+  return Math.floor(capped / HOME_GRID_COLS) * HOME_GRID_COLS;
+}
 
 export function getHomeSectionLabel(tiles: HomeTile[]): string {
   const sections = tiles.map((t) => t.section).filter(Boolean);
@@ -80,28 +107,23 @@ export function getHomeTiles(now = new Date()): HomeTile[] {
   const locked = getBlogPosts()
     .filter((p) => p.slug !== featured && isPostComingSoon(p, now))
     .sort((a, b) => a.title.localeCompare(b.title))
-    .map((post) => ({
+    .map((post, index) => ({
       kind: "locked" as const,
       key: `locked-${post.slug}`,
       title: homeFeedTitle(post, 96),
       section: sectionOf(post),
+      sectionChip: reportKicker(post.title, post.subject).toUpperCase(),
+      accent: sectionAccent(post, index),
       image: tileImage(post),
       comingLabel: formatComingLabel(post.releaseDate ?? null),
     }));
 
-  const openPosts = getListedBlogPosts()
-    .filter((p) => p.slug !== featured)
-    .slice(0, 4)
-    .map((post) => ({
-      kind: "open" as const,
-      key: `open-${post.slug}`,
-      title: homeFeedTitle(post, 96),
-      section: sectionOf(post),
-      href: `/${post.slug}`,
-      image: tileImage(post),
-    }));
+  const showN = capLockedGridCount(locked.length);
+  return locked.slice(0, showN);
+}
 
-  return [...locked.slice(0, HOME_TILE_MAX), ...openPosts];
+export function countLockedTilesShown(now = new Date()): number {
+  return getHomeTiles(now).filter((t) => t.kind === "locked").length;
 }
 
 export function getHomeStoryRows(now = new Date()): HomeStoryRow[] {

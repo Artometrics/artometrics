@@ -5,6 +5,7 @@ import {
   reportKicker,
   type BlogPost,
 } from "@/lib/content";
+import { articleHeroCoverSrc } from "@/lib/heroCoverImage";
 import { isPostPublishedOpen } from "@/lib/postGate";
 
 export type HomeHeroSlide = {
@@ -61,7 +62,7 @@ export function getHomeHeroSlides(now = new Date()): HomeHeroSlide[] {
         categoryColor: color,
         title: slideTitle(post),
         description: slideDek(post),
-        image: post.heroImage || "/images/brand/og-default.png",
+        image: articleHeroCoverSrc(post.slug, post.heroImage),
       };
     });
 }

@@ -1,7 +1,6 @@
 ---
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import type { HomeHeroSlide } from "@/lib/homeHeroSlides";
+import { articleHeroCoverSrc } from "@/lib/heroCoverImage";
 
 interface Props {
   slides: HomeHeroSlide[];
@@ -11,9 +10,7 @@ const { slides } = Astro.props;
 const count = slides.length;
 
 function bannerSrc(slide: HomeHeroSlide) {
-  const file = join(process.cwd(), "public/images/content/articles", slide.slug, "banner-art.webp");
-  if (existsSync(file)) return `/images/content/articles/${slide.slug}/banner-art.webp`;
-  return slide.image;
+  return articleHeroCoverSrc(slide.slug, slide.image);
 }
 ---
 
