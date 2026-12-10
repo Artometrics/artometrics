@@ -842,7 +842,7 @@ html[data-theme="light"] .ksm-nfp-hero-carousel-wrap {
 /* Louis XIV photographic frame (9-slice on ::before — reliable on desktop flex layouts). */
 .ksm-nfp-hero-gilded-frame {
   position: relative;
-  --louis-edge-ratio: 12%;
+  --louis-edge-ratio: 9%;
   --hero-louis-inset: clamp(28px, 7.8vw, 40px);
   --hero-frame-pad: var(--hero-louis-inset);
   --hero-frame-slice: 140;
@@ -1478,8 +1478,9 @@ html[data-theme="dark"] .ksm-nfp-hero-scrim--banner {
 
 body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-hero-title {
   font-size: clamp(0.68rem, 2.65vw, 1.05rem) !important;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  width: min(100%, 36ch);
+  max-width: min(100%, 36ch);
+  margin-inline: auto;
 }
 
 @media (min-width: 720px) {
@@ -1487,7 +1488,8 @@ body.newspaper-home .ksm-nfp--one-screen .ksm-nfp-hero-gilded-frame .ksm-nfp-her
     font-size: clamp(0.62rem, 0.92vw, 0.84rem) !important;
     line-height: 1.12 !important;
     letter-spacing: 0.024em !important;
-    max-width: 94%;
+    width: min(100%, 42ch);
+    max-width: min(100%, 42ch);
     margin-inline: auto;
     max-height: calc(3 * 1.12em) !important;
   }

@@ -501,7 +501,7 @@ body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame::before {
 }
 
 body.newspaper-home .ksm-nfp-tile--framed .ksm-nfp-art-frame {
-  --tile-louis-edge: 12%;
+  --tile-louis-edge: 9%;
   --tile-inner-mat: clamp(2px, 1.2%, 5px);
 }
 
