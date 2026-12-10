@@ -608,10 +608,12 @@ assert(homepageFeed.includes("reportKicker"), "home feed title helper uses repor
 assert(!homepageFeed.includes("replace(/^[^:]+"), "home feed does not strip slug prefix only");
 assert(homepageFeed.includes("capLockedGridCount"), "locked tile grid fills complete rows of four");
 assert(homepageFeed.includes("HOME_GRID_COLS = 4"), "home grid uses four columns on mobile");
+assert(homepageFeed.includes("HOME_GRID_MAX_ROWS = 2"), "home locked grid shows two rows of four");
 assert(existsSync(join(ROOT, "lib/heroCoverImage.ts")), "hero cover prefers photographic art");
 const newspaperCss = readFileSync(join(ROOT, "public/css/newspaper.css"), "utf8");
 assert(newspaperCss.includes("ksm-nfp-tile-lock-icon"), "locked tiles use a centered lock icon");
-assert(newspaperCss.includes("repeat(4, minmax(0, 1fr))"), "mobile tile grid uses four columns at 390px");
+assert(newspaperCss.includes("repeat(4, minmax(0, 1fr))"), "home tile grid uses four columns");
+assert(newspaperCss.includes("ksm-nfp-hero-slat"), "hero carousel uses tri-vision slat transition");
 const systemCss = readFileSync(join(ROOT, "public/css/system.css"), "utf8");
 assert(systemCss.includes(".card::after"), "report cards use a bottom color rail shadow");
 assert(systemCss.includes("--sys-card-radius"), "report cards use rounded corners");

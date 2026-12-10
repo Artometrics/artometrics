@@ -61,7 +61,7 @@ export function homeFeedTitle(post: BlogPost, maxLen = 72): string {
 }
 
 export const HOME_GRID_COLS = 4;
-export const HOME_GRID_MAX_ROWS = 4;
+export const HOME_GRID_MAX_ROWS = 2;
 
 const SECTION_ACCENT: Record<string, string> = {
   arts: "#ff3d8a",

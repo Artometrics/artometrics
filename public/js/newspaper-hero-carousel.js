@@ -1,18 +1,37 @@
 (function () {
   var AUTO_MS = 7000;
   var SWIPE_PX = 48;
+  var SLAT_COUNT = 14;
+  var SLAT_MS = 520;
+  var SLAT_STAGGER = 32;
 
   function init(root) {
     if (root.getAttribute("data-nfp-hero-ready")) return;
     root.setAttribute("data-nfp-hero-ready", "1");
 
-    var track = root.querySelector("[data-nfp-hero-track]");
-    var slides = Array.prototype.slice.call(root.querySelectorAll("[data-nfp-hero-slide]"));
-    var dots = Array.prototype.slice.call(root.querySelectorAll("[data-nfp-hero-dot]"));
+    var raw = root.getAttribute("data-hero-slides");
+    var slides;
+    try {
+      slides = JSON.parse(raw || "[]");
+    } catch (_e) {
+      return;
+    }
     var count = slides.length;
-    if (!track || !count) return;
+    if (!count) return;
+
+    var stage = root.querySelector("[data-nfp-hero-stage]");
+    var img = root.querySelector("[data-nfp-hero-img]");
+    var flipMount = root.querySelector("[data-nfp-hero-flip-mount]");
+    var kicker = root.querySelector("[data-nfp-hero-kicker]");
+    var title = root.querySelector("[data-nfp-hero-title]");
+    var dek = root.querySelector("[data-nfp-hero-dek]");
+    var copy = root.querySelector("[data-nfp-hero-copy]");
+    var dots = Array.prototype.slice.call(root.querySelectorAll("[data-nfp-hero-dot]"));
+
+    if (!stage || !img || !flipMount) return;
 
     var index = 0;
+    var animating = false;
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     mq.addEventListener("change", function () {
@@ -21,27 +40,130 @@
       else resetTimer();
     });
 
-    function apply() {
-      track.style.transform = "translate3d(-" + (index * 100) / count + "%, 0, 0)";
-      for (var i = 0; i < slides.length; i++) {
-        var on = i === index;
-        slides[i].setAttribute("aria-hidden", on ? "false" : "true");
-        slides[i].tabIndex = on ? 0 : -1;
+    function setCopy(slide) {
+      stage.href = slide.href;
+      stage.style.setProperty("--ksm-offset-shadow", slide.categoryColor || "#ff3d8a");
+      if (kicker) {
+        kicker.textContent = slide.category;
+        kicker.style.setProperty("--ksm-offset-shadow", slide.categoryColor || "#ff3d8a");
       }
+      if (title) title.textContent = slide.title;
+      if (dek) {
+        if (slide.description) {
+          dek.textContent = slide.description;
+          dek.hidden = false;
+        } else {
+          dek.hidden = true;
+        }
+      }
+    }
+
+    function setDots() {
       for (var d = 0; d < dots.length; d++) {
         var active = d === index;
         dots[d].setAttribute("aria-selected", active ? "true" : "false");
         dots[d].classList.toggle("ksm-nfp-hero-dot--active", active);
         if (active && slides[d]) {
-          var color = slides[d].style.getPropertyValue("--ksm-offset-shadow");
-          if (color) dots[d].style.setProperty("--ksm-offset-shadow", color);
+          dots[d].style.setProperty("--ksm-offset-shadow", slides[d].categoryColor || "#ff3d8a");
         }
       }
     }
 
+    function finishTo(next) {
+      index = next;
+      img.src = slides[index].image;
+      img.style.opacity = "1";
+      setCopy(slides[index]);
+      setDots();
+      if (copy) copy.style.opacity = "1";
+      flipMount.hidden = true;
+      flipMount.innerHTML = "";
+      animating = false;
+    }
+
+    function crossfadeTo(next) {
+      animating = true;
+      if (copy) copy.style.opacity = "0";
+      img.style.transition = "opacity 0.35s ease";
+      img.style.opacity = "0";
+      window.setTimeout(function () {
+        img.src = slides[next].image;
+        setCopy(slides[next]);
+        setDots();
+        index = next;
+        img.style.opacity = "1";
+        if (copy) copy.style.opacity = "1";
+        window.setTimeout(function () {
+          img.style.transition = "";
+          animating = false;
+        }, 360);
+      }, 360);
+    }
+
+    function slatFlipTo(next) {
+      animating = true;
+      var fromSrc = slides[index].image;
+      var toSrc = slides[next].image;
+      if (copy) copy.style.opacity = "0";
+
+      flipMount.hidden = false;
+      flipMount.innerHTML = "";
+      flipMount.className = "ksm-nfp-hero-flip-mount ksm-nfp-hero-flip";
+
+      var done = 0;
+      var totalMs = SLAT_MS + SLAT_STAGGER * (SLAT_COUNT - 1) + 40;
+
+      for (var i = 0; i < SLAT_COUNT; i++) {
+        var slat = document.createElement("div");
+        slat.className = "ksm-nfp-hero-slat";
+        slat.style.setProperty("--slat-i", String(i));
+        slat.style.setProperty("--slat-n", String(SLAT_COUNT));
+
+        var inner = document.createElement("div");
+        inner.className = "ksm-nfp-hero-slat__inner";
+
+        var front = document.createElement("div");
+        front.className = "ksm-nfp-hero-slat__face ksm-nfp-hero-slat__face--front";
+        var frontImg = document.createElement("img");
+        frontImg.src = fromSrc;
+        frontImg.alt = "";
+        frontImg.draggable = false;
+        front.appendChild(frontImg);
+
+        var back = document.createElement("div");
+        back.className = "ksm-nfp-hero-slat__face ksm-nfp-hero-slat__face--back";
+        var backImg = document.createElement("img");
+        backImg.src = toSrc;
+        backImg.alt = "";
+        backImg.draggable = false;
+        back.appendChild(backImg);
+
+        inner.appendChild(front);
+        inner.appendChild(back);
+        slat.appendChild(inner);
+        flipMount.appendChild(slat);
+
+        window.setTimeout(
+          function (el) {
+            el.classList.add("ksm-nfp-hero-slat--flip");
+          },
+          i * SLAT_STAGGER,
+          slat,
+        );
+      }
+
+      img.style.opacity = "0";
+      window.setTimeout(function () {
+        finishTo(next);
+      }, totalMs);
+    }
+
     function go(next) {
-      index = ((next % count) + count) % count;
-      apply();
+      if (animating || count < 2) return;
+      var target = ((next % count) + count) % count;
+      if (target === index) return;
+      if (reduced) crossfadeTo(target);
+      else slatFlipTo(target);
     }
 
     var timer = 0;
@@ -53,7 +175,7 @@
       }, AUTO_MS);
     }
 
-    apply();
+    setDots();
     resetTimer();
 
     var x0 = 0;
@@ -87,7 +209,7 @@
       { passive: true },
     );
 
-    root.addEventListener(
+    stage.addEventListener(
       "click",
       function (e) {
         if (swiped) {
@@ -108,6 +230,11 @@
         });
       })(dots[di], di);
     }
+
+    root.nfpHeroGo = function (target) {
+      if (typeof target === "number") go(target);
+      else go(index + 1);
+    };
   }
 
   function boot() {

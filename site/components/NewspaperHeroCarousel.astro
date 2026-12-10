@@ -8,51 +8,58 @@ interface Props {
 
 const { slides } = Astro.props;
 const count = slides.length;
+const first = slides[0];
 
-function bannerSrc(slide: HomeHeroSlide) {
+function coverSrc(slide: HomeHeroSlide) {
   return articleHeroCoverSrc(slide.slug, slide.image);
 }
+
+const slidePayload = slides.map((slide) => ({
+  href: slide.href,
+  category: slide.category,
+  categoryColor: slide.categoryColor,
+  title: slide.title,
+  description: slide.description,
+  image: coverSrc(slide),
+}));
 ---
 
-{count ? (
+{count && first ? (
   <div class="ksm-nfp-hero-carousel-wrap">
     <div
       class="ksm-nfp-hero-carousel ksm-nfp-zine-surface"
       data-nfp-hero-carousel
-      style={`--hero-slides: ${count}`}
+      data-hero-slides={JSON.stringify(slidePayload)}
     >
       <div class="ksm-nfp-hero-viewport" role="region" aria-roledescription="carousel" aria-label="Featured reports">
-        <div class="ksm-nfp-hero-track" data-nfp-hero-track>
-          {slides.map((slide, index) => (
-            <a
-              class="ksm-nfp-hero ksm-nfp-hero-slide"
-              href={slide.href}
-              data-nfp-hero-slide
-              data-slide-index={index}
-              style={`--ksm-offset-shadow: ${slide.categoryColor}`}
-              aria-hidden={index === 0 ? "false" : "true"}
-              tabindex={index === 0 ? 0 : -1}
-            >
-              <img
-                class="ksm-nfp-hero-img"
-                src={bannerSrc(slide)}
-                alt=""
-                loading={index === 0 ? "eager" : "lazy"}
-                width="1200"
-                height="675"
-                decoding="async"
-              />
-              <span class="ksm-nfp-hero-scrim ksm-nfp-hero-scrim--banner" aria-hidden="true" />
-              <div class="ksm-nfp-hero-copy">
-                <span class="ksm-nfp-hero-kicker" style={`--ksm-offset-shadow: ${slide.categoryColor}`}>
-                  {slide.category}
-                </span>
-                <h2 class="ksm-nfp-hero-title">{slide.title}</h2>
-                {slide.description ? <p class="ksm-nfp-hero-dek">{slide.description}</p> : null}
-              </div>
-            </a>
-          ))}
-        </div>
+        <a
+          class="ksm-nfp-hero ksm-nfp-hero-stage"
+          data-nfp-hero-stage
+          href={first.href}
+          style={`--ksm-offset-shadow: ${first.categoryColor}`}
+        >
+          <div class="ksm-nfp-hero-media" data-nfp-hero-media>
+            <img
+              class="ksm-nfp-hero-img"
+              data-nfp-hero-img
+              src={coverSrc(first)}
+              alt=""
+              loading="eager"
+              width="1200"
+              height="675"
+              decoding="async"
+            />
+            <div class="ksm-nfp-hero-flip-mount" data-nfp-hero-flip-mount hidden></div>
+          </div>
+          <span class="ksm-nfp-hero-scrim ksm-nfp-hero-scrim--banner" aria-hidden="true" />
+          <div class="ksm-nfp-hero-copy" data-nfp-hero-copy>
+            <span class="ksm-nfp-hero-kicker" data-nfp-hero-kicker style={`--ksm-offset-shadow: ${first.categoryColor}`}>
+              {first.category}
+            </span>
+            <h2 class="ksm-nfp-hero-title" data-nfp-hero-title>{first.title}</h2>
+            {first.description ? <p class="ksm-nfp-hero-dek" data-nfp-hero-dek>{first.description}</p> : null}
+          </div>
+        </a>
         {count > 1 ? (
           <div class="ksm-nfp-hero-dots ksm-nfp-hero-dots--overlay" role="tablist" aria-label="Choose featured story">
             {slides.map((slide, i) => (
