@@ -607,15 +607,20 @@ assert(homepageFeed.includes("homeFeedTitle"), "newspaper home feed keeps full k
 assert(homepageFeed.includes("homeFeedTileCaption"), "mobile TV captions use headline-only under the chip");
 assert(homepageFeed.includes("reportKicker"), "home feed title helper uses reportKicker");
 assert(!homepageFeed.includes("replace(/^[^:]+"), "home feed does not strip slug prefix only");
-assert(homepageFeed.includes("capLockedGridCount"), "locked tile grid fills complete rows of four");
+assert(homepageFeed.includes("HOME_GRID_PAGE_ORDER"), "home grid uses seven category pages");
+assert(homepageFeed.includes("homeGridCategoryLabelForPost"), "hero and tiles use desk category labels");
 assert(homepageFeed.includes("HOME_GRID_COLS = 4"), "home grid uses four columns on mobile");
-assert(homepageFeed.includes("HOME_GRID_MAX_ROWS = 2"), "home locked grid shows two rows of four");
+assert(homepageFeed.includes("HOME_GRID_MAX_ROWS = 2"), "home grid shows two rows of four per page");
 assert(existsSync(join(ROOT, "lib/heroCoverImage.ts")), "hero cover prefers photographic art");
 const newspaperCss = readFileSync(join(ROOT, "public/css/newspaper.css"), "utf8");
 assert(newspaperCss.includes("ksm-nfp-tile-lock-icon"), "locked tiles use a centered lock icon");
-assert(homepageFeed.includes("HOME_ART_FRAME_STYLES"), "locked grid cycles eight museum frame styles");
-assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-placard"), "locked tiles use museum wall labels");
-assert(newspaperCss.includes("ksm-nfp-art-frame--ornate-gilded"), "gallery tile ornate gilded frame style exists");
+assert(homepageFeed.includes("HOME_CATEGORY_LACQUER"), "grid tiles use per-category neon colors");
+assert(homepageFeed.includes('science: "#ffea00"'), "science uses ROYGBIV yellow");
+assert(
+  readFileSync(join(ROOT, "site/components/NewspaperGridTile.astro"), "utf8").includes("ksm-nfp-placard"),
+  "grid tiles use museum wall labels",
+);
+assert(newspaperCss.includes("ksm-nfp-art-frame--lacquer-arts"), "gallery lacquer frame styles exist");
 assert(newspaperCss.includes("ksm-nfp-placard"), "museum placard styles exist");
 assert(newspaperCss.includes("repeat(4, minmax(0, 1fr))"), "home tile grid uses four columns");
 assert(newspaperCss.includes("ksm-nfp-hero-slat"), "hero carousel uses tri-vision slat transition");
@@ -624,6 +629,12 @@ assert(systemCss.includes(".card::after"), "report cards use a bottom color rail
 assert(systemCss.includes("--sys-card-radius"), "report cards use rounded corners");
 assert(!/\.card,\s*\n\.report-related/.test(systemCss), "cards are not on the offset pink shadow box group");
 assert(readFileSync(join(ROOT, "lib/homeHeroSlides.ts"), "utf8").includes("isPostPublishedOpen"), "hero carousel uses published-open posts");
+assert(
+  readFileSync(join(ROOT, "lib/homeHeroSlides.ts"), "utf8").includes("homeGridCategoryLabelForPost"),
+  "hero pill shows desk category not topic kicker",
+);
+assert(!readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("ksm-nfp-featured-strip"), "featured strip removed from home");
+assert(existsSync(join(ROOT, "public/js/newspaper-home-sync.js")), "home hero/grid sync script is shipped");
 assert(readFileSync(join(ROOT, "site/components/NewspaperHome.astro"), "utf8").includes("NewspaperHeroCarousel"), "newspaper home uses hero carousel");
 assert(
   readFileSync(join(ROOT, "site/components/NewspaperHeroCarousel.astro"), "utf8").includes("ksm-nfp-hero-gilded-frame"),

@@ -1,0 +1,91 @@
+---
+import type { HomeGridPageKey } from "@/lib/homepageFeed";
+
+type LockedTile = {
+  kind: "locked";
+  key: string;
+  caption: string;
+  sectionChip: string;
+  image: string;
+  comingLabel: string;
+  frameCategory: HomeGridPageKey;
+  accent: string;
+};
+
+type OpenTile = {
+  kind: "open";
+  key: string;
+  caption: string;
+  sectionChip: string;
+  image: string;
+  href: string;
+  frameCategory: HomeGridPageKey;
+  accent: string;
+};
+
+interface Props {
+  tile: LockedTile | OpenTile;
+}
+
+const { tile } = Astro.props;
+const framed = `ksm-nfp-art-frame--lacquer-${tile.frameCategory}`;
+---
+
+{
+  tile.kind === "locked" ? (
+    <div
+      class:list={["ksm-nfp-tile", "ksm-nfp-tile--locked", "ksm-nfp-tile--framed", framed]}
+      data-nfp-grid-tile
+      aria-disabled="true"
+    >
+      <div class="ksm-nfp-art-frame">
+        <div class="ksm-nfp-art-frame__mat">
+          <div class="ksm-nfp-art-frame__sight" data-nfp-tile-sight>
+            <img class="ksm-nfp-tile-img" data-nfp-tile-img src={tile.image} alt="" loading="lazy" />
+            <div class="ksm-nfp-tile-flip-mount" data-nfp-tile-flip-mount hidden />
+            <span class="ksm-nfp-tile-scrim" aria-hidden="true" />
+            <span class="ksm-nfp-tile-lock" aria-hidden="true">
+              <span class="ksm-nfp-tile-lock-halo" />
+              <svg class="ksm-nfp-tile-lock-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="1.5" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="ksm-nfp-placard">
+        <span
+          class="ksm-nfp-placard__section"
+          data-nfp-placard-section
+          style={`--ksm-offset-shadow: ${tile.accent}`}>{tile.sectionChip}</span
+        >
+        <span class="ksm-nfp-placard__title" data-nfp-placard-title>{tile.caption}</span>
+        <span class="ksm-nfp-placard__soon" data-nfp-placard-soon>{tile.comingLabel}</span>
+      </div>
+    </div>
+  ) : (
+    <a
+      class:list={["ksm-nfp-tile", "ksm-nfp-tile--open", "ksm-nfp-tile--framed", framed]}
+      data-nfp-grid-tile
+      href={tile.href}
+    >
+      <div class="ksm-nfp-art-frame">
+        <div class="ksm-nfp-art-frame__mat">
+          <div class="ksm-nfp-art-frame__sight" data-nfp-tile-sight>
+            <img class="ksm-nfp-tile-img" data-nfp-tile-img src={tile.image} alt="" loading="lazy" />
+            <div class="ksm-nfp-tile-flip-mount" data-nfp-tile-flip-mount hidden />
+          </div>
+        </div>
+      </div>
+      <div class="ksm-nfp-placard">
+        <span
+          class="ksm-nfp-placard__section"
+          data-nfp-placard-section
+          style={`--ksm-offset-shadow: ${tile.accent}`}>{tile.sectionChip}</span
+        >
+        <span class="ksm-nfp-placard__title" data-nfp-placard-title>{tile.caption}</span>
+      </div>
+    </a>
+  )
+}

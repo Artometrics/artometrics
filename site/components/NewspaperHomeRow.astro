@@ -1,0 +1,34 @@
+---
+interface Props {
+  section: string;
+  dateLabel: string;
+  title: string;
+  author: string;
+  href: string;
+  image: string;
+  locked: boolean;
+}
+
+const { section, dateLabel, title, author, href, image, locked } = Astro.props;
+const meta = `${section}${dateLabel ? ` · ${dateLabel}` : ""}${locked ? " · Locked" : ""}`;
+---
+
+{locked ? (
+  <div class="ksm-nfp-row ksm-nfp-row--locked">
+    <span class="ksm-nfp-row-text">
+      <span class="ksm-nfp-row-meta">{meta}</span>
+      <span class="ksm-nfp-row-headline">{title}</span>
+      <span class="ksm-nfp-row-byline">by {author}</span>
+    </span>
+    <img class="ksm-nfp-row-thumb ksm-nfp-bw" src={image} alt="" loading="lazy" />
+  </div>
+) : (
+  <a class="ksm-nfp-row" href={href}>
+    <span class="ksm-nfp-row-text">
+      <span class="ksm-nfp-row-meta">{meta}</span>
+      <span class="ksm-nfp-row-headline">{title}</span>
+      <span class="ksm-nfp-row-byline">by {author}</span>
+    </span>
+    <img class="ksm-nfp-row-thumb" src={image} alt="" loading="lazy" />
+  </a>
+)}

@@ -176,7 +176,11 @@
     }
 
     setDots();
-    resetTimer();
+
+    var syncRoot = root.closest("[data-nfp-home-sync]");
+    if (!syncRoot) {
+      resetTimer();
+    }
 
     var x0 = 0;
     var y0 = 0;

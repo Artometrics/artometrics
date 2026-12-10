@@ -1,6 +1,7 @@
 ---
 import type { HomeHeroSlide } from "@/lib/homeHeroSlides";
 import { articleHeroCoverSrc } from "@/lib/heroCoverImage";
+import HeroGildedCorner from "./HeroGildedCorner.astro";
 
 interface Props {
   slides: HomeHeroSlide[];
@@ -36,10 +37,10 @@ const slidePayload = slides.map((slide) => ({
         <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--right" />
         <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--bottom" />
         <span class="ksm-nfp-hero-frame__rail ksm-nfp-hero-frame__rail--left" />
-        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--tl" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
-        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--tr" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
-        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--br" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
-        <img class="ksm-nfp-hero-frame__corner ksm-nfp-hero-frame__corner--bl" src="/svg/hero-gilded-corner.svg" alt="" width="64" height="64" decoding="async" />
+        <HeroGildedCorner corner="tl" />
+        <HeroGildedCorner corner="tr" />
+        <HeroGildedCorner corner="br" />
+        <HeroGildedCorner corner="bl" />
       </div>
       <div class="ksm-nfp-hero-viewport" role="region" aria-roledescription="carousel" aria-label="Featured reports">
         <a

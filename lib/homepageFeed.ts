@@ -9,7 +9,8 @@ import {
   sectionLabel,
   type BlogPost,
 } from "@/lib/content";
-import { formatComingLabel, isPostComingSoon, isPostListedOnHome } from "@/lib/postGate";
+import { formatComingLabel, isPostComingSoon, isPostListedOnHome, isPostPublishedOpen } from "@/lib/postGate";
+import { DOMAIN_META, type DomainSlug } from "@/data/sections";
 import { siteFlags } from "@/lib/visibility";
 
 export type HomeTile =
@@ -17,9 +18,13 @@ export type HomeTile =
       kind: "open";
       key: string;
       title: string;
+      caption: string;
       section: string;
+      sectionChip: string;
       href: string;
       image: string;
+      frameCategory: HomeGridPageKey;
+      accent: string;
     }
   | {
       kind: "locked";
@@ -31,22 +36,8 @@ export type HomeTile =
       accent: string;
       image: string;
       comingLabel: string;
-      frameStyle: HomeArtFrameStyle;
+      frameCategory: HomeGridPageKey;
     };
-
-/** Fixed cycle of eight museum-style frames for the locked grid (2×4). */
-export const HOME_ART_FRAME_STYLES = [
-  "ornate-gilded",
-  "thin-gold",
-  "matte-black",
-  "walnut",
-  "brushed-silver",
-  "white-mat",
-  "black-mat",
-  "baroque-bronze",
-] as const;
-
-export type HomeArtFrameStyle = (typeof HOME_ART_FRAME_STYLES)[number];
 
 export type HomeStoryRow = {
   key: string;
@@ -85,22 +76,155 @@ export function homeFeedTileCaption(post: BlogPost, maxLen = 80): string {
 
 export const HOME_GRID_COLS = 4;
 export const HOME_GRID_MAX_ROWS = 2;
+export const HOME_GRID_PAGE_SIZE = HOME_GRID_COLS * HOME_GRID_MAX_ROWS;
+export const HOME_LIST_PAGE_SIZE = 5;
 
-const SECTION_ACCENT: Record<string, string> = {
-  arts: "#ff3d8a",
-  sports: "#0047ff",
-  science: "#1fbf8f",
-  humanities: "#7b4dff",
-  civics: "#d4a017",
-  culture: "#21e4ff",
+export function chunkForPages<T>(items: T[], pageSize: number): T[][] {
+  if (!items.length || pageSize < 1) return [];
+  const pages: T[][] = [];
+  for (let i = 0; i < items.length; i += pageSize) {
+    pages.push(items.slice(i, i + pageSize));
+  }
+  return pages;
+}
+
+export function lockedGridPageCount(totalLocked: number): number {
+  if (totalLocked <= 0) return 0;
+  return Math.ceil(totalLocked / HOME_GRID_PAGE_SIZE);
+}
+
+export type HomeGridPageKey = DomainSlug | "gaming";
+
+export const HOME_GRID_PAGE_ORDER: HomeGridPageKey[] = [
+  "arts",
+  "sports",
+  "science",
+  "humanities",
+  "civics",
+  "culture",
+  "gaming",
+];
+
+export const HOME_GRID_PAGE_COUNT = HOME_GRID_PAGE_ORDER.length;
+
+export type HomeGridPage = {
+  key: HomeGridPageKey;
+  title: string;
+  href: string;
+  tiles: HomeTile[];
 };
 
-const ACCENT_CYCLE = ["#ff3d8a", "#7b4dff", "#0047ff", "#d4a017", "#1fbf8f"];
+const GAMING_SLUG_RE = /^(gta|gaming|pokemon|steam|blockbusters|take-)/i;
 
-function sectionAccent(post: BlogPost, index: number): string {
+function isGamingPost(post: BlogPost): boolean {
+  if (primarySubdomain(post.tags) === "gaming") return true;
+  const tags = post.tags ?? [];
+  if (tags.some((t) => t.toLowerCase() === "gaming")) return true;
+  if (GAMING_SLUG_RE.test(post.slug)) return true;
+  return false;
+}
+
+export function postBelongsToHomeGridPage(post: BlogPost, pageKey: HomeGridPageKey): boolean {
+  if (pageKey === "gaming") return isGamingPost(post);
   const desk = primarySection(post.tags);
-  if (desk && SECTION_ACCENT[desk]) return SECTION_ACCENT[desk]!;
-  return ACCENT_CYCLE[index % ACCENT_CYCLE.length]!;
+  if (desk !== pageKey) return false;
+  if (pageKey === "sports" && isGamingPost(post)) return false;
+  return true;
+}
+
+export function homeGridPageMeta(pageKey: HomeGridPageKey): { title: string; href: string } {
+  if (pageKey === "gaming") return { title: "Gaming", href: "/topics/sports/gaming" };
+  return { title: DOMAIN_META[pageKey].title, href: `/topics/${pageKey}` };
+}
+
+/** ROYGBIV neon mids — hero pill, placards, grid frames (page order; no gold on tiles). */
+export const HOME_CATEGORY_LACQUER: Record<HomeGridPageKey, string> = {
+  arts: "#ff1744",
+  sports: "#ff9100",
+  science: "#ffea00",
+  humanities: "#00e676",
+  civics: "#2979ff",
+  culture: "#536dfe",
+  gaming: "#d500f9",
+};
+
+/** Top-level home category (same seven pages as the grid carousel). */
+export function homeGridCategoryKeyForPost(post: BlogPost): HomeGridPageKey {
+  if (isGamingPost(post)) return "gaming";
+  const desk = primarySection(post.tags);
+  if (desk && (HOME_GRID_PAGE_ORDER as readonly string[]).includes(desk)) return desk;
+  return "culture";
+}
+
+export function homeGridCategoryLabelForKey(key: HomeGridPageKey): string {
+  return homeGridPageMeta(key).title.toUpperCase();
+}
+
+export function homeGridCategoryLabelForPost(post: BlogPost): string {
+  return homeGridCategoryLabelForKey(homeGridCategoryKeyForPost(post));
+}
+
+export function homeGridCategoryColorForKey(key: HomeGridPageKey): string {
+  return HOME_CATEGORY_LACQUER[key];
+}
+
+export function homeGridCategoryColorForPost(post: BlogPost): string {
+  return homeGridCategoryColorForKey(homeGridCategoryKeyForPost(post));
+}
+
+function tileFromPost(post: BlogPost, pageKey: HomeGridPageKey, now: Date): HomeTile {
+  const chip = homeGridCategoryLabelForKey(pageKey);
+  const accent = homeGridCategoryColorForKey(pageKey);
+  if (isPostComingSoon(post, now)) {
+    return {
+      kind: "locked",
+      key: `locked-${post.slug}`,
+      title: homeFeedTitle(post, 96),
+      caption: homeFeedTileCaption(post, 80),
+      section: sectionOf(post),
+      sectionChip: chip,
+      accent,
+      image: tileImage(post),
+      comingLabel: formatComingLabel(post.releaseDate ?? null),
+      frameCategory: pageKey,
+    };
+  }
+  return {
+    kind: "open",
+    key: `open-${post.slug}`,
+    title: homeFeedTitle(post, 96),
+    caption: homeFeedTileCaption(post, 80),
+    section: sectionOf(post),
+    sectionChip: chip,
+    href: `/${post.slug}`,
+    image: tileImage(post),
+    frameCategory: pageKey,
+    accent,
+  };
+}
+
+export function getHomeGridPages(now = new Date()): HomeGridPage[] {
+  const featured = siteFlags.featuredPost;
+  const all = getBlogPosts().filter((p) => p.slug !== featured);
+
+  return HOME_GRID_PAGE_ORDER.map((key, pageIndex) => {
+    const meta = homeGridPageMeta(key);
+    const forPage = all.filter((p) => postBelongsToHomeGridPage(p, key));
+    const locked = forPage
+      .filter((p) => isPostComingSoon(p, now))
+      .sort((a, b) => a.title.localeCompare(b.title));
+    const open = forPage
+      .filter((p) => isPostPublishedOpen(p, now))
+      .sort((a, b) => new Date(b.pubDate!).getTime() - new Date(a.pubDate!).getTime());
+    const picked = [...locked, ...open].slice(0, HOME_GRID_PAGE_SIZE);
+    const tiles = picked.map((post) => tileFromPost(post, key, now));
+    return { key, title: meta.title, href: meta.href, tiles };
+  });
+}
+
+/** @deprecated Use getHomeGridPages — first category page tiles. */
+export function getHomeGridPagesWithContent(now = new Date()): HomeGridPage[] {
+  return getHomeGridPages(now).filter((p) => p.tiles.length > 0);
 }
 
 export function capLockedGridCount(totalLocked: number): number {
@@ -125,50 +249,67 @@ export function getHomeSectionLabel(tiles: HomeTile[]): string {
   return best;
 }
 
-export function getHomeTiles(now = new Date()): HomeTile[] {
+export function getAllLockedTiles(now = new Date()): HomeTile[] {
   const featured = siteFlags.featuredPost;
-  const locked = getBlogPosts()
+  return getBlogPosts()
     .filter((p) => p.slug !== featured && isPostComingSoon(p, now))
     .sort((a, b) => a.title.localeCompare(b.title))
-    .map((post, index) => ({
-      kind: "locked" as const,
-      key: `locked-${post.slug}`,
-      title: homeFeedTitle(post, 96),
-      caption: homeFeedTileCaption(post, 80),
-      section: sectionOf(post),
-      sectionChip: reportKicker(post.title, post.subject).toUpperCase(),
-      accent: sectionAccent(post, index),
-      image: tileImage(post),
-      comingLabel: formatComingLabel(post.releaseDate ?? null),
-      frameStyle: HOME_ART_FRAME_STYLES[index % HOME_ART_FRAME_STYLES.length]!,
-    }));
+    .map((post) => {
+      const catKey = homeGridCategoryKeyForPost(post);
+      return {
+        kind: "locked" as const,
+        key: `locked-${post.slug}`,
+        title: homeFeedTitle(post, 96),
+        caption: homeFeedTileCaption(post, 80),
+        section: sectionOf(post),
+        sectionChip: homeGridCategoryLabelForKey(catKey),
+        accent: homeGridCategoryColorForKey(catKey),
+        image: tileImage(post),
+        comingLabel: formatComingLabel(post.releaseDate ?? null),
+        frameCategory: catKey,
+      };
+    });
+}
 
-  const showN = capLockedGridCount(locked.length);
-  return locked.slice(0, showN);
+/** First category page tiles (legacy helper). */
+export function getHomeTiles(now = new Date()): HomeTile[] {
+  const pages = getHomeGridPages(now);
+  return pages[0]?.tiles ?? [];
 }
 
 export function countLockedTilesShown(now = new Date()): number {
-  return getHomeTiles(now).filter((t) => t.kind === "locked").length;
+  return getAllLockedTiles(now).length;
 }
 
 export function getHomeStoryRows(now = new Date()): HomeStoryRow[] {
   const featured = siteFlags.featuredPost;
-  const tileOpenSlugs = new Set(
-    getHomeTiles(now)
-      .filter((t) => t.kind === "open")
-      .map((t) => t.href.replace(/^\//, "")),
-  );
+  const seen = new Set<string>();
+  const rows: HomeStoryRow[] = [];
 
-  const listedRest = getListedBlogPosts()
-    .filter((p) => p.slug !== featured && !tileOpenSlugs.has(p.slug))
-    .map((post) => rowFromPost(post, false));
+  for (const post of getListedBlogPosts()) {
+    if (post.slug === featured || seen.has(post.slug)) continue;
+    seen.add(post.slug);
+    rows.push(rowFromPost(post, isPostComingSoon(post, now)));
+  }
 
-  const lockedSample = getBlogPosts()
-    .filter((p) => p.slug !== featured && isPostComingSoon(p, now))
-    .slice(0, 6)
-    .map((post) => rowFromPost(post, true));
+  for (const post of getBlogPosts()) {
+    if (post.slug === featured || seen.has(post.slug)) continue;
+    if (isPostPublishedOpen(post, now)) {
+      seen.add(post.slug);
+      rows.push(rowFromPost(post, false));
+    }
+  }
 
-  return [...listedRest, ...lockedSample];
+  const comingSoon = getBlogPosts()
+    .filter((p) => p.slug !== featured && !seen.has(p.slug) && isPostComingSoon(p, now))
+    .sort((a, b) => a.title.localeCompare(b.title));
+
+  for (const post of comingSoon) {
+    seen.add(post.slug);
+    rows.push(rowFromPost(post, true));
+  }
+
+  return rows;
 }
 
 function rowFromPost(post: BlogPost, locked: boolean): HomeStoryRow {

@@ -1,0 +1,90 @@
+---
+interface Props {
+  corner: "tl" | "tr" | "br" | "bl";
+  class?: string;
+}
+
+const { corner, class: className } = Astro.props;
+const uid = `hc-${corner}-${Math.random().toString(36).slice(2, 9)}`;
+const classes = ["ksm-nfp-hero-frame__corner", `ksm-nfp-hero-frame__corner--${corner}`, className]
+  .filter(Boolean)
+  .join(" ");
+---
+
+<svg
+  class={classes}
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 96 96"
+  fill="none"
+  aria-hidden="true"
+  width="96"
+  height="96"
+>
+  <defs>
+    <linearGradient id={`${uid}-gold`} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4c8" />
+      <stop offset="12%" stop-color="#e8c45a" />
+      <stop offset="35%" stop-color="#a67c00" />
+      <stop offset="52%" stop-color="#6b5312" />
+      <stop offset="68%" stop-color="#d4af37" />
+      <stop offset="85%" stop-color="#8b6914" />
+      <stop offset="100%" stop-color="#f5e6a8" />
+    </linearGradient>
+    <linearGradient id={`${uid}-shade`} x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1408" />
+      <stop offset="50%" stop-color="#3d3010" />
+      <stop offset="100%" stop-color="#120e06" />
+    </linearGradient>
+    <linearGradient id={`${uid}-lip`} x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe9a0" />
+      <stop offset="100%" stop-color="#7a5c10" />
+    </linearGradient>
+    <radialGradient id={`${uid}-distress`} cx="30%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#fff8dc" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <!-- Outer raised baroque shelf -->
+  <path d="M0 22 V0 H22" stroke={`url(#${uid}-shade)`} stroke-width="9" />
+  <path d="M2 24 V2 H24" stroke={`url(#${uid}-gold)`} stroke-width="8.5" />
+  <path d="M5 28 V5 H28" stroke={`url(#${uid}-shade)`} stroke-width="4.5" opacity="0.85" />
+  <!-- Flat inner panel band -->
+  <path d="M8 32 V8 H32" stroke={`url(#${uid}-gold)`} stroke-width="3.2" opacity="0.95" />
+  <!-- Thin inner gold bead -->
+  <path d="M11 34.5 V11 H34.5" stroke={`url(#${uid}-lip)`} stroke-width="1.4" />
+  <!-- Dark mat gap before sight -->
+  <path d="M14 38 V14 H38" fill="#0a0804" opacity="0.92" />
+  <path d="M15 39 V15 H39" stroke="#1a1408" stroke-width="0.8" />
+  <!-- Acanthus / scroll ornament (fills corner, extends along edges) -->
+  <path
+    d="M6 6 C14 2 24 4 30 12 C34 18 32 26 26 30 C20 34 12 32 8 24 M2 10 C-2 2 6 -4 14 2 M10 4 C6 8 5 16 10 20"
+    stroke={`url(#${uid}-gold)`}
+    stroke-width="2"
+    stroke-linecap="round"
+    fill="none"
+  />
+  <path
+    d="M4 18 C2 26 8 34 18 36 M18 4 C26 3 34 10 36 18"
+    stroke={`url(#${uid}-gold)`}
+    stroke-width="1.5"
+    stroke-linecap="round"
+    fill="none"
+    opacity="0.85"
+  />
+  <path
+    d="M12 14 C16 10 22 12 24 18 C25 22 22 26 18 26 C14 26 11 20 12 14Z"
+    fill={`url(#${uid}-gold)`}
+    opacity="0.55"
+  />
+  <path
+    d="M20 8 C24 12 24 18 20 22 M8 20 C12 24 18 24 22 20"
+    stroke={`url(#${uid}-lip)`}
+    stroke-width="1.2"
+    fill="none"
+  />
+  <circle cx="28" cy="10" r="2.2" fill={`url(#${uid}-gold)`} />
+  <circle cx="10" cy="28" r="2.2" fill={`url(#${uid}-gold)`} />
+  <circle cx="22" cy="6" r="1.3" fill="#f0dc8a" />
+  <circle cx="6" cy="22" r="1.3" fill="#c9a227" />
+  <rect x="0" y="0" width="96" height="96" fill={`url(#${uid}-distress)`} opacity="0.55" />
+</svg>
