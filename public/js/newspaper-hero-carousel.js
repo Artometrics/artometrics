@@ -131,17 +131,13 @@
       return 'url("' + String(src).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '")';
     }
 
-    function faceBackground(face, src, i, n, horizontal) {
-      face.style.backgroundImage = bgUrl(src);
-      face.style.backgroundRepeat = "no-repeat";
-      var slicePct = n > 1 ? (i * 100) / n : 0;
-      if (horizontal) {
-        face.style.backgroundSize = "100% " + n * 100 + "%";
-        face.style.backgroundPosition = "0 " + -slicePct + "%";
-      } else {
-        face.style.backgroundSize = n * 100 + "% 100%";
-        face.style.backgroundPosition = -slicePct + "% 0";
-      }
+    function faceImage(face, src) {
+      var el = document.createElement("img");
+      el.src = src;
+      el.alt = "";
+      el.draggable = false;
+      el.decoding = "async";
+      face.appendChild(el);
     }
 
     function staggerDelayMs(i, n, variant, reverse) {
@@ -271,7 +267,10 @@
         tile.style.backgroundImage = bgUrl(fromSrc);
         tile.style.backgroundRepeat = "no-repeat";
         tile.style.backgroundSize = cols * 100 + "% " + rows * 100 + "%";
-        tile.style.backgroundPosition = -(col * 100) / cols + "% " + -(row * 100) / rows + "%";
+        var colDenom = Math.max(cols - 1, 1);
+        var rowDenom = Math.max(rows - 1, 1);
+        tile.style.backgroundPosition =
+          -((col * 100) / colDenom) + "% " + -((row * 100) / rowDenom) + "%";
         grid.appendChild(tile);
 
         var out = row % 2 === 0 ? -1 : 1;
